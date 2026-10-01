@@ -1,121 +1,153 @@
-
 import threading
-from http.server import HTTPServer, BaseHTTPRequestHandler
+import os
+import re
+import time
+import requests
+from http.server import HTTPServer, BaseHTTPHandler
+from datetime import datetime
+from dotenv import load_dotenv
 
-class HealthCheckHandler(BaseHTTPRequestHandler):
+load_dotenv(override=True)
+
+# --- RENDER HEALTH CHECK SERVER ---
+class HealthCheckHandler(BaseHTTPHandler):
     def do_GET(self):
         self.send_response(200)
         self.end_headers()
         self.wfile.write(b'AI Freelance Agent Engine Live')
+
     def log_message(self, format, *args):
         return
+
 
 def run_health_server():
     server = HTTPServer(('0.0.0.0', 10000), HealthCheckHandler)
     server.serve_forever()
 
 threading.Thread(target=run_health_server, daemon=True).start()
-print('Started HTTP Health-Check Port on 10000 for Render Web Service')
+print("Started HTTP Health-Check Port on 10000 for Render Web Service")
 
-import os
-import re
-from datetime import datetime
-from dotenv import load_dotenv
-
-load_dotenv(override=True)
 
 from core.state import update_state
-from notifications.telegram_bot import request_bid_approval, send_telegram_alert
+from notifications.telegram_bot import (
+    send_telegram_alert,
+    queue_bid_for_approval,
+    JOB_QUEUE,
+    BASE_URL
+)
 from core.pipeline import run_freelance_lifecycle
 from tools.scraper_tools import fetch_latest_freelance_jobs
 
+SEEN_JOB_TITLES = set()
+
+
 def calculate_project_metrics(job: dict) -> dict:
     budget_val = job.get("budget", 250.0)
-    
     if isinstance(budget_val, (int, float)):
-        recommended_bid = round(float(budget_val), 2)
+        bid = float(budget_val)
     else:
-        numbers = [float(n) for n in re.findall(r'(\d+(?:\.\d+)?)', str(budget_val))]
-        min_b = numbers[0] if len(numbers) > 0 else 100.0
-        max_b = numbers[1] if len(numbers) > 1 else min_b * 1.5
-        recommended_bid = round((min_b + max_b) / 2, 2)
+        digits = [c for c in str(budget_val) if c.isdigit() or c == "."]
+    bid = float("".join(digits)) if digits else 250.0
 
-    estimated_hours = 18
-    estimated_days = max(2, round(estimated_hours / 6))
+    hours = max(8, round(bid / 30.0))
+    days = max(1, round(hours / 8.0))
+    return {"hearstime": hours, "hours": hours, "days": days, "bid": bid}
 
-    return {
-        "bid": recommended_bid,
-        "hours": estimated_hours,
-        "days": estimated_days,
-        "rate": round(recommended_bid / estimated_hours, 2)
-    }
 
-def create_proposal_for_job(job: dict, metrics: dict) -> str:
-    title = job.get("title", "Automation Project")
-    budget_str = job.get("budget_display", f"${metrics['bid']} USD")
-    link = job.get("link", "")
+def create_proposal_for_job(name: dict, metrics: dict) -> str:
+    title = name.get("title", "Project")
+    return f"Autonomous delivery for {title} with custom FastAPI endpoints, tests, and interactive demo."
 
-    return (
-        f"📋 Project: {title}\n"
-        f"🔗 URL: {link}\n"
-        f"💰 Client Budget: {budget_str}\n\n"
-        f"⏱️ Project Estimation Breakdown:\n"
-        f"• Estimated Effort: {metrics['hours']} Hours\n"
-        f"• Delivery Timeline: {metrics['days']} Working Days\n"
-        f"• Hourly Value: ${metrics['rate']}/hr\n"
-        f"• Recommended Fixed Bid: ${metrics['bid']} USD\n\n"
-        f"🛠️ Technical Deliverables:\n"
-        f"1. Ingestion & Preprocessing Modules\n"
-        f"2. Core Analytics Engine & Visual Metrics\n"
-        f"3. CLI Interface with JSON/CSV Export\n"
-        f"4. Unit Test Verification & Documentation"
-    )
+
+
+def start_telegram_approval_listener():
+    last_id = 0
+    while True:
+        try:
+            url = f"{BASE_URL}/getUpdates"
+            params = {"offset": last_id + 1 if last_id else 0, "timeout": 20}
+            res = requests.get(url, params=params, timeout=25).json()
+
+            if res.get("ok") and res.get("result"):
+                for upd in res["result"]:
+                    last_id = upd["update_id"]
+                    if "callback_query" in upd:
+                        cb = upd["callback_query"]
+                        data = cb.get("data", "")
+                        cb_id = cb.get("id")
+
+                        try:
+                            requests.post(
+                                f"{BASE_URL}/answerCallbackQuery",
+                                json={"callback_query_id": cb_id},
+                                timeout=5
+                            )
+                        except Exception:
+                            pass
+
+                        if data.startswith("bid_approve_"):
+                            job_id = data.replace("bid_approve_", "")
+                            if job_id in JOB_QUEUE and JOB_QUEUE[job_id]["status"] == "PENDING":
+                                item = JOB_QUEUE[job_id]
+                                item["status"] = "APPROVED"
+                                target_job = item["job_data"]
+                                budget = item["budget"]
+
+                                print(f"\n\uf8d0 [QUEUE DISPATCH] Approved: {target_job.get('title')}")
+                                send_telegram_alert(f"\u0880 *Bid Approved!*\nInitiating lifecycle for: {target_job.get('title')}")
+
+                                def execute_job(j, b):
+                                    run_freelance_lifecycle(
+                                        job_title=j.get("title", "Project"),
+                                        job_summary=j.get("summary", j.get("title", "")),
+                                        agreed_budget=b,
+                                        client_email="client.demo@example.com"
+                                    )
+
+                                threading.Thread(target=execute_job, args=(target_job, budget), daemon=True).start()
+
+                        elif data.startswith("bid_reject_"):
+                            job_id = data.replace("bid_reject_", "")
+                            if job_id in JOB_QUEUE:
+                                JOB_QUEUE[job_id]["status"] = "REGECTED"
+                                print(f"\n\u2694 JOB {job_id} rejected by operator.")
+        except Exception:
+            time.sleep(5)
+
+
+threading.Thread(target=start_telegram_approval_listener, daemon=True).start()
+print("\u08c1 Asynchronous Telegram Approval Listener Started!")
+
 
 if __name__ == "__main__":
-    print("🕵️ Scout Agent querying live freelance markets...")
-    update_state(status="SCOUTING", current_agent="Freelance Scout", started_at=str(datetime.now()))
+    print("\uf822 AI Freelance Scout Engine Running 24/7...")
+    while True:
+        try:
+            print("\n" + "="*50)
+            print("\uf51d Scouting live freelance markets...")
+            jobs = fetch_latest_freelance_jobs(keyword="python automation", max_results=5) or []
+            if not jobs:
+                jobs = fetch_latest_freelance_jobs(keyword="python", max_results=5) or []
 
-    try:
-        jobs = fetch_latest_freelance_jobs(keyword="python automation", max_results=3)
-        if not jobs:
-            jobs = fetch_latest_freelance_jobs(keyword="python", max_results=3)
+            new_count = 0
+            for job in jobs:
+                title = job.get("title", "")
+                if title in SEEN_JOB_TITLES:
+                    continue
 
-        if not jobs:
-            print("⚠️ No freelance jobs found at this moment.")
-            exit(0)
+                SEEN_JOB_TITLES.add(title)
+                new_count += 1
+                metrics = calculate_project_metrics(job)
+                proposal_text = create_proposal_for_job(job, metrics)
 
-        target_job = jobs[0]
-        metrics = calculate_project_metrics(target_job)
+                queue_bid_for_approval(job_data=job, budget=metrics["bid"], summary=proposal_text)
+                time.sleep(2)
 
-        print(f"\n🎯 Selected Project: {target_job['title']}")
-        print(f"⏳ Estimated: {metrics['hours']} Hours | {metrics['days']} Days | Bid: ${metrics['bid']}")
+            if new_count == 0:
+                print("\u02bc No new freelance opportunities at this cycle.")
 
-        proposal_text = create_proposal_for_job(target_job, metrics)
-
-        print("\n📲 Sending proposal card to Telegram for Gate 1 approval...")
-        # GATE 1: Bid Approval
-        is_approved = request_bid_approval(
-            job_title=target_job["title"],
-            budget=metrics["bid"],
-            summary=proposal_text
-        )
-
-        if is_approved:
-            print("\n🎉 BID APPROVED! Starting complete autonomous lifecycle...")
-            send_telegram_alert(f"🚀 *Bid Approved!*\nInitiating end-to-end delivery pipeline for: {target_job['title']}")
-            
-            # ఇక్కడ పూర్తి లైఫ్‌సైకిల్ రన్ అవుతుంది: 
-            # Build -> Gate 2A (Demo Review) -> Deploy -> Gate 2 (Client Delivery) -> PayPal Invoicing
-            run_freelance_lifecycle(
-                job_title=target_job["title"],
-                job_summary=target_job.get("summary", target_job["title"]),
-                agreed_budget=metrics["bid"],
-                client_email="client.demo@example.com"
-            )
-            
-            print("\n🏁 Autonomous lifecycle fully executed!")
-        else:
-            print("\n🛑 BID REJECTED on Telegram.")
-
-    except Exception as e:
-        print(f"❌ Error: {e}")
+            print("\u0876 Waiting 10 minutes before next market scan...")
+            time.sleep(600)
+        except Exception as e:
+            print(f"\u26a0 Error in scout cycle: {e}")
+            time.sleep(120)

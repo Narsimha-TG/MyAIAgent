@@ -104,6 +104,43 @@ def _get_incoming_decision() -> tuple[str, str]:
 # =====================================================================
 # --- GATE 1: BID APPROVAL ---
 # =====================================================================
+
+# --- ASYNC JOB QUEUE STORAGE ---
+JOB_QUEUE = {}
+
+def queue_bid_for_approval(job_data: dict, budget: float, summary: str) -> str:
+    job_id = str(uuid.uuid4())[:8]
+    JOB_QUEUE[job_id] = {
+        "job_data": job_data,
+        "budget": budget,
+        "summary": summary,
+        "status": "PENDING"
+    }
+    
+    job_title = job_data.get("title", "Unknown Job")
+    text = (
+        f"🎯 *New Opportunity Identified:*
+
+"
+        f"💼 *Title:* {job_title}
+"
+        f"💰 *Budget:* ${budget:.2f} USD
+"
+        f"📝 *Proposal:* {summary}
+
+"
+        f"Approve submitting this bid?"
+    )
+    keyboard = [
+        [
+            {"text": "✅ Approve Bid", "callback_data": f"bid_approve_{job_id}"},
+            {"text": "❌ Reject Bid", "callback_data": f"bid_reject_{job_id}"}
+        ]
+    ]
+    _send_interactive_message(text, keyboard)
+    print(f"📌 [QUEUED] Job '{job_title}' added to pending queue (ID: {job_id}). Continuing search...")
+    return job_id
+
 def request_bid_approval(job_title: str, budget: float, summary: str) -> bool:
     print("\n📲 [GATE 1] Bid sent to Telegram! Check your phone...")
     text = (
