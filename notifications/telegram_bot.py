@@ -118,19 +118,13 @@ def queue_bid_for_approval(job_data: dict, budget: float, summary: str) -> str:
     }
     
     job_title = job_data.get("title", "Unknown Job")
-    text = (
-        f"🎯 *New Opportunity Identified:*
+    text = f"""🎯 *New Opportunity Identified:*
 
-"
-        f"💼 *Title:* {job_title}
-"
-        f"💰 *Budget:* ${budget:.2f} USD
-"
-        f"📝 *Proposal:* {summary}
+💼 *Title:* {job_title}
+💰 *Budget:* ${budget:.2f} USD
+📝 *Proposal:* {summary}
 
-"
-        f"Approve submitting this bid?"
-    )
+Approve submitting this bid?"""
     keyboard = [
         [
             {"text": "✅ Approve Bid", "callback_data": f"bid_approve_{job_id}"},
@@ -143,13 +137,13 @@ def queue_bid_for_approval(job_data: dict, budget: float, summary: str) -> str:
 
 def request_bid_approval(job_title: str, budget: float, summary: str) -> bool:
     print("\n📲 [GATE 1] Bid sent to Telegram! Check your phone...")
-    text = (
-        f"🎯 *New Opportunity Identified:*\n\n"
-        f"💼 *Title:* `{job_title}`\n"
-        f"💰 *Budget:* ${budget:.2f} USD\n"
-        f"📝 *Proposal:* {summary}\n\n"
-        f"Approve submitting this bid?"
-    )
+    text = f"""🎯 *New Opportunity Identified:*
+
+💼 *Title:* {job_title}
+💰 *Budget:* ${budget:.2f} USD
+📝 *Proposal:* {summary}
+
+Approve submitting this bid?"""
     keyboard = [
         [
             {"text": "✅ Approve Bid", "callback_data": "bid_approve"},

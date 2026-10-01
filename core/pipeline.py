@@ -75,7 +75,7 @@ def run_operator_demo_review(job_title: str) -> tuple[bool, str]:
         demo_url = f"{tunnel.public_url}/index.html?v={cache_buster}"
         print(f"🌐 [Live Public URL]: {demo_url}")
     except Exception as e:
-        print(f"⚠️ ngrok tunnel connection error: {e}")
+        print(f"⚠️ ngrok tunnel connection error: {e}"); import traceback; traceback.print_exc()
 
     file_list = [
         "workspace/backend/main.py",
