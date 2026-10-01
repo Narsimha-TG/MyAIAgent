@@ -163,7 +163,15 @@ def run_freelance_lifecycle(
         return
 
     # మీరు అప్రూవ్ చేస్తేనే మార్కెట్‌ప్లేస్‌కి బిడ్ వెళ్తుంది
-    print("🚀 [Step 2 Complete] Bid approved! Bid placed on freelance marketplace.")
+    # Ikkada nundi change avthundi: 2 to 5 minutes human delay
+    print("🚀 [Step 2 Complete] Bid approved! Preparing marketplace submission...")
+    
+    import random
+    human_delay = random.randint(120, 300)  # 2 nundi 5 nimishalu
+    print(f"⏳ [Human Simulation] Mimicking natural typing & review: waiting {human_delay // 60}m {human_delay % 60}s...")
+    time.sleep(human_delay)
+
+    print("🚀 [Step 2 Complete] Bid placed on freelance marketplace.")
     send_telegram_alert(f"✅ *Bid Placed!* Waiting for client award for: {job_title}")
 
     # --- LIVE BID SUBMISSION ---
