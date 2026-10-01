@@ -3,14 +3,14 @@ import os
 import re
 import time
 import requests
-from http.server import HTTPServer, BaseHTTPHandler
+from http.server import HTTPServer, BaseHTTPRequestHandler
 from datetime import datetime
 from dotenv import load_dotenv
 
 load_dotenv(override=True)
 
 # --- RENDER HEALTH CHECK SERVER ---
-class HealthCheckHandler(BaseHTTPHandler):
+class HealthCheckHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(200)
         self.end_headers()
