@@ -354,3 +354,19 @@ def request_payment_received_confirmation(invoice_id: str, amount: float) -> boo
     action, _ = _get_incoming_decision()
     print(f"📥 [Payment Gate] Operator Action: '{action}'")
     return action in ["pay_confirmed", "yes", "paid", "received", "ok"]
+
+def send_milestone_review(project_title: str, repo_path: str, files_summary: str) -> dict:
+    msg = (
+        "🛠 *Agent Completed Daily Milestone*\n\n"
+        f"*Project:* {project_title}\n"
+        f"*Workspace:* `{repo_path}`\n"
+        f"*Summary:*\n{files_summary}\n\n"
+        "Review code in VS Code. Choose action:"
+    )
+    keyboard = [
+        [
+            {"text": "✅ Approve & Deliver", "callback_data": "milestone_approve"},
+            {"text": "✏️ Request Changes", "callback_data": "milestone_changes"}
+        ]
+    ]
+    return _send_interactive_message(msg, keyboard)

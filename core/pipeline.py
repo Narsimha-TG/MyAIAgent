@@ -169,12 +169,21 @@ def run_freelance_lifecycle(
     update_state("BUILDING", "Multi-Agent Team", "Generating code & architecture")
     
     files = build_solution_multi_agent(job_title, job_summary)
+    
+    # 1. Local Workspace Sync
     from core.git_workspace import init_project_workspace
     slug = "_".join(job_title.lower().split()[:4])
     local_path = init_project_workspace(slug, files)
     print(f"📁 Local workspace synced: {local_path}")
 
-    print(f"📦 Generated {len(files)} solution deliverables.")
+    # 2. Telegram Milestone Review Gate
+    try:
+        from notifications.telegram_bot import send_milestone_review
+        summary_text = f"Generated {len(files)} files into local workspace."
+        send_milestone_review(job_title, local_path, summary_text)
+        print("📲 Milestone review card dispatched to Telegram!")
+    except Exception as e:
+        print(f"Telegram review hook note: {e}")
 
     # ========================================================
     # --- PHASE 6: GATE 2A (OPERATOR DEMO REVIEW & REFACTOR LOOP) ---
