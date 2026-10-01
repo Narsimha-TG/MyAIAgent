@@ -1,5 +1,6 @@
 import os
 import sys
+import json
 import time
 import subprocess
 from pathlib import Path
@@ -39,8 +40,19 @@ def setup_workspace():
 
 def run_operator_demo_review(job_title: str) -> tuple[bool, str]:
     """డెమో సర్వర్ & ngrok టన్నెల్ స్టార్ట్ చేసి ఆపరేటర్ టెలిగ్రామ్ అప్రూవల్ తీసుకుంటుంది."""
+    import os
+    import sys
+    import time
+    import subprocess
+
     print("\n🖥️ [Gate 2A] Launching Live Demo Tunnel for Operator Review...")
-    frontend_path = os.path.join(WORKSPACE_DIR, "frontend")
+    
+    # workspace/frontend లేదా client_projects రెండింటిలో ఉన్న frontend ని చెక్ చేయడం
+    slug = "_".join(job_title.lower().split()[:4])
+    client_proj_frontend = os.path.join(os.getcwd(), "client_projects", slug, "frontend")
+    default_frontend = os.path.join(WORKSPACE_DIR, "frontend")
+    
+    frontend_path = client_proj_frontend if os.path.exists(client_proj_frontend) else default_frontend
 
     # 1. పాత ngrok టన్నెల్స్ ఏవైనా ఉంటే ముందుగానే క్లీన్ చేయడం
     try:
@@ -65,7 +77,6 @@ def run_operator_demo_review(job_title: str) -> tuple[bool, str]:
     tunnel = None
 
     try:
-        import os
         from pyngrok import ngrok
         tok = os.getenv("NGROK_AUTHTOKEN")
         if tok:
@@ -75,7 +86,7 @@ def run_operator_demo_review(job_title: str) -> tuple[bool, str]:
         demo_url = f"{tunnel.public_url}/index.html?v={cache_buster}"
         print(f"🌐 [Live Public URL]: {demo_url}")
     except Exception as e:
-        print(f"⚠️ ngrok tunnel connection error: {e}"); import traceback; traceback.print_exc()
+        print(f"⚠️ ngrok tunnel connection error: {e}")
 
     file_list = [
         "workspace/backend/main.py",
@@ -124,9 +135,34 @@ def run_freelance_lifecycle(
         f"automated test coverage, and interactive live demo dashboard."
     )
 
-    print("\n🚀 [Step 2 / Gate 1] Bid already approved via Queue! Dispatching to marketplace...")
-    bid_approved = True
+    # 1. టెలిగ్రామ్‌‌కు బిడ్ వివరాలు పంపి మీ అప్రూవల్ అడగడం
+    print("\n📲 [GATE 1] Awaiting operator approval to place bid on marketplace...")
+    bid_text = (
+        f"🎯 *New Freelance Lead Found!*\n\n"
+        f"📌 *Project:* {job_title}\n"
+        f"💰 *Budget:* ${agreed_budget:.2f} USD\n"
+        f"📝 *Proposal:* {proposal_summary}\n\n"
+        f"Do you approve submitting this proposal?"
+    )
+    bid_keyboard = [
+        [
+            {"text": "🚀 Approve & Submit Bid", "callback_data": "bid_approve"},
+            {"text": "❌ Skip / Reject", "callback_data": "bid_reject"}
+        ]
+    ]
+    
+    from notifications.telegram_bot import _send_interactive_message, _get_incoming_decision
+    _send_interactive_message(bid_text, bid_keyboard)
+    action, _ = _get_incoming_decision()
+    print(f"📥 [Gate 1] Operator Action: '{action}'")
 
+    # మీరు రిజెక్ట్ చేస్తే ఆగిపోతుంది
+    if action not in ["bid_approve", "yes", "approve", "ok"]:
+        print("❌ [Gate 1 Rejected] Operator rejected bid. Aborting workflow.")
+        update_state("IDLE", "Orchestrator", f"Bid rejected for: {job_title}")
+        return
+
+    # మీరు అప్రూవ్ చేస్తేనే మార్కెట్‌ప్లేస్‌కి బిడ్ వెళ్తుంది
     print("🚀 [Step 2 Complete] Bid approved! Bid placed on freelance marketplace.")
     send_telegram_alert(f"✅ *Bid Placed!* Waiting for client award for: {job_title}")
 
