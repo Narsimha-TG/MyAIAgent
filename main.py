@@ -47,7 +47,7 @@ def calculate_project_metrics(job: dict) -> dict:
         bid = float(budget_val)
     else:
         digits = [c for c in str(budget_val) if c.isdigit() or c == "."]
-    bid = float("".join(digits)) if digits else 250.0
+        bid = float("".join(digits)) if digits else 250.0
 
     hours = max(8, round(bid / 30.0))
     days = max(1, round(hours / 8.0))
