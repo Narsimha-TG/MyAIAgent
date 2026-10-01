@@ -169,6 +169,11 @@ def run_freelance_lifecycle(
     update_state("BUILDING", "Multi-Agent Team", "Generating code & architecture")
     
     files = build_solution_multi_agent(job_title, job_summary)
+    from core.git_workspace import init_project_workspace
+    slug = "_".join(job_title.lower().split()[:4])
+    local_path = init_project_workspace(slug, files)
+    print(f"📁 Local workspace synced: {local_path}")
+
     print(f"📦 Generated {len(files)} solution deliverables.")
 
     # ========================================================
