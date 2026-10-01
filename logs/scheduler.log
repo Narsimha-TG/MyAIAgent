@@ -1,0 +1,1330 @@
+2026-10-01 02:08:49,679 [INFO] ============================================================
+2026-10-01 02:08:49,679 [INFO] 🚀 [24/7 Scheduler] Started active daemon loop (Interval: 15m)
+2026-10-01 02:08:49,680 [INFO] ============================================================
+2026-10-01 02:09:31,439 [WARNING] Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+2026-10-01 02:25:24,600 [INFO] ============================================================
+2026-10-01 02:25:24,602 [INFO] 🚀 [24/7 Scheduler] Started active daemon loop (Interval: 15m)
+2026-10-01 02:25:24,603 [INFO] ============================================================
+2026-10-01 02:25:49,855 [WARNING] Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+2026-10-01 02:25:55,235 [INFO] 📡 [Scan Cycle] Checking freelance market at 2026-10-01 02:25:55...
+2026-10-01 02:25:55,236 [INFO] ⚡ Triggering standard pipeline run...
+2026-10-01 02:25:55,237 [ERROR] ⚠️️ Error during scan cycle: run_freelance_lifecycle() got an unexpected keyword argument 'budget_usd'
+Traceback (most recent call last):
+  File "C:\Users\SURESH\Projects\MyAIAgent\core\scheduler.py", line 74, in run_scheduler
+    pipeline_mod.run_freelance_lifecycle(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        job_title="Robotics AI Task Automation AI project",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        job_summary="Automated freelance cycle task",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        budget_usd=350.0
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+TypeError: run_freelance_lifecycle() got an unexpected keyword argument 'budget_usd'
+2026-10-01 02:25:55,255 [INFO] ⏳ Recovering... Will retry next cycle.
+2026-10-01 02:25:55,256 [INFO] ⏳ Sleeping for 15 minutes until next market scan...
+2026-10-01 02:40:56,403 [INFO] 📡 [Scan Cycle] Checking freelance market at 2026-10-01 02:40:55...
+2026-10-01 02:40:57,081 [INFO] ⚡ Triggering standard pipeline run...
+2026-10-01 02:40:57,127 [ERROR] ⚠️️ Error during scan cycle: run_freelance_lifecycle() got an unexpected keyword argument 'budget_usd'
+Traceback (most recent call last):
+  File "C:\Users\SURESH\Projects\MyAIAgent\core\scheduler.py", line 74, in run_scheduler
+    try:
+    ^^^^
+    ...<3 lines>...
+            budget=350.0
+    
+TypeError: run_freelance_lifecycle() got an unexpected keyword argument 'budget_usd'
+2026-10-01 02:40:59,958 [INFO] ⏳ Recovering... Will retry next cycle.
+2026-10-01 02:40:59,959 [INFO] ⏳ Sleeping for 15 minutes until next market scan...
+2026-10-01 02:41:35,718 [INFO] ============================================================
+2026-10-01 02:41:35,719 [INFO] 🚀 [24/7 Scheduler] Started active daemon loop (Interval: 15m)
+2026-10-01 02:41:35,719 [INFO] ============================================================
+2026-10-01 02:42:04,390 [WARNING] Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+2026-10-01 02:42:10,037 [INFO] 📡 [Scan Cycle] Checking freelance market at 2026-10-01 02:42:10...
+2026-10-01 02:42:10,038 [INFO] ⚡ Triggering standard pipeline run...
+2026-10-01 02:42:10,039 [ERROR] ⚠️️ Error during scan cycle: run_freelance_lifecycle() missing 1 required positional argument: 'agreed_budget'
+Traceback (most recent call last):
+  File "C:\Users\SURESH\Projects\MyAIAgent\core\scheduler.py", line 74, in run_scheduler
+    pipeline_mod.run_freelance_lifecycle(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+            job_title="Robotics AI Task Automation AI project",
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            job_summary="Automated freelance cycle task"
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+TypeError: run_freelance_lifecycle() missing 1 required positional argument: 'agreed_budget'
+2026-10-01 02:42:10,050 [INFO] ⏳ Recovering... Will retry next cycle.
+2026-10-01 02:42:10,051 [INFO] ⏳ Sleeping for 15 minutes until next market scan...
+2026-10-01 02:44:20,184 [INFO] ============================================================
+2026-10-01 02:44:20,185 [INFO] 🚀 [24/7 Scheduler] Started active daemon loop (Interval: 15m)
+2026-10-01 02:44:20,185 [INFO] ============================================================
+2026-10-01 02:44:26,465 [WARNING] Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+2026-10-01 02:44:30,088 [INFO] 📡 [Scan Cycle] Checking freelance market at 2026-10-01 02:44:30...
+2026-10-01 02:44:30,088 [INFO] ⚡ Triggering standard pipeline run...
+2026-10-01 02:45:24,613 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 02:45:24,631 [WARNING] Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+2026-10-01 02:45:29,943 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 200 OK"
+2026-10-01 02:45:30,037 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 02:45:30,096 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 02:45:30,502 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 02:45:30,561 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 02:45:31,564 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 02:45:31,570 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 02:45:34,305 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 02:45:36,726 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 02:45:36,736 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 02:45:37,095 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 02:45:37,101 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 02:45:43,025 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 02:45:48,315 [INFO] Updating authtoken for default "config_path" of "ngrok_path": C:\Users\SURESH\AppData\Local\ngrok\ngrok.exe
+2026-10-01 02:45:50,491 [INFO] Opening tunnel named: http-8500-72217b13-148a-441d-966a-ffe2aa847ee8
+2026-10-01 02:45:50,494 [INFO] Overriding default auth token
+2026-10-01 02:45:51,032 [INFO] t=2026-10-01T02:45:50+0530 lvl=info msg="no configuration paths supplied"
+2026-10-01 02:45:51,034 [INFO] t=2026-10-01T02:45:51+0530 lvl=info msg="using configuration at default config path" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml
+2026-10-01 02:45:51,036 [INFO] t=2026-10-01T02:45:51+0530 lvl=info msg="open config file" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml err=<nil>
+2026-10-01 02:45:51,228 [INFO] t=2026-10-01T02:45:51+0530 lvl=info msg="FIPS 140 mode" enabled=false
+2026-10-01 02:45:51,868 [INFO] t=2026-10-01T02:45:51+0530 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+2026-10-01 02:45:53,263 [INFO] t=2026-10-01T02:45:53+0530 lvl=info msg="client session established" obj=tunnels.session
+2026-10-01 02:45:53,265 [INFO] t=2026-10-01T02:45:53+0530 lvl=info msg="tunnel session started" obj=tunnels.session
+2026-10-01 02:45:53,354 [INFO] t=2026-10-01T02:45:53+0530 lvl=info msg=start pg=/api/tunnels id=6a2c9952c5eba582
+2026-10-01 02:45:53,355 [INFO] t=2026-10-01T02:45:53+0530 lvl=info msg=end pg=/api/tunnels id=6a2c9952c5eba582 status=200 dur=548.7Âµs
+2026-10-01 02:45:53,357 [INFO] t=2026-10-01T02:45:53+0530 lvl=info msg=start pg=/api/tunnels id=b47319e6633f0b60
+2026-10-01 02:45:53,358 [INFO] t=2026-10-01T02:45:53+0530 lvl=info msg=end pg=/api/tunnels id=b47319e6633f0b60 status=200 dur=0s
+2026-10-01 02:45:53,359 [INFO] t=2026-10-01T02:45:53+0530 lvl=info msg=start pg=/api/tunnels id=c90fd9592a9f675b
+2026-10-01 02:45:53,360 [INFO] t=2026-10-01T02:45:53+0530 lvl=info msg=end pg=/api/tunnels id=c90fd9592a9f675b status=200 dur=0s
+2026-10-01 02:45:53,361 [INFO] t=2026-10-01T02:45:53+0530 lvl=info msg=start pg=/api/tunnels id=b8356f2b68623d82
+2026-10-01 02:45:53,735 [INFO] t=2026-10-01T02:45:53+0530 lvl=info msg="started tunnel" obj=tunnels name=http-8500-72217b13-148a-441d-966a-ffe2aa847ee8 addr=http://localhost:8500 url=https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 02:45:53,738 [INFO] t=2026-10-01T02:45:53+0530 lvl=info msg=end pg=/api/tunnels id=b8356f2b68623d82 status=201 dur=371.732ms
+2026-10-01 02:45:56,693 [INFO] t=2026-10-01T02:45:56+0530 lvl=info msg="join connections" obj=join id=a6785f0e891b l=[::1]:8500 r=149.154.161.253:36474
+2026-10-01 02:46:10,616 [INFO] t=2026-10-01T02:46:10+0530 lvl=info msg="join connections" obj=join id=975ff26aa318 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:42194
+2026-10-01 02:47:05,019 [INFO] Disconnecting tunnel: https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 02:47:05,025 [INFO] t=2026-10-01T02:47:05+0530 lvl=info msg=start pg=/api/tunnels/http-8500-72217b13-148a-441d-966a-ffe2aa847ee8 id=2d69657e09804390
+2026-10-01 02:47:05,268 [INFO] t=2026-10-01T02:47:05+0530 lvl=info msg=end pg=/api/tunnels/http-8500-72217b13-148a-441d-966a-ffe2aa847ee8 id=2d69657e09804390 status=204 dur=242.5869ms
+2026-10-01 02:47:05,271 [INFO] t=2026-10-01T02:47:05+0530 lvl=info msg="failed to accept connection: Listener closed" obj=tunnels.session clientid=d48f688729d24509b5550d883b6566d3
+2026-10-01 02:47:05,272 [INFO] Killing ngrok process: 2748
+2026-10-01 02:47:05,274 [WARNING] t=2026-10-01T02:47:05+0530 lvl=warn msg="Stopping forwarder" name=http-8500-72217b13-148a-441d-966a-ffe2aa847ee8 acceptErr="failed to accept connection: Listener closed"
+2026-10-01 02:47:05,277 [INFO] t=2026-10-01T02:47:05+0530 lvl=info msg="Error handling the forwarder accept error" error="no tunnel found with requested name"
+2026-10-01 02:47:07,984 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 02:47:08,668 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 02:47:08,673 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 02:47:13,125 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 02:47:13,137 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 02:47:13,155 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 02:47:14,042 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 02:47:14,046 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 02:47:14,242 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 02:47:14,308 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 02:47:18,000 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 02:47:20,400 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 02:47:20,406 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 02:47:20,735 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 02:47:20,740 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 02:47:24,888 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 02:47:28,462 [INFO] Updating authtoken for default "config_path" of "ngrok_path": C:\Users\SURESH\AppData\Local\ngrok\ngrok.exe
+2026-10-01 02:47:29,815 [INFO] Opening tunnel named: http-8500-f3c3f14a-0f4f-44db-bb2f-07f510911072
+2026-10-01 02:47:29,817 [INFO] Overriding default auth token
+2026-10-01 02:47:30,062 [INFO] t=2026-10-01T02:47:30+0530 lvl=info msg="no configuration paths supplied"
+2026-10-01 02:47:30,063 [INFO] t=2026-10-01T02:47:30+0530 lvl=info msg="using configuration at default config path" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml
+2026-10-01 02:47:30,063 [INFO] t=2026-10-01T02:47:30+0530 lvl=info msg="open config file" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml err=<nil>
+2026-10-01 02:47:30,064 [INFO] t=2026-10-01T02:47:30+0530 lvl=info msg="FIPS 140 mode" enabled=false
+2026-10-01 02:47:30,281 [INFO] t=2026-10-01T02:47:30+0530 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+2026-10-01 02:47:31,378 [INFO] t=2026-10-01T02:47:31+0530 lvl=info msg="client session established" obj=tunnels.session
+2026-10-01 02:47:31,382 [INFO] t=2026-10-01T02:47:31+0530 lvl=info msg="tunnel session started" obj=tunnels.session
+2026-10-01 02:47:31,398 [INFO] t=2026-10-01T02:47:31+0530 lvl=info msg=start pg=/api/tunnels id=4d4d4f405d9c37ec
+2026-10-01 02:47:31,399 [INFO] t=2026-10-01T02:47:31+0530 lvl=info msg=end pg=/api/tunnels id=4d4d4f405d9c37ec status=200 dur=8.6635ms
+2026-10-01 02:47:31,400 [INFO] t=2026-10-01T02:47:31+0530 lvl=info msg=start pg=/api/tunnels id=1fa27a4aa4240f57
+2026-10-01 02:47:31,401 [INFO] t=2026-10-01T02:47:31+0530 lvl=info msg=end pg=/api/tunnels id=1fa27a4aa4240f57 status=200 dur=0s
+2026-10-01 02:47:31,402 [INFO] t=2026-10-01T02:47:31+0530 lvl=info msg=start pg=/api/tunnels id=0cc231c590481ff3
+2026-10-01 02:47:31,404 [INFO] t=2026-10-01T02:47:31+0530 lvl=info msg=end pg=/api/tunnels id=0cc231c590481ff3 status=200 dur=0s
+2026-10-01 02:47:31,408 [INFO] t=2026-10-01T02:47:31+0530 lvl=info msg=start pg=/api/tunnels id=0064cdeec635568f
+2026-10-01 02:47:31,922 [INFO] t=2026-10-01T02:47:31+0530 lvl=info msg="started tunnel" obj=tunnels name=http-8500-f3c3f14a-0f4f-44db-bb2f-07f510911072 addr=http://localhost:8500 url=https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 02:47:31,923 [INFO] t=2026-10-01T02:47:31+0530 lvl=info msg=end pg=/api/tunnels id=0064cdeec635568f status=201 dur=513.8009ms
+2026-10-01 02:47:35,020 [INFO] t=2026-10-01T02:47:35+0530 lvl=info msg="join connections" obj=join id=4fd385176cb9 l=[::1]:8500 r=149.154.161.231:59764
+2026-10-01 02:47:49,364 [INFO] t=2026-10-01T02:47:49+0530 lvl=info msg="join connections" obj=join id=9d4d7d03dda7 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:44384
+2026-10-01 02:47:52,389 [INFO] t=2026-10-01T02:47:52+0530 lvl=info msg="join connections" obj=join id=b48e16cd726f l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:44384
+2026-10-01 02:47:54,420 [INFO] t=2026-10-01T02:47:54+0530 lvl=info msg="join connections" obj=join id=1fd01f950de2 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:44384
+2026-10-01 02:47:56,401 [INFO] t=2026-10-01T02:47:56+0530 lvl=info msg="join connections" obj=join id=b14e563b844e l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:44384
+2026-10-01 02:48:13,453 [INFO] Disconnecting tunnel: https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 02:48:13,462 [INFO] t=2026-10-01T02:48:13+0530 lvl=info msg=start pg=/api/tunnels/http-8500-f3c3f14a-0f4f-44db-bb2f-07f510911072 id=4c97f04a049c85a2
+2026-10-01 02:48:13,691 [INFO] t=2026-10-01T02:48:13+0530 lvl=info msg=end pg=/api/tunnels/http-8500-f3c3f14a-0f4f-44db-bb2f-07f510911072 id=4c97f04a049c85a2 status=204 dur=230.4403ms
+2026-10-01 02:48:13,693 [INFO] t=2026-10-01T02:48:13+0530 lvl=info msg="failed to accept connection: Listener closed" obj=tunnels.session clientid=c2c7b7a3e66b48da72ccdd7320380527
+2026-10-01 02:48:13,694 [INFO] Killing ngrok process: 8896
+2026-10-01 02:48:13,696 [WARNING] t=2026-10-01T02:48:13+0530 lvl=warn msg="Stopping forwarder" name=http-8500-f3c3f14a-0f4f-44db-bb2f-07f510911072 acceptErr="failed to accept connection: Listener closed"
+2026-10-01 02:48:13,698 [INFO] t=2026-10-01T02:48:13+0530 lvl=info msg="Error handling the forwarder accept error" error="no tunnel found with requested name"
+2026-10-01 02:49:49,860 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 02:49:50,575 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 02:49:50,580 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 02:49:54,424 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 02:49:54,432 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 02:49:54,445 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 02:49:54,708 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 02:49:54,713 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 02:49:54,787 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 02:49:54,792 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 02:49:58,526 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 02:50:02,244 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 02:50:02,255 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 02:50:02,840 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 02:50:02,845 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 02:50:09,716 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 02:50:14,225 [INFO] Updating authtoken for default "config_path" of "ngrok_path": C:\Users\SURESH\AppData\Local\ngrok\ngrok.exe
+2026-10-01 02:50:14,436 [INFO] Opening tunnel named: http-8500-52cc8d50-f9a6-4282-9a47-0ecca0b11760
+2026-10-01 02:50:14,438 [INFO] Overriding default auth token
+2026-10-01 02:50:14,503 [INFO] t=2026-10-01T02:50:14+0530 lvl=info msg="no configuration paths supplied"
+2026-10-01 02:50:14,504 [INFO] t=2026-10-01T02:50:14+0530 lvl=info msg="using configuration at default config path" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml
+2026-10-01 02:50:14,505 [INFO] t=2026-10-01T02:50:14+0530 lvl=info msg="open config file" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml err=<nil>
+2026-10-01 02:50:14,506 [INFO] t=2026-10-01T02:50:14+0530 lvl=info msg="FIPS 140 mode" enabled=false
+2026-10-01 02:50:14,562 [INFO] t=2026-10-01T02:50:14+0530 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+2026-10-01 02:50:15,370 [INFO] t=2026-10-01T02:50:15+0530 lvl=info msg="client session established" obj=tunnels.session
+2026-10-01 02:50:15,371 [INFO] t=2026-10-01T02:50:15+0530 lvl=info msg="tunnel session started" obj=tunnels.session
+2026-10-01 02:50:15,378 [INFO] t=2026-10-01T02:50:15+0530 lvl=info msg=start pg=/api/tunnels id=6db8f201ec06a044
+2026-10-01 02:50:15,381 [INFO] t=2026-10-01T02:50:15+0530 lvl=info msg=end pg=/api/tunnels id=6db8f201ec06a044 status=200 dur=836.5Âµs
+2026-10-01 02:50:15,387 [INFO] t=2026-10-01T02:50:15+0530 lvl=info msg=start pg=/api/tunnels id=3133457b764dfc44
+2026-10-01 02:50:15,398 [INFO] t=2026-10-01T02:50:15+0530 lvl=info msg=end pg=/api/tunnels id=3133457b764dfc44 status=200 dur=0s
+2026-10-01 02:50:15,408 [INFO] t=2026-10-01T02:50:15+0530 lvl=info msg=start pg=/api/tunnels id=42e4259224ccc04e
+2026-10-01 02:50:15,411 [INFO] t=2026-10-01T02:50:15+0530 lvl=info msg=end pg=/api/tunnels id=42e4259224ccc04e status=200 dur=0s
+2026-10-01 02:50:15,414 [INFO] t=2026-10-01T02:50:15+0530 lvl=info msg=start pg=/api/tunnels id=29b49fa8041788e5
+2026-10-01 02:50:15,784 [INFO] t=2026-10-01T02:50:15+0530 lvl=info msg="started tunnel" obj=tunnels name=http-8500-52cc8d50-f9a6-4282-9a47-0ecca0b11760 addr=http://localhost:8500 url=https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 02:50:15,785 [INFO] t=2026-10-01T02:50:15+0530 lvl=info msg=end pg=/api/tunnels id=29b49fa8041788e5 status=201 dur=375.7981ms
+2026-10-01 02:50:19,935 [INFO] t=2026-10-01T02:50:19+0530 lvl=info msg="join connections" obj=join id=a41776bc19d4 l=[::1]:8500 r=149.154.161.233:44120
+2026-10-01 02:50:26,057 [INFO] t=2026-10-01T02:50:26+0530 lvl=info msg="join connections" obj=join id=51b1593f6dc1 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:42268
+2026-10-01 02:50:47,096 [INFO] Disconnecting tunnel: https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 02:50:47,111 [INFO] t=2026-10-01T02:50:47+0530 lvl=info msg=start pg=/api/tunnels/http-8500-52cc8d50-f9a6-4282-9a47-0ecca0b11760 id=16d4321a6198fcd4
+2026-10-01 02:50:47,344 [INFO] t=2026-10-01T02:50:47+0530 lvl=info msg=end pg=/api/tunnels/http-8500-52cc8d50-f9a6-4282-9a47-0ecca0b11760 id=16d4321a6198fcd4 status=204 dur=232.0139ms
+2026-10-01 02:50:47,345 [INFO] t=2026-10-01T02:50:47+0530 lvl=info msg="failed to accept connection: Listener closed" obj=tunnels.session clientid=c72e4e45a185c1c26cbf56598f68caec
+2026-10-01 02:50:47,346 [INFO] Killing ngrok process: 464
+2026-10-01 02:50:47,347 [WARNING] t=2026-10-01T02:50:47+0530 lvl=warn msg="Stopping forwarder" name=http-8500-52cc8d50-f9a6-4282-9a47-0ecca0b11760 acceptErr="failed to accept connection: Listener closed"
+2026-10-01 02:50:47,349 [INFO] t=2026-10-01T02:50:47+0530 lvl=info msg="Error handling the forwarder accept error" error="no tunnel found with requested name"
+2026-10-01 02:51:57,859 [INFO] ⏳ Sleeping for 15 minutes until next market scan...
+2026-10-01 03:06:58,022 [INFO] 📡 [Scan Cycle] Checking freelance market at 2026-10-01 03:06:57...
+2026-10-01 03:06:58,117 [INFO] ⚡ Triggering standard pipeline run...
+2026-10-01 03:13:22,921 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 03:13:26,278 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 03:13:26,960 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 03:13:35,182 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 03:13:36,295 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 03:13:37,162 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 03:13:37,805 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 03:13:37,811 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 03:13:38,114 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 03:13:38,119 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 03:13:44,124 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 03:13:44,675 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 03:13:44,679 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 03:13:44,983 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 03:13:44,985 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 03:13:52,850 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 03:13:57,668 [INFO] Updating authtoken for default "config_path" of "ngrok_path": C:\Users\SURESH\AppData\Local\ngrok\ngrok.exe
+2026-10-01 03:14:02,817 [INFO] Opening tunnel named: http-8500-35490635-9769-464f-8698-4025e936b7ba
+2026-10-01 03:14:03,314 [INFO] Overriding default auth token
+2026-10-01 03:14:04,764 [INFO] t=2026-10-01T03:14:04+0530 lvl=info msg="no configuration paths supplied"
+2026-10-01 03:14:04,767 [INFO] t=2026-10-01T03:14:04+0530 lvl=info msg="using configuration at default config path" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml
+2026-10-01 03:14:04,784 [INFO] t=2026-10-01T03:14:04+0530 lvl=info msg="open config file" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml err=<nil>
+2026-10-01 03:14:07,371 [INFO] t=2026-10-01T03:14:07+0530 lvl=info msg="FIPS 140 mode" enabled=false
+2026-10-01 03:14:11,069 [INFO] t=2026-10-01T03:14:10+0530 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+2026-10-01 03:14:13,073 [INFO] t=2026-10-01T03:14:13+0530 lvl=info msg="client session established" obj=tunnels.session
+2026-10-01 03:14:13,074 [INFO] t=2026-10-01T03:14:13+0530 lvl=info msg="tunnel session started" obj=tunnels.session
+2026-10-01 03:14:13,188 [INFO] t=2026-10-01T03:14:13+0530 lvl=info msg=start pg=/api/tunnels id=cc6c6fc3414f8e96
+2026-10-01 03:14:13,190 [INFO] t=2026-10-01T03:14:13+0530 lvl=info msg=end pg=/api/tunnels id=cc6c6fc3414f8e96 status=200 dur=36.3187ms
+2026-10-01 03:14:13,193 [INFO] t=2026-10-01T03:14:13+0530 lvl=info msg=start pg=/api/tunnels id=d18bf75cf8c9956e
+2026-10-01 03:14:13,194 [INFO] t=2026-10-01T03:14:13+0530 lvl=info msg=end pg=/api/tunnels id=d18bf75cf8c9956e status=200 dur=0s
+2026-10-01 03:14:13,267 [INFO] t=2026-10-01T03:14:13+0530 lvl=info msg=start pg=/api/tunnels id=8bb0ac377786a80d
+2026-10-01 03:14:13,433 [INFO] t=2026-10-01T03:14:13+0530 lvl=info msg=end pg=/api/tunnels id=8bb0ac377786a80d status=200 dur=0s
+2026-10-01 03:14:13,434 [INFO] t=2026-10-01T03:14:13+0530 lvl=info msg=start pg=/api/tunnels id=0735251bb66b3cd5
+2026-10-01 03:14:13,811 [INFO] t=2026-10-01T03:14:13+0530 lvl=info msg="started tunnel" obj=tunnels name=http-8500-35490635-9769-464f-8698-4025e936b7ba addr=http://localhost:8500 url=https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 03:14:13,839 [INFO] t=2026-10-01T03:14:13+0530 lvl=info msg=end pg=/api/tunnels id=0735251bb66b3cd5 status=201 dur=376.3267ms
+2026-10-01 03:14:17,260 [INFO] t=2026-10-01T03:14:17+0530 lvl=info msg="join connections" obj=join id=7caaf59e855e l=[::1]:8500 r=149.154.161.233:56590
+2026-10-01 03:14:51,433 [INFO] t=2026-10-01T03:14:51+0530 lvl=info msg="INFO received stop request obj=app stopReq=\"{err:<nil> restart:false}\""
+2026-10-01 03:14:51,435 [INFO] t=2026-10-01T03:14:51+0530 lvl=info msg="session closing" obj=tunnels.session err=<nil>
+2026-10-01 03:14:51,436 [INFO] t=2026-10-01T03:14:51+0530 lvl=info msg="accept failed" obj=tunnels.session err="reconnecting session closed" obj=csess id=027bc79f6b4e
+2026-10-01 03:14:51,438 [INFO] t=2026-10-01T03:14:51+0530 lvl=info msg="failed to accept connection: Listener closed" obj=tunnels.session clientid=e31c0b2c603446d0429748a607b69bc7
+2026-10-01 03:15:00,333 [INFO] 🛑 [24/7 Scheduler] Stopped by operator.
+2026-10-01 11:37:18,723 [INFO] ============================================================
+2026-10-01 11:37:18,809 [INFO] 🚀 [24/7 Scheduler] Started active daemon loop (Interval: 15m)
+2026-10-01 11:37:18,989 [INFO] ============================================================
+2026-10-01 11:38:28,698 [WARNING] Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+2026-10-01 11:38:35,882 [INFO] 📡 [Scan Cycle] Checking live freelance market at 2026-10-01 11:38:35...
+2026-10-01 11:38:39,500 [INFO] 🎯 Found 8 fresh qualified live opportunity(ies)!
+2026-10-01 11:38:39,522 [INFO] ⚡ Processing Live Target: 'Automated 1,000 Daily YouTube Ad Views' | Budget: $350.0
+2026-10-01 11:39:27,269 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:39:27,270 [WARNING] Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+2026-10-01 11:39:40,164 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-10-01 11:39:43,185 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:39:43,526 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 11:39:43,528 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:39:47,914 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 11:39:47,919 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:39:48,232 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 11:39:48,445 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:39:48,454 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:39:48,773 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 11:39:48,775 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:39:52,580 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 11:39:56,028 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 11:39:56,095 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:39:56,370 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 11:39:56,372 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:39:59,159 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 11:40:03,009 [INFO] Updating authtoken for default "config_path" of "ngrok_path": C:\Users\SURESH\AppData\Local\ngrok\ngrok.exe
+2026-10-01 11:40:13,249 [INFO] Opening tunnel named: http-8500-848bcf94-1dae-4735-a064-8fa7459615ad
+2026-10-01 11:40:13,252 [INFO] Overriding default auth token
+2026-10-01 11:40:13,346 [INFO] t=2026-10-01T11:40:13+0530 lvl=info msg="no configuration paths supplied"
+2026-10-01 11:40:13,347 [INFO] t=2026-10-01T11:40:13+0530 lvl=info msg="using configuration at default config path" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml
+2026-10-01 11:40:13,348 [INFO] t=2026-10-01T11:40:13+0530 lvl=info msg="open config file" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml err=<nil>
+2026-10-01 11:40:13,365 [INFO] t=2026-10-01T11:40:13+0530 lvl=info msg="FIPS 140 mode" enabled=false
+2026-10-01 11:40:13,510 [INFO] t=2026-10-01T11:40:13+0530 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+2026-10-01 11:40:15,834 [INFO] t=2026-10-01T11:40:15+0530 lvl=info msg="client session established" obj=tunnels.session
+2026-10-01 11:40:15,835 [INFO] t=2026-10-01T11:40:15+0530 lvl=info msg="tunnel session started" obj=tunnels.session
+2026-10-01 11:40:15,969 [INFO] t=2026-10-01T11:40:15+0530 lvl=info msg=start pg=/api/tunnels id=1bac14bcee01498a
+2026-10-01 11:40:15,970 [INFO] t=2026-10-01T11:40:15+0530 lvl=info msg=end pg=/api/tunnels id=1bac14bcee01498a status=200 dur=45.4Âµs
+2026-10-01 11:40:15,972 [INFO] t=2026-10-01T11:40:15+0530 lvl=info msg=start pg=/api/tunnels id=6878382d14f112ca
+2026-10-01 11:40:15,972 [INFO] t=2026-10-01T11:40:15+0530 lvl=info msg=end pg=/api/tunnels id=6878382d14f112ca status=200 dur=0s
+2026-10-01 11:40:15,974 [INFO] t=2026-10-01T11:40:15+0530 lvl=info msg=start pg=/api/tunnels id=a39aeb783d67b4f8
+2026-10-01 11:40:15,975 [INFO] t=2026-10-01T11:40:15+0530 lvl=info msg=end pg=/api/tunnels id=a39aeb783d67b4f8 status=200 dur=0s
+2026-10-01 11:40:15,978 [INFO] t=2026-10-01T11:40:15+0530 lvl=info msg=start pg=/api/tunnels id=66a71324f4e7241f
+2026-10-01 11:40:16,359 [INFO] t=2026-10-01T11:40:16+0530 lvl=info msg="started tunnel" obj=tunnels name=http-8500-848bcf94-1dae-4735-a064-8fa7459615ad addr=http://localhost:8500 url=https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 11:40:16,362 [INFO] t=2026-10-01T11:40:16+0530 lvl=info msg=end pg=/api/tunnels id=66a71324f4e7241f status=201 dur=380.4381ms
+2026-10-01 11:40:29,579 [INFO] t=2026-10-01T11:40:29+0530 lvl=info msg="join connections" obj=join id=fbe62ac78f87 l=[::1]:8500 r=149.154.161.200:48500
+2026-10-01 11:40:34,319 [INFO] t=2026-10-01T11:40:34+0530 lvl=info msg="join connections" obj=join id=2936991bf09b l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:39366
+2026-10-01 11:40:35,745 [INFO] t=2026-10-01T11:40:35+0530 lvl=info msg="join connections" obj=join id=ea3e2acadbcc l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:39382
+2026-10-01 11:41:01,203 [INFO] Disconnecting tunnel: https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 11:41:01,208 [INFO] t=2026-10-01T11:41:01+0530 lvl=info msg=start pg=/api/tunnels/http-8500-848bcf94-1dae-4735-a064-8fa7459615ad id=f4ed27271f581046
+2026-10-01 11:41:01,449 [INFO] t=2026-10-01T11:41:01+0530 lvl=info msg=end pg=/api/tunnels/http-8500-848bcf94-1dae-4735-a064-8fa7459615ad id=f4ed27271f581046 status=204 dur=240.9367ms
+2026-10-01 11:41:01,452 [INFO] t=2026-10-01T11:41:01+0530 lvl=info msg="failed to accept connection: Listener closed" obj=tunnels.session clientid=7e3819d810f40dac64b1a6656d9959a7
+2026-10-01 11:41:01,452 [INFO] Killing ngrok process: 8588
+2026-10-01 11:41:01,454 [WARNING] t=2026-10-01T11:41:01+0530 lvl=warn msg="Stopping forwarder" name=http-8500-848bcf94-1dae-4735-a064-8fa7459615ad acceptErr="failed to accept connection: Listener closed"
+2026-10-01 11:41:01,456 [INFO] t=2026-10-01T11:41:01+0530 lvl=info msg="Error handling the forwarder accept error" error="no tunnel found with requested name"
+2026-10-01 11:44:32,440 [INFO] ✅ Workflow cycle completed for: 'Automated 1,000 Daily YouTube Ad Views'
+2026-10-01 11:44:37,442 [INFO] ⚡ Processing Live Target: 'Robotics AI Task Automation AI project' | Budget: $350.0
+2026-10-01 11:45:20,012 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:45:20,676 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 11:45:20,683 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:45:23,777 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 11:45:23,786 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:45:23,802 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:45:24,126 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 11:45:24,133 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:45:24,214 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 11:45:24,217 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:45:28,212 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 11:45:31,215 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 11:45:31,280 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:45:31,583 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 11:45:31,589 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:45:36,337 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 11:45:39,302 [INFO] Updating authtoken for default "config_path" of "ngrok_path": C:\Users\SURESH\AppData\Local\ngrok\ngrok.exe
+2026-10-01 11:45:40,745 [INFO] Opening tunnel named: http-8500-e63cc128-a673-486d-a67c-a35662fee5de
+2026-10-01 11:45:40,749 [INFO] Overriding default auth token
+2026-10-01 11:45:40,986 [INFO] t=2026-10-01T11:45:40+0530 lvl=info msg="no configuration paths supplied"
+2026-10-01 11:45:40,987 [INFO] t=2026-10-01T11:45:40+0530 lvl=info msg="using configuration at default config path" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml
+2026-10-01 11:45:40,987 [INFO] t=2026-10-01T11:45:40+0530 lvl=info msg="open config file" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml err=<nil>
+2026-10-01 11:45:40,988 [INFO] t=2026-10-01T11:45:40+0530 lvl=info msg="FIPS 140 mode" enabled=false
+2026-10-01 11:45:41,129 [INFO] t=2026-10-01T11:45:41+0530 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+2026-10-01 11:45:42,064 [INFO] t=2026-10-01T11:45:42+0530 lvl=info msg="client session established" obj=tunnels.session
+2026-10-01 11:45:42,065 [INFO] t=2026-10-01T11:45:42+0530 lvl=info msg="tunnel session started" obj=tunnels.session
+2026-10-01 11:45:42,068 [INFO] t=2026-10-01T11:45:42+0530 lvl=info msg=start pg=/api/tunnels id=7c3aeb93f9f85f98
+2026-10-01 11:45:42,070 [INFO] t=2026-10-01T11:45:42+0530 lvl=info msg=end pg=/api/tunnels id=7c3aeb93f9f85f98 status=200 dur=555Âµs
+2026-10-01 11:45:42,072 [INFO] t=2026-10-01T11:45:42+0530 lvl=info msg=start pg=/api/tunnels id=755c868753617997
+2026-10-01 11:45:42,073 [INFO] t=2026-10-01T11:45:42+0530 lvl=info msg=end pg=/api/tunnels id=755c868753617997 status=200 dur=0s
+2026-10-01 11:45:42,074 [INFO] t=2026-10-01T11:45:42+0530 lvl=info msg=start pg=/api/tunnels id=ab31c10322c05295
+2026-10-01 11:45:42,075 [INFO] t=2026-10-01T11:45:42+0530 lvl=info msg=end pg=/api/tunnels id=ab31c10322c05295 status=200 dur=0s
+2026-10-01 11:45:42,076 [INFO] t=2026-10-01T11:45:42+0530 lvl=info msg=start pg=/api/tunnels id=52f3710b32cc014a
+2026-10-01 11:45:42,461 [INFO] t=2026-10-01T11:45:42+0530 lvl=info msg="started tunnel" obj=tunnels name=http-8500-e63cc128-a673-486d-a67c-a35662fee5de addr=http://localhost:8500 url=https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 11:45:42,463 [INFO] t=2026-10-01T11:45:42+0530 lvl=info msg=end pg=/api/tunnels id=52f3710b32cc014a status=201 dur=383.5183ms
+2026-10-01 11:45:55,543 [INFO] t=2026-10-01T11:45:55+0530 lvl=info msg="join connections" obj=join id=70b137b45972 l=[::1]:8500 r=149.154.161.202:45306
+2026-10-01 11:46:08,705 [INFO] t=2026-10-01T11:46:08+0530 lvl=info msg="join connections" obj=join id=4318b6ff075e l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:42184
+2026-10-01 11:46:34,563 [INFO] Disconnecting tunnel: https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 11:46:34,568 [INFO] t=2026-10-01T11:46:34+0530 lvl=info msg=start pg=/api/tunnels/http-8500-e63cc128-a673-486d-a67c-a35662fee5de id=e79abb499d2f3af2
+2026-10-01 11:46:34,804 [INFO] t=2026-10-01T11:46:34+0530 lvl=info msg=end pg=/api/tunnels/http-8500-e63cc128-a673-486d-a67c-a35662fee5de id=e79abb499d2f3af2 status=204 dur=235.9181ms
+2026-10-01 11:46:34,807 [INFO] t=2026-10-01T11:46:34+0530 lvl=info msg="failed to accept connection: Listener closed" obj=tunnels.session clientid=6090186348770ec371c97d6513f23931
+2026-10-01 11:46:34,807 [INFO] Killing ngrok process: 9764
+2026-10-01 11:46:34,808 [WARNING] t=2026-10-01T11:46:34+0530 lvl=warn msg="Stopping forwarder" name=http-8500-e63cc128-a673-486d-a67c-a35662fee5de acceptErr="failed to accept connection: Listener closed"
+2026-10-01 11:46:34,811 [INFO] t=2026-10-01T11:46:34+0530 lvl=info msg="Error handling the forwarder accept error" error="no tunnel found with requested name"
+2026-10-01 11:47:18,247 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:47:18,924 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 11:47:18,930 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:47:21,284 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 11:47:21,295 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:47:21,307 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:47:21,651 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 11:47:21,657 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:47:21,741 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 11:47:21,744 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:47:25,259 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 11:47:25,945 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 11:47:25,952 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:47:26,813 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 11:47:26,816 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:47:30,325 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 11:47:35,335 [INFO] Updating authtoken for default "config_path" of "ngrok_path": C:\Users\SURESH\AppData\Local\ngrok\ngrok.exe
+2026-10-01 11:47:35,476 [INFO] Opening tunnel named: http-8500-32da7ca4-2ca6-4690-956a-d0b54a86fdb2
+2026-10-01 11:47:35,479 [INFO] Overriding default auth token
+2026-10-01 11:47:35,538 [INFO] t=2026-10-01T11:47:35+0530 lvl=info msg="no configuration paths supplied"
+2026-10-01 11:47:35,539 [INFO] t=2026-10-01T11:47:35+0530 lvl=info msg="using configuration at default config path" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml
+2026-10-01 11:47:35,540 [INFO] t=2026-10-01T11:47:35+0530 lvl=info msg="open config file" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml err=<nil>
+2026-10-01 11:47:35,541 [INFO] t=2026-10-01T11:47:35+0530 lvl=info msg="FIPS 140 mode" enabled=false
+2026-10-01 11:47:35,716 [INFO] t=2026-10-01T11:47:35+0530 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+2026-10-01 11:47:36,555 [INFO] t=2026-10-01T11:47:36+0530 lvl=info msg="client session established" obj=tunnels.session
+2026-10-01 11:47:36,556 [INFO] t=2026-10-01T11:47:36+0530 lvl=info msg="tunnel session started" obj=tunnels.session
+2026-10-01 11:47:36,562 [INFO] t=2026-10-01T11:47:36+0530 lvl=info msg=start pg=/api/tunnels id=6432c1e9b76a4eba
+2026-10-01 11:47:36,563 [INFO] t=2026-10-01T11:47:36+0530 lvl=info msg=end pg=/api/tunnels id=6432c1e9b76a4eba status=200 dur=787.3Âµs
+2026-10-01 11:47:36,564 [INFO] t=2026-10-01T11:47:36+0530 lvl=info msg=start pg=/api/tunnels id=b4cda3760aa6f422
+2026-10-01 11:47:36,567 [INFO] t=2026-10-01T11:47:36+0530 lvl=info msg=end pg=/api/tunnels id=b4cda3760aa6f422 status=200 dur=524.9Âµs
+2026-10-01 11:47:36,569 [INFO] t=2026-10-01T11:47:36+0530 lvl=info msg=start pg=/api/tunnels id=b5ee986ee3a8e15f
+2026-10-01 11:47:36,571 [INFO] t=2026-10-01T11:47:36+0530 lvl=info msg=end pg=/api/tunnels id=b5ee986ee3a8e15f status=200 dur=0s
+2026-10-01 11:47:36,572 [INFO] t=2026-10-01T11:47:36+0530 lvl=info msg=start pg=/api/tunnels id=bf51939cba4d986c
+2026-10-01 11:47:36,965 [INFO] t=2026-10-01T11:47:36+0530 lvl=info msg="started tunnel" obj=tunnels name=http-8500-32da7ca4-2ca6-4690-956a-d0b54a86fdb2 addr=http://localhost:8500 url=https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 11:47:36,967 [INFO] t=2026-10-01T11:47:36+0530 lvl=info msg=end pg=/api/tunnels id=bf51939cba4d986c status=201 dur=392.837ms
+2026-10-01 11:47:49,546 [INFO] t=2026-10-01T11:47:49+0530 lvl=info msg="join connections" obj=join id=b43dda2ebf17 l=[::1]:8500 r=149.154.161.253:40662
+2026-10-01 11:47:57,151 [INFO] t=2026-10-01T11:47:57+0530 lvl=info msg="join connections" obj=join id=d8eed0476190 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:41006
+2026-10-01 11:48:35,191 [INFO] Disconnecting tunnel: https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 11:48:35,197 [INFO] t=2026-10-01T11:48:35+0530 lvl=info msg=start pg=/api/tunnels/http-8500-32da7ca4-2ca6-4690-956a-d0b54a86fdb2 id=6526014355636b64
+2026-10-01 11:48:35,554 [INFO] t=2026-10-01T11:48:35+0530 lvl=info msg=end pg=/api/tunnels/http-8500-32da7ca4-2ca6-4690-956a-d0b54a86fdb2 id=6526014355636b64 status=204 dur=359.162ms
+2026-10-01 11:48:35,556 [INFO] t=2026-10-01T11:48:35+0530 lvl=info msg="failed to accept connection: Listener closed" obj=tunnels.session clientid=60ded13dd656608506e66bee432a27be
+2026-10-01 11:48:35,557 [INFO] Killing ngrok process: 7812
+2026-10-01 11:48:35,558 [WARNING] t=2026-10-01T11:48:35+0530 lvl=warn msg="Stopping forwarder" name=http-8500-32da7ca4-2ca6-4690-956a-d0b54a86fdb2 acceptErr="failed to accept connection: Listener closed"
+2026-10-01 11:48:35,560 [INFO] t=2026-10-01T11:48:35+0530 lvl=info msg="Error handling the forwarder accept error" error="no tunnel found with requested name"
+2026-10-01 11:49:31,205 [INFO] ✅ Workflow cycle completed for: 'Robotics AI Task Automation AI project'
+2026-10-01 11:49:36,206 [INFO] ⚡ Processing Live Target: 'Browser Automation for Real Estate Data Migration' | Budget: $750.0
+2026-10-01 11:50:19,515 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:50:20,217 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 11:50:20,223 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:50:23,904 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 11:50:23,913 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:50:23,928 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:50:24,305 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 11:50:24,310 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:50:24,401 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 11:50:24,406 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:50:28,605 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 11:50:29,680 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 11:50:29,686 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:50:30,005 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 11:50:30,007 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:50:30,967 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-10-01 11:50:33,974 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 11:50:38,304 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 11:50:41,698 [INFO] Updating authtoken for default "config_path" of "ngrok_path": C:\Users\SURESH\AppData\Local\ngrok\ngrok.exe
+2026-10-01 11:50:41,806 [INFO] Opening tunnel named: http-8500-62c61af4-471b-4a82-b3b7-156a96c19a9a
+2026-10-01 11:50:41,808 [INFO] Overriding default auth token
+2026-10-01 11:50:41,860 [INFO] t=2026-10-01T11:50:41+0530 lvl=info msg="no configuration paths supplied"
+2026-10-01 11:50:41,861 [INFO] t=2026-10-01T11:50:41+0530 lvl=info msg="using configuration at default config path" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml
+2026-10-01 11:50:41,862 [INFO] t=2026-10-01T11:50:41+0530 lvl=info msg="open config file" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml err=<nil>
+2026-10-01 11:50:41,863 [INFO] t=2026-10-01T11:50:41+0530 lvl=info msg="FIPS 140 mode" enabled=false
+2026-10-01 11:50:41,922 [INFO] t=2026-10-01T11:50:41+0530 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+2026-10-01 11:50:42,869 [INFO] t=2026-10-01T11:50:42+0530 lvl=info msg="client session established" obj=tunnels.session
+2026-10-01 11:50:42,871 [INFO] t=2026-10-01T11:50:42+0530 lvl=info msg="tunnel session started" obj=tunnels.session
+2026-10-01 11:50:42,882 [INFO] t=2026-10-01T11:50:42+0530 lvl=info msg=start pg=/api/tunnels id=e17cccfe1fe6103a
+2026-10-01 11:50:42,884 [INFO] t=2026-10-01T11:50:42+0530 lvl=info msg=end pg=/api/tunnels id=e17cccfe1fe6103a status=200 dur=1.324ms
+2026-10-01 11:50:42,889 [INFO] t=2026-10-01T11:50:42+0530 lvl=info msg=start pg=/api/tunnels id=bbfd11167cfa1e8b
+2026-10-01 11:50:42,893 [INFO] t=2026-10-01T11:50:42+0530 lvl=info msg=end pg=/api/tunnels id=bbfd11167cfa1e8b status=200 dur=0s
+2026-10-01 11:50:42,905 [INFO] t=2026-10-01T11:50:42+0530 lvl=info msg=start pg=/api/tunnels id=326a0feb57ba16e8
+2026-10-01 11:50:42,993 [INFO] t=2026-10-01T11:50:42+0530 lvl=info msg=end pg=/api/tunnels id=326a0feb57ba16e8 status=200 dur=1.2248ms
+2026-10-01 11:50:42,996 [INFO] t=2026-10-01T11:50:42+0530 lvl=info msg=start pg=/api/tunnels id=609ad83d00c63de8
+2026-10-01 11:50:43,332 [INFO] t=2026-10-01T11:50:43+0530 lvl=info msg="started tunnel" obj=tunnels name=http-8500-62c61af4-471b-4a82-b3b7-156a96c19a9a addr=http://localhost:8500 url=https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 11:50:43,334 [INFO] t=2026-10-01T11:50:43+0530 lvl=info msg=end pg=/api/tunnels id=609ad83d00c63de8 status=201 dur=374.9754ms
+2026-10-01 11:50:46,786 [INFO] t=2026-10-01T11:50:46+0530 lvl=info msg="join connections" obj=join id=9b61c3b06882 l=[::1]:8500 r=149.154.161.215:57844
+2026-10-01 11:51:22,499 [INFO] t=2026-10-01T11:51:22+0530 lvl=info msg="join connections" obj=join id=c8d53140f4a6 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:46990
+2026-10-01 11:51:58,865 [INFO] Disconnecting tunnel: https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 11:51:58,874 [INFO] t=2026-10-01T11:51:58+0530 lvl=info msg=start pg=/api/tunnels/http-8500-62c61af4-471b-4a82-b3b7-156a96c19a9a id=dde05ad80617dbe9
+2026-10-01 11:51:59,116 [INFO] t=2026-10-01T11:51:59+0530 lvl=info msg=end pg=/api/tunnels/http-8500-62c61af4-471b-4a82-b3b7-156a96c19a9a id=dde05ad80617dbe9 status=204 dur=242.9162ms
+2026-10-01 11:51:59,118 [INFO] t=2026-10-01T11:51:59+0530 lvl=info msg="failed to accept connection: Listener closed" obj=tunnels.session clientid=607168d4b4a5db61fe991d17e041b6d3
+2026-10-01 11:51:59,119 [INFO] Killing ngrok process: 4824
+2026-10-01 11:51:59,121 [WARNING] t=2026-10-01T11:51:59+0530 lvl=warn msg="Stopping forwarder" name=http-8500-62c61af4-471b-4a82-b3b7-156a96c19a9a acceptErr="failed to accept connection: Listener closed"
+2026-10-01 11:51:59,123 [INFO] t=2026-10-01T11:51:59+0530 lvl=info msg="Error handling the forwarder accept error" error="no tunnel found with requested name"
+2026-10-01 11:52:44,990 [INFO] ✅ Workflow cycle completed for: 'Browser Automation for Real Estate Data Migration'
+2026-10-01 11:52:49,992 [INFO] ⚡ Processing Live Target: 'Autonomous AI Freight Platform Development' | Budget: $250.0
+2026-10-01 11:55:46,916 [INFO] 🛑 [24/7 Scheduler] Stopped by operator.
+2026-10-01 12:44:41,878 [INFO] ============================================================
+2026-10-01 12:44:41,887 [INFO] 🚀 [24/7 Scheduler] Started active daemon loop (Interval: 15m)
+2026-10-01 12:44:41,887 [INFO] ============================================================
+2026-10-01 12:45:04,669 [WARNING] Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+2026-10-01 12:45:08,182 [INFO] 📡 [Scan Cycle] Checking live freelance market at 2026-10-01 12:45:08...
+2026-10-01 12:45:10,393 [INFO] 🎯 Found 5 fresh qualified live opportunity(ies)!
+2026-10-01 12:45:10,394 [INFO] ⚡ Processing Live Target: 'Urban Heat GIS Analysis Automation' | Budget: $350.0
+2026-10-01 12:45:36,592 [INFO] 📤 Preparing official proposal dispatch to: client.live@freelance-market.com for $350.0
+2026-10-01 12:45:42,246 [INFO] ✅ Proposal email successfully delivered to client.live@freelance-market.com!
+2026-10-01 12:45:57,933 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:45:57,934 [WARNING] Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+2026-10-01 12:46:07,770 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 200 OK"
+2026-10-01 12:46:07,849 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:46:07,878 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:46:08,543 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-10-01 12:46:11,301 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-10-01 12:46:11,608 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:46:14,323 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:46:18,281 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-10-01 12:46:21,303 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:46:25,573 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 12:47:12,405 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 200 OK"
+2026-10-01 12:47:12,583 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:47:27,645 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 200 OK"
+2026-10-01 12:47:31,269 [INFO] Updating authtoken for default "config_path" of "ngrok_path": C:\Users\SURESH\AppData\Local\ngrok\ngrok.exe
+2026-10-01 12:47:32,302 [INFO] Opening tunnel named: http-8500-5c76f5f7-982f-4738-bd26-afabb95c5a8a
+2026-10-01 12:47:32,304 [INFO] Overriding default auth token
+2026-10-01 12:47:32,366 [INFO] t=2026-10-01T12:47:32+0530 lvl=info msg="no configuration paths supplied"
+2026-10-01 12:47:32,367 [INFO] t=2026-10-01T12:47:32+0530 lvl=info msg="using configuration at default config path" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml
+2026-10-01 12:47:32,368 [INFO] t=2026-10-01T12:47:32+0530 lvl=info msg="open config file" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml err=<nil>
+2026-10-01 12:47:32,369 [INFO] t=2026-10-01T12:47:32+0530 lvl=info msg="FIPS 140 mode" enabled=false
+2026-10-01 12:47:32,434 [INFO] t=2026-10-01T12:47:32+0530 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+2026-10-01 12:47:33,365 [INFO] t=2026-10-01T12:47:33+0530 lvl=info msg="client session established" obj=tunnels.session
+2026-10-01 12:47:33,366 [INFO] t=2026-10-01T12:47:33+0530 lvl=info msg="tunnel session started" obj=tunnels.session
+2026-10-01 12:47:33,450 [INFO] t=2026-10-01T12:47:33+0530 lvl=info msg=start pg=/api/tunnels id=5097e5b572ac1729
+2026-10-01 12:47:33,451 [INFO] t=2026-10-01T12:47:33+0530 lvl=info msg=end pg=/api/tunnels id=5097e5b572ac1729 status=200 dur=583.4Âµs
+2026-10-01 12:47:33,452 [INFO] t=2026-10-01T12:47:33+0530 lvl=info msg=start pg=/api/tunnels id=b159cdf7dd1fb151
+2026-10-01 12:47:33,453 [INFO] t=2026-10-01T12:47:33+0530 lvl=info msg=end pg=/api/tunnels id=b159cdf7dd1fb151 status=200 dur=0s
+2026-10-01 12:47:33,455 [INFO] t=2026-10-01T12:47:33+0530 lvl=info msg=start pg=/api/tunnels id=73cb34cdfe007b89
+2026-10-01 12:47:33,455 [INFO] t=2026-10-01T12:47:33+0530 lvl=info msg=end pg=/api/tunnels id=73cb34cdfe007b89 status=200 dur=0s
+2026-10-01 12:47:33,474 [INFO] t=2026-10-01T12:47:33+0530 lvl=info msg=start pg=/api/tunnels id=c2483eae0563604c
+2026-10-01 12:47:33,844 [INFO] t=2026-10-01T12:47:33+0530 lvl=info msg="started tunnel" obj=tunnels name=http-8500-5c76f5f7-982f-4738-bd26-afabb95c5a8a addr=http://localhost:8500 url=https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 12:47:33,846 [INFO] t=2026-10-01T12:47:33+0530 lvl=info msg=end pg=/api/tunnels id=c2483eae0563604c status=201 dur=369.7614ms
+2026-10-01 12:47:36,949 [INFO] t=2026-10-01T12:47:36+0530 lvl=info msg="join connections" obj=join id=817830494c67 l=[::1]:8500 r=149.154.161.213:54742
+2026-10-01 12:48:09,191 [INFO] t=2026-10-01T12:48:09+0530 lvl=info msg="join connections" obj=join id=3fc71f95586d l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:42742
+2026-10-01 12:48:12,447 [INFO] t=2026-10-01T12:48:12+0530 lvl=info msg="join connections" obj=join id=c584a93e0c86 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:42744
+2026-10-01 12:48:29,125 [INFO] Disconnecting tunnel: https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 12:48:29,127 [INFO] t=2026-10-01T12:48:29+0530 lvl=info msg=start pg=/api/tunnels/http-8500-5c76f5f7-982f-4738-bd26-afabb95c5a8a id=02f789437500abca
+2026-10-01 12:48:29,402 [INFO] t=2026-10-01T12:48:29+0530 lvl=info msg=end pg=/api/tunnels/http-8500-5c76f5f7-982f-4738-bd26-afabb95c5a8a id=02f789437500abca status=204 dur=274.8499ms
+2026-10-01 12:48:29,403 [INFO] t=2026-10-01T12:48:29+0530 lvl=info msg="failed to accept connection: Listener closed" obj=tunnels.session clientid=a2fc3a734406ab88e8682decb7135028
+2026-10-01 12:48:29,403 [INFO] Killing ngrok process: 7184
+2026-10-01 12:48:29,404 [WARNING] t=2026-10-01T12:48:29+0530 lvl=warn msg="Stopping forwarder" name=http-8500-5c76f5f7-982f-4738-bd26-afabb95c5a8a acceptErr="failed to accept connection: Listener closed"
+2026-10-01 12:48:29,405 [INFO] t=2026-10-01T12:48:29+0530 lvl=info msg="Error handling the forwarder accept error" error="no tunnel found with requested name"
+2026-10-01 12:51:01,284 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:51:16,229 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-10-01 12:51:19,247 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:51:20,309 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-10-01 12:51:23,326 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:51:29,781 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 12:51:30,279 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:51:30,283 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:51:33,483 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-10-01 12:51:34,080 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-10-01 12:51:36,498 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:51:37,098 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:51:42,215 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-10-01 12:51:45,232 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:51:48,271 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-10-01 12:51:49,851 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 12:51:51,276 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:51:54,701 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 12:51:54,713 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:51:55,078 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 12:51:55,081 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:51:58,680 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 12:52:03,083 [INFO] Updating authtoken for default "config_path" of "ngrok_path": C:\Users\SURESH\AppData\Local\ngrok\ngrok.exe
+2026-10-01 12:52:03,230 [INFO] Opening tunnel named: http-8500-77874135-d645-4d92-b883-b1dc1593f043
+2026-10-01 12:52:03,232 [INFO] Overriding default auth token
+2026-10-01 12:52:03,291 [INFO] t=2026-10-01T12:52:03+0530 lvl=info msg="no configuration paths supplied"
+2026-10-01 12:52:03,292 [INFO] t=2026-10-01T12:52:03+0530 lvl=info msg="using configuration at default config path" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml
+2026-10-01 12:52:03,292 [INFO] t=2026-10-01T12:52:03+0530 lvl=info msg="open config file" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml err=<nil>
+2026-10-01 12:52:03,293 [INFO] t=2026-10-01T12:52:03+0530 lvl=info msg="FIPS 140 mode" enabled=false
+2026-10-01 12:52:03,351 [INFO] t=2026-10-01T12:52:03+0530 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+2026-10-01 12:52:04,203 [INFO] t=2026-10-01T12:52:04+0530 lvl=info msg="client session established" obj=tunnels.session
+2026-10-01 12:52:04,204 [INFO] t=2026-10-01T12:52:04+0530 lvl=info msg="tunnel session started" obj=tunnels.session
+2026-10-01 12:52:04,208 [INFO] t=2026-10-01T12:52:04+0530 lvl=info msg=start pg=/api/tunnels id=abd0ba643d7f458a
+2026-10-01 12:52:04,209 [INFO] t=2026-10-01T12:52:04+0530 lvl=info msg=end pg=/api/tunnels id=abd0ba643d7f458a status=200 dur=572.6Âµs
+2026-10-01 12:52:04,210 [INFO] t=2026-10-01T12:52:04+0530 lvl=info msg=start pg=/api/tunnels id=9afe187f0dc0161e
+2026-10-01 12:52:04,211 [INFO] t=2026-10-01T12:52:04+0530 lvl=info msg=end pg=/api/tunnels id=9afe187f0dc0161e status=200 dur=194.3Âµs
+2026-10-01 12:52:04,212 [INFO] t=2026-10-01T12:52:04+0530 lvl=info msg=start pg=/api/tunnels id=7b43d8f6bb9f494f
+2026-10-01 12:52:04,214 [INFO] t=2026-10-01T12:52:04+0530 lvl=info msg=end pg=/api/tunnels id=7b43d8f6bb9f494f status=200 dur=517Âµs
+2026-10-01 12:52:04,217 [INFO] t=2026-10-01T12:52:04+0530 lvl=info msg=start pg=/api/tunnels id=fee1c08cd2ba7f42
+2026-10-01 12:52:04,596 [INFO] t=2026-10-01T12:52:04+0530 lvl=info msg="started tunnel" obj=tunnels name=http-8500-77874135-d645-4d92-b883-b1dc1593f043 addr=http://localhost:8500 url=https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 12:52:04,646 [INFO] t=2026-10-01T12:52:04+0530 lvl=info msg=end pg=/api/tunnels id=fee1c08cd2ba7f42 status=201 dur=376.0294ms
+2026-10-01 12:52:07,786 [INFO] t=2026-10-01T12:52:07+0530 lvl=info msg="join connections" obj=join id=0a8aa48d4760 l=[::1]:8500 r=149.154.161.249:39794
+2026-10-01 12:52:11,435 [INFO] t=2026-10-01T12:52:11+0530 lvl=info msg="join connections" obj=join id=21a2f722be81 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:41806
+2026-10-01 12:52:12,444 [INFO] t=2026-10-01T12:52:12+0530 lvl=info msg="join connections" obj=join id=02d523b25199 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:41806
+2026-10-01 12:52:17,195 [INFO] t=2026-10-01T12:52:17+0530 lvl=info msg="join connections" obj=join id=09047160b485 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:41806
+2026-10-01 12:52:18,073 [INFO] t=2026-10-01T12:52:18+0530 lvl=info msg="join connections" obj=join id=6cbbe78cd029 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:41806
+2026-10-01 12:52:36,422 [INFO] t=2026-10-01T12:52:36+0530 lvl=info msg="join connections" obj=join id=aad90032d0ba l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:41806
+2026-10-01 12:52:37,443 [INFO] t=2026-10-01T12:52:37+0530 lvl=info msg="join connections" obj=join id=8d7603b1eb65 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:41806
+2026-10-01 12:53:04,985 [INFO] Disconnecting tunnel: https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 12:53:05,000 [INFO] t=2026-10-01T12:53:04+0530 lvl=info msg=start pg=/api/tunnels/http-8500-77874135-d645-4d92-b883-b1dc1593f043 id=82d9b30ff1e32dd9
+2026-10-01 12:53:05,236 [INFO] t=2026-10-01T12:53:05+0530 lvl=info msg=end pg=/api/tunnels/http-8500-77874135-d645-4d92-b883-b1dc1593f043 id=82d9b30ff1e32dd9 status=204 dur=236.5088ms
+2026-10-01 12:53:05,237 [INFO] t=2026-10-01T12:53:05+0530 lvl=info msg="failed to accept connection: Listener closed" obj=tunnels.session clientid=3cae68b2feaf74fcb1a97d74d0f04381
+2026-10-01 12:53:05,238 [INFO] Killing ngrok process: 11192
+2026-10-01 12:53:05,239 [WARNING] t=2026-10-01T12:53:05+0530 lvl=warn msg="Stopping forwarder" name=http-8500-77874135-d645-4d92-b883-b1dc1593f043 acceptErr="failed to accept connection: Listener closed"
+2026-10-01 12:53:05,239 [INFO] t=2026-10-01T12:53:05+0530 lvl=info msg="Error handling the forwarder accept error" error="no tunnel found with requested name"
+2026-10-01 12:53:06,249 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:53:07,803 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-10-01 12:53:10,816 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:53:16,023 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 200 OK"
+2026-10-01 12:53:16,026 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:53:16,030 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:53:18,327 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-10-01 12:53:21,336 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:53:31,014 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-10-01 12:53:34,031 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:53:35,242 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-10-01 12:53:36,164 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-10-01 12:53:38,251 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:53:39,176 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:53:42,862 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 12:53:43,773 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-10-01 12:53:46,783 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:53:50,671 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 12:53:50,675 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:53:51,038 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 12:53:51,040 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:53:54,508 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 12:53:57,435 [INFO] Updating authtoken for default "config_path" of "ngrok_path": C:\Users\SURESH\AppData\Local\ngrok\ngrok.exe
+2026-10-01 12:53:57,529 [INFO] Opening tunnel named: http-8500-d1bca1b9-b2f5-4e8f-91b9-bf7a49744c5a
+2026-10-01 12:53:57,531 [INFO] Overriding default auth token
+2026-10-01 12:53:57,589 [INFO] t=2026-10-01T12:53:57+0530 lvl=info msg="no configuration paths supplied"
+2026-10-01 12:53:57,589 [INFO] t=2026-10-01T12:53:57+0530 lvl=info msg="using configuration at default config path" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml
+2026-10-01 12:53:57,590 [INFO] t=2026-10-01T12:53:57+0530 lvl=info msg="open config file" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml err=<nil>
+2026-10-01 12:53:57,591 [INFO] t=2026-10-01T12:53:57+0530 lvl=info msg="FIPS 140 mode" enabled=false
+2026-10-01 12:53:57,654 [INFO] t=2026-10-01T12:53:57+0530 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+2026-10-01 12:53:59,065 [INFO] t=2026-10-01T12:53:59+0530 lvl=info msg="client session established" obj=tunnels.session
+2026-10-01 12:53:59,065 [INFO] t=2026-10-01T12:53:59+0530 lvl=info msg="tunnel session started" obj=tunnels.session
+2026-10-01 12:53:59,069 [INFO] t=2026-10-01T12:53:59+0530 lvl=info msg=start pg=/api/tunnels id=0aa12c126456874c
+2026-10-01 12:53:59,070 [INFO] t=2026-10-01T12:53:59+0530 lvl=info msg=end pg=/api/tunnels id=0aa12c126456874c status=200 dur=590.5Âµs
+2026-10-01 12:53:59,071 [INFO] t=2026-10-01T12:53:59+0530 lvl=info msg=start pg=/api/tunnels id=186a52eb1900aac2
+2026-10-01 12:53:59,073 [INFO] t=2026-10-01T12:53:59+0530 lvl=info msg=end pg=/api/tunnels id=186a52eb1900aac2 status=200 dur=0s
+2026-10-01 12:53:59,074 [INFO] t=2026-10-01T12:53:59+0530 lvl=info msg=start pg=/api/tunnels id=9ec2cfd6da473a6c
+2026-10-01 12:53:59,076 [INFO] t=2026-10-01T12:53:59+0530 lvl=info msg=end pg=/api/tunnels id=9ec2cfd6da473a6c status=200 dur=0s
+2026-10-01 12:53:59,078 [INFO] t=2026-10-01T12:53:59+0530 lvl=info msg=start pg=/api/tunnels id=58c5857270222fa0
+2026-10-01 12:53:59,452 [INFO] t=2026-10-01T12:53:59+0530 lvl=info msg="started tunnel" obj=tunnels name=http-8500-d1bca1b9-b2f5-4e8f-91b9-bf7a49744c5a addr=http://localhost:8500 url=https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 12:53:59,453 [INFO] t=2026-10-01T12:53:59+0530 lvl=info msg=end pg=/api/tunnels id=58c5857270222fa0 status=201 dur=372.6573ms
+2026-10-01 12:54:12,646 [INFO] t=2026-10-01T12:54:12+0530 lvl=info msg="join connections" obj=join id=30d883ebd0ea l=[::1]:8500 r=149.154.161.236:45670
+2026-10-01 12:54:21,992 [INFO] t=2026-10-01T12:54:21+0530 lvl=info msg="join connections" obj=join id=73374a7ffcd6 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:40552
+2026-10-01 12:54:23,082 [INFO] t=2026-10-01T12:54:23+0530 lvl=info msg="join connections" obj=join id=71673d398644 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:40552
+2026-10-01 12:54:55,998 [INFO] t=2026-10-01T12:54:55+0530 lvl=info msg="join connections" obj=join id=54aa0337586e l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:40552
+2026-10-01 12:54:56,962 [INFO] t=2026-10-01T12:54:56+0530 lvl=info msg="join connections" obj=join id=37855fe2d2fb l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:40552
+2026-10-01 12:55:08,249 [INFO] Disconnecting tunnel: https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 12:55:08,251 [INFO] t=2026-10-01T12:55:08+0530 lvl=info msg=start pg=/api/tunnels/http-8500-d1bca1b9-b2f5-4e8f-91b9-bf7a49744c5a id=3e6728c9bbcc569f
+2026-10-01 12:55:08,489 [INFO] t=2026-10-01T12:55:08+0530 lvl=info msg=end pg=/api/tunnels/http-8500-d1bca1b9-b2f5-4e8f-91b9-bf7a49744c5a id=3e6728c9bbcc569f status=204 dur=236.8828ms
+2026-10-01 12:55:08,491 [INFO] t=2026-10-01T12:55:08+0530 lvl=info msg="failed to accept connection: Listener closed" obj=tunnels.session clientid=1dad4221101073d32ef891ae2a52309f
+2026-10-01 12:55:08,491 [INFO] Killing ngrok process: 11044
+2026-10-01 12:55:08,494 [WARNING] t=2026-10-01T12:55:08+0530 lvl=warn msg="Stopping forwarder" name=http-8500-d1bca1b9-b2f5-4e8f-91b9-bf7a49744c5a acceptErr="failed to accept connection: Listener closed"
+2026-10-01 12:55:08,496 [INFO] t=2026-10-01T12:55:08+0530 lvl=info msg="Error handling the forwarder accept error" error="no tunnel found with requested name"
+2026-10-01 12:56:08,132 [INFO] ✅ Workflow cycle completed for: 'Urban Heat GIS Analysis Automation'
+2026-10-01 12:56:13,133 [INFO] ⚡ Processing Live Target: 'AI Task Automation Engineer' | Budget: $350.0
+2026-10-01 12:57:01,241 [INFO] 📤 Preparing official proposal dispatch to: client.live@freelance-market.com for $350.0
+2026-10-01 12:57:07,675 [INFO] ✅ Proposal email successfully delivered to client.live@freelance-market.com!
+2026-10-01 12:57:20,876 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:57:21,840 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-10-01 12:57:24,859 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:57:25,788 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-10-01 12:57:28,806 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:57:32,311 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 12:57:32,321 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:57:32,347 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:57:32,859 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 12:57:32,865 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:57:33,675 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-10-01 12:57:36,686 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:57:37,072 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 12:57:37,078 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:57:38,453 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 12:57:39,373 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-10-01 12:57:42,380 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:57:46,819 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 12:57:46,832 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:57:47,165 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 12:57:47,171 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 12:57:50,434 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 12:57:53,246 [INFO] Updating authtoken for default "config_path" of "ngrok_path": C:\Users\SURESH\AppData\Local\ngrok\ngrok.exe
+2026-10-01 12:57:53,796 [INFO] Opening tunnel named: http-8500-65c706a9-1cfc-4e13-82cc-2004004b085b
+2026-10-01 12:57:53,798 [INFO] Overriding default auth token
+2026-10-01 12:57:53,857 [INFO] t=2026-10-01T12:57:53+0530 lvl=info msg="no configuration paths supplied"
+2026-10-01 12:57:53,858 [INFO] t=2026-10-01T12:57:53+0530 lvl=info msg="using configuration at default config path" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml
+2026-10-01 12:57:53,859 [INFO] t=2026-10-01T12:57:53+0530 lvl=info msg="open config file" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml err=<nil>
+2026-10-01 12:57:53,860 [INFO] t=2026-10-01T12:57:53+0530 lvl=info msg="FIPS 140 mode" enabled=false
+2026-10-01 12:57:53,916 [INFO] t=2026-10-01T12:57:53+0530 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+2026-10-01 12:57:54,686 [INFO] t=2026-10-01T12:57:54+0530 lvl=info msg="client session established" obj=tunnels.session
+2026-10-01 12:57:54,688 [INFO] t=2026-10-01T12:57:54+0530 lvl=info msg="tunnel session started" obj=tunnels.session
+2026-10-01 12:57:54,697 [INFO] t=2026-10-01T12:57:54+0530 lvl=info msg=start pg=/api/tunnels id=ab2fcd36c6623d23
+2026-10-01 12:57:54,699 [INFO] t=2026-10-01T12:57:54+0530 lvl=info msg=end pg=/api/tunnels id=ab2fcd36c6623d23 status=200 dur=1.6954ms
+2026-10-01 12:57:54,704 [INFO] t=2026-10-01T12:57:54+0530 lvl=info msg=start pg=/api/tunnels id=e5efabf849836b72
+2026-10-01 12:57:54,706 [INFO] t=2026-10-01T12:57:54+0530 lvl=info msg=end pg=/api/tunnels id=e5efabf849836b72 status=200 dur=0s
+2026-10-01 12:57:54,713 [INFO] t=2026-10-01T12:57:54+0530 lvl=info msg=start pg=/api/tunnels id=a947293a623cd2e3
+2026-10-01 12:57:54,715 [INFO] t=2026-10-01T12:57:54+0530 lvl=info msg=end pg=/api/tunnels id=a947293a623cd2e3 status=200 dur=0s
+2026-10-01 12:57:54,716 [INFO] t=2026-10-01T12:57:54+0530 lvl=info msg=start pg=/api/tunnels id=b2d2f05843f7df5d
+2026-10-01 12:57:55,077 [INFO] t=2026-10-01T12:57:55+0530 lvl=info msg="started tunnel" obj=tunnels name=http-8500-65c706a9-1cfc-4e13-82cc-2004004b085b addr=http://localhost:8500 url=https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 12:57:55,078 [INFO] t=2026-10-01T12:57:55+0530 lvl=info msg=end pg=/api/tunnels id=b2d2f05843f7df5d status=201 dur=361.0129ms
+2026-10-01 12:58:08,169 [INFO] t=2026-10-01T12:58:08+0530 lvl=info msg="join connections" obj=join id=256c88d92185 l=[::1]:8500 r=149.154.161.233:36328
+2026-10-01 12:58:16,589 [INFO] t=2026-10-01T12:58:16+0530 lvl=info msg="join connections" obj=join id=8e3c06c470b4 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:48246
+2026-10-01 12:58:17,782 [INFO] t=2026-10-01T12:58:17+0530 lvl=info msg="join connections" obj=join id=b6ade964eb3c l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:48250
+2026-10-01 12:58:17,997 [INFO] t=2026-10-01T12:58:17+0530 lvl=info msg="join connections" obj=join id=b87f36e6154a l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:48250
+2026-10-01 12:59:52,423 [INFO] Disconnecting tunnel: https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 12:59:52,425 [INFO] t=2026-10-01T12:59:52+0530 lvl=info msg=start pg=/api/tunnels/http-8500-65c706a9-1cfc-4e13-82cc-2004004b085b id=4ff9afea38b2101c
+2026-10-01 12:59:52,659 [INFO] t=2026-10-01T12:59:52+0530 lvl=info msg=end pg=/api/tunnels/http-8500-65c706a9-1cfc-4e13-82cc-2004004b085b id=4ff9afea38b2101c status=204 dur=234.0525ms
+2026-10-01 12:59:52,660 [INFO] Killing ngrok process: 4652
+2026-10-01 12:59:52,661 [INFO] t=2026-10-01T12:59:52+0530 lvl=info msg="failed to accept connection: Listener closed" obj=tunnels.session clientid=40ec9e1b29700a5307cff0bde4888edb
+2026-10-01 12:59:52,662 [WARNING] t=2026-10-01T12:59:52+0530 lvl=warn msg="Stopping forwarder" name=http-8500-65c706a9-1cfc-4e13-82cc-2004004b085b acceptErr="failed to accept connection: Listener closed"
+2026-10-01 12:59:52,663 [INFO] t=2026-10-01T12:59:52+0530 lvl=info msg="Error handling the forwarder accept error" error="no tunnel found with requested name"
+2026-10-01 13:00:15,156 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:00:15,848 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 13:00:15,856 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:00:19,910 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 13:00:19,920 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:00:19,933 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:00:20,243 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 13:00:20,248 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:00:20,325 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 13:00:20,329 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:00:24,668 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 13:00:26,012 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 13:00:26,015 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:00:26,371 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 13:00:26,374 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:00:32,169 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 13:00:35,061 [INFO] Updating authtoken for default "config_path" of "ngrok_path": C:\Users\SURESH\AppData\Local\ngrok\ngrok.exe
+2026-10-01 13:00:35,152 [INFO] Opening tunnel named: http-8500-e2611379-d8b6-4a15-8fce-dd95a8d85c67
+2026-10-01 13:00:35,154 [INFO] Overriding default auth token
+2026-10-01 13:00:35,210 [INFO] t=2026-10-01T13:00:35+0530 lvl=info msg="no configuration paths supplied"
+2026-10-01 13:00:35,212 [INFO] t=2026-10-01T13:00:35+0530 lvl=info msg="using configuration at default config path" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml
+2026-10-01 13:00:35,214 [INFO] t=2026-10-01T13:00:35+0530 lvl=info msg="open config file" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml err=<nil>
+2026-10-01 13:00:35,215 [INFO] t=2026-10-01T13:00:35+0530 lvl=info msg="FIPS 140 mode" enabled=false
+2026-10-01 13:00:35,282 [INFO] t=2026-10-01T13:00:35+0530 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+2026-10-01 13:00:37,877 [INFO] t=2026-10-01T13:00:37+0530 lvl=info msg="client session established" obj=tunnels.session
+2026-10-01 13:00:37,878 [INFO] t=2026-10-01T13:00:37+0530 lvl=info msg="tunnel session started" obj=tunnels.session
+2026-10-01 13:00:37,881 [INFO] t=2026-10-01T13:00:37+0530 lvl=info msg=start pg=/api/tunnels id=07631be24c7c54f5
+2026-10-01 13:00:37,882 [INFO] t=2026-10-01T13:00:37+0530 lvl=info msg=end pg=/api/tunnels id=07631be24c7c54f5 status=200 dur=2.6031ms
+2026-10-01 13:00:37,883 [INFO] t=2026-10-01T13:00:37+0530 lvl=info msg=start pg=/api/tunnels id=2a5c0ba81dc50d28
+2026-10-01 13:00:37,883 [INFO] t=2026-10-01T13:00:37+0530 lvl=info msg=end pg=/api/tunnels id=2a5c0ba81dc50d28 status=200 dur=0s
+2026-10-01 13:00:37,885 [INFO] t=2026-10-01T13:00:37+0530 lvl=info msg=start pg=/api/tunnels id=5eb8dee4401ee4f9
+2026-10-01 13:00:37,886 [INFO] t=2026-10-01T13:00:37+0530 lvl=info msg=end pg=/api/tunnels id=5eb8dee4401ee4f9 status=200 dur=0s
+2026-10-01 13:00:37,887 [INFO] t=2026-10-01T13:00:37+0530 lvl=info msg=start pg=/api/tunnels id=79e08791cd809bdc
+2026-10-01 13:00:38,656 [INFO] t=2026-10-01T13:00:38+0530 lvl=info msg="started tunnel" obj=tunnels name=http-8500-e2611379-d8b6-4a15-8fce-dd95a8d85c67 addr=http://localhost:8500 url=https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 13:00:38,657 [INFO] t=2026-10-01T13:00:38+0530 lvl=info msg=end pg=/api/tunnels id=79e08791cd809bdc status=201 dur=768.3738ms
+2026-10-01 13:00:41,757 [INFO] t=2026-10-01T13:00:41+0530 lvl=info msg="join connections" obj=join id=fdb40e0093c8 l=[::1]:8500 r=149.154.161.246:50250
+2026-10-01 13:00:50,025 [INFO] t=2026-10-01T13:00:50+0530 lvl=info msg="join connections" obj=join id=f41bcc8a0c9d l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:47810
+2026-10-01 13:00:51,401 [INFO] t=2026-10-01T13:00:51+0530 lvl=info msg="join connections" obj=join id=4bd733f25cb5 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:47810
+2026-10-01 13:00:51,404 [INFO] t=2026-10-01T13:00:51+0530 lvl=info msg="join connections" obj=join id=eb766aff5001 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:47810
+2026-10-01 13:01:04,702 [INFO] t=2026-10-01T13:01:04+0530 lvl=info msg="join connections" obj=join id=06303905008d l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:47810
+2026-10-01 13:01:05,764 [INFO] t=2026-10-01T13:01:05+0530 lvl=info msg="join connections" obj=join id=c6be953877be l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:47810
+2026-10-01 13:01:05,782 [INFO] t=2026-10-01T13:01:05+0530 lvl=info msg="join connections" obj=join id=61f97d8b74a5 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:47810
+2026-10-01 13:01:35,132 [INFO] Disconnecting tunnel: https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 13:01:35,134 [INFO] t=2026-10-01T13:01:35+0530 lvl=info msg=start pg=/api/tunnels/http-8500-e2611379-d8b6-4a15-8fce-dd95a8d85c67 id=5bf324ad8382e4d9
+2026-10-01 13:01:35,378 [INFO] t=2026-10-01T13:01:35+0530 lvl=info msg=end pg=/api/tunnels/http-8500-e2611379-d8b6-4a15-8fce-dd95a8d85c67 id=5bf324ad8382e4d9 status=204 dur=244.1427ms
+2026-10-01 13:01:35,380 [INFO] t=2026-10-01T13:01:35+0530 lvl=info msg="failed to accept connection: Listener closed" obj=tunnels.session clientid=6507cffee1107aa34d24c6fb31c113f6
+2026-10-01 13:01:35,380 [INFO] Killing ngrok process: 10372
+2026-10-01 13:01:35,381 [WARNING] t=2026-10-01T13:01:35+0530 lvl=warn msg="Stopping forwarder" name=http-8500-e2611379-d8b6-4a15-8fce-dd95a8d85c67 acceptErr="failed to accept connection: Listener closed"
+2026-10-01 13:01:35,382 [INFO] t=2026-10-01T13:01:35+0530 lvl=info msg="Error handling the forwarder accept error" error="no tunnel found with requested name"
+2026-10-01 13:04:38,644 [INFO] ✅ Workflow cycle completed for: 'AI Task Automation Engineer'
+2026-10-01 13:04:43,646 [INFO] ⚡ Processing Live Target: 'Robinhood Day-Trading Automation Script' | Budget: $350.0
+2026-10-01 13:05:23,477 [INFO] 📤 Preparing official proposal dispatch to: client.live@freelance-market.com for $350.0
+2026-10-01 13:05:27,511 [INFO] ✅ Proposal email successfully delivered to client.live@freelance-market.com!
+2026-10-01 13:05:50,666 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:05:51,385 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 13:05:51,392 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:05:52,160 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-10-01 13:05:55,170 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:05:59,130 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 13:05:59,140 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:05:59,162 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:05:59,528 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 13:05:59,535 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:05:59,644 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 13:05:59,647 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:06:04,009 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 13:06:06,823 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 13:06:06,901 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:06:07,238 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 13:06:07,244 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:06:10,922 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 13:06:13,788 [INFO] Updating authtoken for default "config_path" of "ngrok_path": C:\Users\SURESH\AppData\Local\ngrok\ngrok.exe
+2026-10-01 13:06:14,574 [INFO] Opening tunnel named: http-8500-52f60520-5a51-44d2-9010-30f207118cad
+2026-10-01 13:06:14,577 [INFO] Overriding default auth token
+2026-10-01 13:06:14,913 [INFO] t=2026-10-01T13:06:14+0530 lvl=info msg="no configuration paths supplied"
+2026-10-01 13:06:14,914 [INFO] t=2026-10-01T13:06:14+0530 lvl=info msg="using configuration at default config path" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml
+2026-10-01 13:06:14,917 [INFO] t=2026-10-01T13:06:14+0530 lvl=info msg="open config file" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml err=<nil>
+2026-10-01 13:06:15,077 [INFO] t=2026-10-01T13:06:15+0530 lvl=info msg="FIPS 140 mode" enabled=false
+2026-10-01 13:06:15,749 [INFO] t=2026-10-01T13:06:15+0530 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+2026-10-01 13:06:17,019 [INFO] t=2026-10-01T13:06:17+0530 lvl=info msg="client session established" obj=tunnels.session
+2026-10-01 13:06:17,021 [INFO] t=2026-10-01T13:06:17+0530 lvl=info msg="tunnel session started" obj=tunnels.session
+2026-10-01 13:06:17,030 [INFO] t=2026-10-01T13:06:17+0530 lvl=info msg=start pg=/api/tunnels id=1c1c6d37cd5fdc9b
+2026-10-01 13:06:17,032 [INFO] t=2026-10-01T13:06:17+0530 lvl=info msg=end pg=/api/tunnels id=1c1c6d37cd5fdc9b status=200 dur=965.4Âµs
+2026-10-01 13:06:17,037 [INFO] t=2026-10-01T13:06:17+0530 lvl=info msg=start pg=/api/tunnels id=79785de81035ccf5
+2026-10-01 13:06:17,041 [INFO] t=2026-10-01T13:06:17+0530 lvl=info msg=end pg=/api/tunnels id=79785de81035ccf5 status=200 dur=0s
+2026-10-01 13:06:17,052 [INFO] t=2026-10-01T13:06:17+0530 lvl=info msg=start pg=/api/tunnels id=eccb26707fa2f3bf
+2026-10-01 13:06:17,053 [INFO] t=2026-10-01T13:06:17+0530 lvl=info msg=end pg=/api/tunnels id=eccb26707fa2f3bf status=200 dur=0s
+2026-10-01 13:06:17,055 [INFO] t=2026-10-01T13:06:17+0530 lvl=info msg=start pg=/api/tunnels id=f01192352f62feaf
+2026-10-01 13:06:17,415 [INFO] t=2026-10-01T13:06:17+0530 lvl=info msg="started tunnel" obj=tunnels name=http-8500-52f60520-5a51-44d2-9010-30f207118cad addr=http://localhost:8500 url=https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 13:06:17,417 [INFO] t=2026-10-01T13:06:17+0530 lvl=info msg=end pg=/api/tunnels id=f01192352f62feaf status=201 dur=362.1735ms
+2026-10-01 13:06:30,480 [INFO] t=2026-10-01T13:06:30+0530 lvl=info msg="join connections" obj=join id=a396f8920956 l=[::1]:8500 r=149.154.161.244:53052
+2026-10-01 13:06:40,289 [INFO] t=2026-10-01T13:06:40+0530 lvl=info msg="join connections" obj=join id=2aa1a3decd2f l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:49790
+2026-10-01 13:06:41,626 [INFO] t=2026-10-01T13:06:41+0530 lvl=info msg="join connections" obj=join id=6f8931024527 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:49800
+2026-10-01 13:06:41,627 [INFO] t=2026-10-01T13:06:41+0530 lvl=info msg="join connections" obj=join id=cb3acdcf9405 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:49800
+2026-10-01 13:07:08,371 [INFO] Disconnecting tunnel: https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 13:07:08,375 [INFO] t=2026-10-01T13:07:08+0530 lvl=info msg=start pg=/api/tunnels/http-8500-52f60520-5a51-44d2-9010-30f207118cad id=cfda9e067f017547
+2026-10-01 13:07:08,672 [INFO] t=2026-10-01T13:07:08+0530 lvl=info msg=end pg=/api/tunnels/http-8500-52f60520-5a51-44d2-9010-30f207118cad id=cfda9e067f017547 status=204 dur=296.5702ms
+2026-10-01 13:07:08,674 [INFO] t=2026-10-01T13:07:08+0530 lvl=info msg="failed to accept connection: Listener closed" obj=tunnels.session clientid=0557966534d56e3d3fde8d270e03ce8e
+2026-10-01 13:07:08,674 [INFO] Killing ngrok process: 6028
+2026-10-01 13:07:08,675 [WARNING] t=2026-10-01T13:07:08+0530 lvl=warn msg="Stopping forwarder" name=http-8500-52f60520-5a51-44d2-9010-30f207118cad acceptErr="failed to accept connection: Listener closed"
+2026-10-01 13:07:08,678 [INFO] t=2026-10-01T13:07:08+0530 lvl=info msg="Error handling the forwarder accept error" error="no tunnel found with requested name"
+2026-10-01 13:08:29,665 [INFO] 🛑 [24/7 Scheduler] Stopped by operator.
+2026-10-01 13:13:55,944 [INFO] ============================================================
+2026-10-01 13:13:55,951 [INFO] 🚀 [24/7 Scheduler] Started active daemon loop (Interval: 15m)
+2026-10-01 13:13:55,951 [INFO] ============================================================
+2026-10-01 13:14:19,647 [WARNING] Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+2026-10-01 13:14:26,510 [INFO] 📡 [Scan Cycle] Checking live freelance market at 2026-10-01 13:14:26...
+2026-10-01 13:14:28,580 [INFO] 🎯 Found 2 fresh qualified live opportunity(ies)!
+2026-10-01 13:14:28,615 [INFO] ⚡ Processing Live Target: 'Algo Trade Automation' | Budget: $350.0
+2026-10-01 13:15:28,675 [INFO] 📤 Preparing official proposal dispatch to: client.live@freelance-market.com for $350.0
+2026-10-01 13:15:36,290 [INFO] ✅ Proposal email successfully delivered to client.live@freelance-market.com!
+2026-10-01 13:15:52,080 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:15:52,122 [WARNING] Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+2026-10-01 13:15:53,595 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 13:15:53,714 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:15:56,799 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 13:15:56,919 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:15:56,934 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:15:57,214 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 13:15:57,220 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:15:57,307 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 13:15:57,310 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:16:00,923 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 13:16:03,095 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 13:16:03,774 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:16:04,140 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 13:16:04,145 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:16:07,308 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 13:16:14,426 [INFO] Updating authtoken for default "config_path" of "ngrok_path": C:\Users\SURESH\AppData\Local\ngrok\ngrok.exe
+2026-10-01 13:16:56,176 [INFO] Opening tunnel named: http-8500-5660bd97-3013-4e1b-a4be-212e088ea0f1
+2026-10-01 13:16:56,179 [INFO] Overriding default auth token
+2026-10-01 13:16:56,703 [INFO] t=2026-10-01T13:16:56+0530 lvl=info msg="no configuration paths supplied"
+2026-10-01 13:16:56,705 [INFO] t=2026-10-01T13:16:56+0530 lvl=info msg="using configuration at default config path" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml
+2026-10-01 13:16:56,744 [INFO] t=2026-10-01T13:16:56+0530 lvl=info msg="open config file" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml err=<nil>
+2026-10-01 13:16:56,804 [INFO] t=2026-10-01T13:16:56+0530 lvl=info msg="FIPS 140 mode" enabled=false
+2026-10-01 13:16:57,561 [INFO] t=2026-10-01T13:16:57+0530 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+2026-10-01 13:17:01,097 [INFO] t=2026-10-01T13:17:01+0530 lvl=info msg="client session established" obj=tunnels.session
+2026-10-01 13:17:01,099 [INFO] t=2026-10-01T13:17:01+0530 lvl=info msg="tunnel session started" obj=tunnels.session
+2026-10-01 13:17:01,289 [INFO] t=2026-10-01T13:17:01+0530 lvl=info msg=start pg=/api/tunnels id=c4a08ed26b51ca17
+2026-10-01 13:17:01,291 [INFO] t=2026-10-01T13:17:01+0530 lvl=info msg=end pg=/api/tunnels id=c4a08ed26b51ca17 status=200 dur=1.2924ms
+2026-10-01 13:17:01,294 [INFO] t=2026-10-01T13:17:01+0530 lvl=info msg=start pg=/api/tunnels id=f9cfb951d069c19e
+2026-10-01 13:17:01,297 [INFO] t=2026-10-01T13:17:01+0530 lvl=info msg=end pg=/api/tunnels id=f9cfb951d069c19e status=200 dur=0s
+2026-10-01 13:17:01,301 [INFO] t=2026-10-01T13:17:01+0530 lvl=info msg=start pg=/api/tunnels id=f16c7801f2389bf1
+2026-10-01 13:17:01,308 [INFO] t=2026-10-01T13:17:01+0530 lvl=info msg=end pg=/api/tunnels id=f16c7801f2389bf1 status=200 dur=0s
+2026-10-01 13:17:01,311 [INFO] t=2026-10-01T13:17:01+0530 lvl=info msg=start pg=/api/tunnels id=f57c70dedb0137a9
+2026-10-01 13:17:01,672 [INFO] t=2026-10-01T13:17:01+0530 lvl=info msg="started tunnel" obj=tunnels name=http-8500-5660bd97-3013-4e1b-a4be-212e088ea0f1 addr=http://localhost:8500 url=https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 13:17:01,675 [INFO] t=2026-10-01T13:17:01+0530 lvl=info msg=end pg=/api/tunnels id=f57c70dedb0137a9 status=201 dur=363.8337ms
+2026-10-01 13:17:04,749 [INFO] t=2026-10-01T13:17:04+0530 lvl=info msg="join connections" obj=join id=2c4f7e91f48f l=[::1]:8500 r=149.154.161.212:56082
+2026-10-01 13:17:34,293 [INFO] t=2026-10-01T13:17:34+0530 lvl=info msg="join connections" obj=join id=bc7a610dcfc3 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:38400
+2026-10-01 13:17:35,629 [INFO] t=2026-10-01T13:17:35+0530 lvl=info msg="join connections" obj=join id=12c4513bb9a0 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:38400
+2026-10-01 13:17:53,840 [INFO] Disconnecting tunnel: https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 13:17:53,843 [INFO] t=2026-10-01T13:17:53+0530 lvl=info msg=start pg=/api/tunnels/http-8500-5660bd97-3013-4e1b-a4be-212e088ea0f1 id=6f1cb4a2e21e5840
+2026-10-01 13:17:54,072 [INFO] t=2026-10-01T13:17:54+0530 lvl=info msg=end pg=/api/tunnels/http-8500-5660bd97-3013-4e1b-a4be-212e088ea0f1 id=6f1cb4a2e21e5840 status=204 dur=228.1405ms
+2026-10-01 13:17:54,074 [INFO] t=2026-10-01T13:17:54+0530 lvl=info msg="failed to accept connection: Listener closed" obj=tunnels.session clientid=88eeddc90baed08ec2613f633c48a42c
+2026-10-01 13:17:54,074 [INFO] Killing ngrok process: 9692
+2026-10-01 13:17:54,075 [WARNING] t=2026-10-01T13:17:54+0530 lvl=warn msg="Stopping forwarder" name=http-8500-5660bd97-3013-4e1b-a4be-212e088ea0f1 acceptErr="failed to accept connection: Listener closed"
+2026-10-01 13:17:54,077 [INFO] t=2026-10-01T13:17:54+0530 lvl=info msg="Error handling the forwarder accept error" error="no tunnel found with requested name"
+2026-10-01 13:19:36,263 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:19:37,103 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 13:19:37,108 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:19:43,951 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 13:19:44,014 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:19:44,026 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:19:44,362 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 13:19:44,367 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:19:44,472 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 13:19:44,478 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:19:48,506 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 13:19:52,838 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 13:19:52,979 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:19:53,351 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 13:19:53,358 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:19:59,134 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 13:20:03,867 [INFO] Updating authtoken for default "config_path" of "ngrok_path": C:\Users\SURESH\AppData\Local\ngrok\ngrok.exe
+2026-10-01 13:20:04,379 [INFO] Opening tunnel named: http-8500-e741138b-8645-49bd-a703-4ce61f847170
+2026-10-01 13:20:04,383 [INFO] Overriding default auth token
+2026-10-01 13:20:04,531 [INFO] t=2026-10-01T13:20:04+0530 lvl=info msg="no configuration paths supplied"
+2026-10-01 13:20:04,531 [INFO] t=2026-10-01T13:20:04+0530 lvl=info msg="using configuration at default config path" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml
+2026-10-01 13:20:04,532 [INFO] t=2026-10-01T13:20:04+0530 lvl=info msg="open config file" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml err=<nil>
+2026-10-01 13:20:04,575 [INFO] t=2026-10-01T13:20:04+0530 lvl=info msg="FIPS 140 mode" enabled=false
+2026-10-01 13:20:04,674 [INFO] t=2026-10-01T13:20:04+0530 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+2026-10-01 13:20:05,647 [INFO] t=2026-10-01T13:20:05+0530 lvl=info msg="client session established" obj=tunnels.session
+2026-10-01 13:20:05,648 [INFO] t=2026-10-01T13:20:05+0530 lvl=info msg="tunnel session started" obj=tunnels.session
+2026-10-01 13:20:05,653 [INFO] t=2026-10-01T13:20:05+0530 lvl=info msg=start pg=/api/tunnels id=c33457d2bcf4d194
+2026-10-01 13:20:05,688 [INFO] t=2026-10-01T13:20:05+0530 lvl=info msg=end pg=/api/tunnels id=c33457d2bcf4d194 status=200 dur=549.1Âµs
+2026-10-01 13:20:05,690 [INFO] t=2026-10-01T13:20:05+0530 lvl=info msg=start pg=/api/tunnels id=25efffd0e170f3fc
+2026-10-01 13:20:05,692 [INFO] t=2026-10-01T13:20:05+0530 lvl=info msg=end pg=/api/tunnels id=25efffd0e170f3fc status=200 dur=0s
+2026-10-01 13:20:05,692 [INFO] t=2026-10-01T13:20:05+0530 lvl=info msg=start pg=/api/tunnels id=69f39b3a59b4e0c2
+2026-10-01 13:20:05,693 [INFO] t=2026-10-01T13:20:05+0530 lvl=info msg=end pg=/api/tunnels id=69f39b3a59b4e0c2 status=200 dur=0s
+2026-10-01 13:20:05,695 [INFO] t=2026-10-01T13:20:05+0530 lvl=info msg=start pg=/api/tunnels id=4047553351af824b
+2026-10-01 13:20:06,326 [INFO] t=2026-10-01T13:20:06+0530 lvl=info msg="started tunnel" obj=tunnels name=http-8500-e741138b-8645-49bd-a703-4ce61f847170 addr=http://localhost:8500 url=https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 13:20:06,328 [INFO] t=2026-10-01T13:20:06+0530 lvl=info msg=end pg=/api/tunnels id=4047553351af824b status=201 dur=630.551ms
+2026-10-01 13:20:30,513 [INFO] t=2026-10-01T13:20:30+0530 lvl=info msg="join connections" obj=join id=142cd9969a25 l=[::1]:8500 r=149.154.161.219:39316
+2026-10-01 13:20:39,733 [INFO] t=2026-10-01T13:20:39+0530 lvl=info msg="join connections" obj=join id=e438bd29a912 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:49492
+2026-10-01 13:20:41,347 [INFO] t=2026-10-01T13:20:41+0530 lvl=info msg="join connections" obj=join id=025f216dadc2 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:49494
+2026-10-01 13:20:41,355 [INFO] t=2026-10-01T13:20:41+0530 lvl=info msg="join connections" obj=join id=92a7b465e375 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:49494
+2026-10-01 13:20:45,776 [INFO] t=2026-10-01T13:20:45+0530 lvl=info msg="join connections" obj=join id=ac357ea03ae5 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:49494
+2026-10-01 13:20:47,331 [INFO] t=2026-10-01T13:20:47+0530 lvl=info msg="join connections" obj=join id=c4d45d857c54 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:49494
+2026-10-01 13:21:01,498 [INFO] Disconnecting tunnel: https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 13:21:01,500 [INFO] t=2026-10-01T13:21:01+0530 lvl=info msg=start pg=/api/tunnels/http-8500-e741138b-8645-49bd-a703-4ce61f847170 id=f738cf8d378b36f2
+2026-10-01 13:21:01,777 [INFO] t=2026-10-01T13:21:01+0530 lvl=info msg=end pg=/api/tunnels/http-8500-e741138b-8645-49bd-a703-4ce61f847170 id=f738cf8d378b36f2 status=204 dur=277.4135ms
+2026-10-01 13:21:01,778 [INFO] t=2026-10-01T13:21:01+0530 lvl=info msg="failed to accept connection: Listener closed" obj=tunnels.session clientid=70726a595c1de9df2ff3491db96176ba
+2026-10-01 13:21:01,779 [WARNING] t=2026-10-01T13:21:01+0530 lvl=warn msg="Stopping forwarder" name=http-8500-e741138b-8645-49bd-a703-4ce61f847170 acceptErr="failed to accept connection: Listener closed"
+2026-10-01 13:21:01,780 [INFO] Killing ngrok process: 9596
+2026-10-01 13:21:01,780 [INFO] t=2026-10-01T13:21:01+0530 lvl=info msg="Error handling the forwarder accept error" error="no tunnel found with requested name"
+2026-10-01 13:22:36,218 [INFO] ✅ Workflow cycle completed for: 'Algo Trade Automation'
+2026-10-01 13:22:41,220 [INFO] ⚡ Processing Live Target: 'Extract Hidden APIs, Build E-commerce SaaS' | Budget: $750.0
+2026-10-01 13:23:24,748 [INFO] 📤 Preparing official proposal dispatch to: client.live@freelance-market.com for $750.0
+2026-10-01 13:23:28,476 [INFO] ✅ Proposal email successfully delivered to client.live@freelance-market.com!
+2026-10-01 13:23:45,979 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:23:46,687 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 13:23:46,690 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:23:57,895 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 13:23:57,908 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:23:57,916 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:23:58,211 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 13:23:58,221 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:23:58,401 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 13:23:58,404 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:23:58,968 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-10-01 13:24:01,979 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:24:03,804 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 13:24:06,682 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 13:24:06,685 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:24:07,336 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 13:24:07,355 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 13:24:11,268 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 13:24:14,083 [INFO] Updating authtoken for default "config_path" of "ngrok_path": C:\Users\SURESH\AppData\Local\ngrok\ngrok.exe
+2026-10-01 13:24:14,240 [INFO] Opening tunnel named: http-8500-25b016d0-a24f-4a02-bce1-c738fa0e8455
+2026-10-01 13:24:14,241 [INFO] Overriding default auth token
+2026-10-01 13:24:14,480 [INFO] t=2026-10-01T13:24:14+0530 lvl=info msg="no configuration paths supplied"
+2026-10-01 13:24:14,480 [INFO] t=2026-10-01T13:24:14+0530 lvl=info msg="using configuration at default config path" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml
+2026-10-01 13:24:14,481 [INFO] t=2026-10-01T13:24:14+0530 lvl=info msg="open config file" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml err=<nil>
+2026-10-01 13:24:14,482 [INFO] t=2026-10-01T13:24:14+0530 lvl=info msg="FIPS 140 mode" enabled=false
+2026-10-01 13:24:14,536 [INFO] t=2026-10-01T13:24:14+0530 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+2026-10-01 13:24:16,407 [INFO] t=2026-10-01T13:24:16+0530 lvl=info msg="client session established" obj=tunnels.session
+2026-10-01 13:24:16,408 [INFO] t=2026-10-01T13:24:16+0530 lvl=info msg="tunnel session started" obj=tunnels.session
+2026-10-01 13:24:16,416 [INFO] t=2026-10-01T13:24:16+0530 lvl=info msg=start pg=/api/tunnels id=31e9d9d30c0b1069
+2026-10-01 13:24:16,417 [INFO] t=2026-10-01T13:24:16+0530 lvl=info msg=end pg=/api/tunnels id=31e9d9d30c0b1069 status=200 dur=1.2536ms
+2026-10-01 13:24:16,419 [INFO] t=2026-10-01T13:24:16+0530 lvl=info msg=start pg=/api/tunnels id=25f0f3067fa8eba9
+2026-10-01 13:24:16,422 [INFO] t=2026-10-01T13:24:16+0530 lvl=info msg=end pg=/api/tunnels id=25f0f3067fa8eba9 status=200 dur=0s
+2026-10-01 13:24:16,424 [INFO] t=2026-10-01T13:24:16+0530 lvl=info msg=start pg=/api/tunnels id=94b02f2cbe67596e
+2026-10-01 13:24:16,426 [INFO] t=2026-10-01T13:24:16+0530 lvl=info msg=end pg=/api/tunnels id=94b02f2cbe67596e status=200 dur=582.6Âµs
+2026-10-01 13:24:16,428 [INFO] t=2026-10-01T13:24:16+0530 lvl=info msg=start pg=/api/tunnels id=c81169c7b0bc5c14
+2026-10-01 13:24:16,921 [INFO] t=2026-10-01T13:24:16+0530 lvl=info msg="started tunnel" obj=tunnels name=http-8500-25b016d0-a24f-4a02-bce1-c738fa0e8455 addr=http://localhost:8500 url=https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 13:24:16,923 [INFO] t=2026-10-01T13:24:16+0530 lvl=info msg=end pg=/api/tunnels id=c81169c7b0bc5c14 status=201 dur=493.4496ms
+2026-10-01 13:24:30,317 [INFO] t=2026-10-01T13:24:30+0530 lvl=info msg="join connections" obj=join id=9ded875f3e4b l=[::1]:8500 r=149.154.161.246:55888
+2026-10-01 13:25:04,269 [INFO] t=2026-10-01T13:25:04+0530 lvl=info msg="join connections" obj=join id=8eb6cbd4a452 l=[::1]:8500 r=49.37.152.39:48586
+2026-10-01 13:25:05,516 [INFO] t=2026-10-01T13:25:05+0530 lvl=info msg="join connections" obj=join id=3bd8d46a5907 l=[::1]:8500 r=49.37.152.39:48586
+2026-10-01 13:25:21,562 [INFO] Disconnecting tunnel: https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 13:25:21,567 [INFO] t=2026-10-01T13:25:21+0530 lvl=info msg=start pg=/api/tunnels/http-8500-25b016d0-a24f-4a02-bce1-c738fa0e8455 id=2b8c8ed1544ce76b
+2026-10-01 13:25:21,796 [INFO] t=2026-10-01T13:25:21+0530 lvl=info msg=end pg=/api/tunnels/http-8500-25b016d0-a24f-4a02-bce1-c738fa0e8455 id=2b8c8ed1544ce76b status=204 dur=229.158ms
+2026-10-01 13:25:21,797 [INFO] Killing ngrok process: 5292
+2026-10-01 13:25:21,815 [INFO] t=2026-10-01T13:25:21+0530 lvl=info msg="failed to accept connection: Listener closed" obj=tunnels.session clientid=38cda6004d82c206e7fcd57d72e28bb3
+2026-10-01 13:25:21,818 [WARNING] t=2026-10-01T13:25:21+0530 lvl=warn msg="Stopping forwarder" name=http-8500-25b016d0-a24f-4a02-bce1-c738fa0e8455 acceptErr="failed to accept connection: Listener closed"
+2026-10-01 13:25:21,819 [INFO] t=2026-10-01T13:25:21+0530 lvl=info msg="Error handling the forwarder accept error" error="no tunnel found with requested name"
+2026-10-01 13:27:08,364 [INFO] ✅ Workflow cycle completed for: 'Extract Hidden APIs, Build E-commerce SaaS'
+2026-10-01 13:27:12,844 [INFO] 🛑 [24/7 Scheduler] Stopped by operator.
+2026-10-01 13:44:41,492 [INFO] ============================================================
+2026-10-01 13:44:41,520 [INFO] 🚀 [24/7 Scheduler] Started active daemon loop (Interval: 15m)
+2026-10-01 13:44:41,521 [INFO] ============================================================
+2026-10-01 13:45:07,218 [WARNING] Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+2026-10-01 13:45:11,592 [INFO] 📡 [Scan Cycle] Checking live freelance market at 2026-10-01 13:45:11...
+2026-10-01 13:45:13,877 [INFO] 💤 No new matching opportunities found. Standing by...
+2026-10-01 13:45:13,878 [INFO] ⏳ Sleeping for 15 minutes until next market scan...
+2026-10-01 14:00:13,879 [INFO] 📡 [Scan Cycle] Checking live freelance market at 2026-10-01 14:00:13...
+2026-10-01 14:00:15,933 [INFO] 💤 No new matching opportunities found. Standing by...
+2026-10-01 14:00:15,934 [INFO] ⏳ Sleeping for 15 minutes until next market scan...
+2026-10-01 14:10:52,135 [INFO] ============================================================
+2026-10-01 14:10:52,161 [INFO] 🚀 [24/7 Scheduler] Started active daemon loop (Interval: 15m)
+2026-10-01 14:10:52,162 [INFO] ============================================================
+2026-10-01 14:11:31,265 [WARNING] Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+2026-10-01 14:11:36,955 [INFO] 📡 [Scan Cycle] Checking live freelance market at 2026-10-01 14:11:36...
+2026-10-01 14:11:45,918 [INFO] 🎯 Found 32 fresh qualified live opportunity(ies)!
+2026-10-01 14:11:45,954 [INFO] ⚡ Processing Live Target: 'AI-Driven RAG Chatbot &amp; Test Automation' | Budget: $350.0
+2026-10-01 14:12:09,367 [INFO] 📤 Preparing official proposal dispatch to: client.live@freelance-market.com for $350.0
+2026-10-01 14:12:14,674 [INFO] ✅ Proposal email successfully delivered to client.live@freelance-market.com!
+2026-10-01 14:13:07,585 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:13:07,705 [WARNING] Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+2026-10-01 14:13:09,443 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:13:09,768 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:13:13,992 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:13:14,219 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:13:14,243 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:13:15,116 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:13:15,121 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:13:15,345 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:13:15,347 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:13:19,792 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:13:20,933 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:13:20,964 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:13:21,663 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:13:21,669 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:13:27,749 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:13:35,187 [INFO] Updating authtoken for default "config_path" of "ngrok_path": C:\Users\SURESH\AppData\Local\ngrok\ngrok.exe
+2026-10-01 14:13:38,105 [INFO] Opening tunnel named: http-8500-3646cc34-c8c0-4b24-a24e-baccd1b3b8c4
+2026-10-01 14:13:38,108 [INFO] Overriding default auth token
+2026-10-01 14:13:38,902 [INFO] t=2026-10-01T14:13:38+0530 lvl=info msg="no configuration paths supplied"
+2026-10-01 14:13:38,903 [INFO] t=2026-10-01T14:13:38+0530 lvl=info msg="using configuration at default config path" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml
+2026-10-01 14:13:38,993 [INFO] t=2026-10-01T14:13:38+0530 lvl=info msg="open config file" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml err=<nil>
+2026-10-01 14:13:39,880 [INFO] t=2026-10-01T14:13:39+0530 lvl=info msg="FIPS 140 mode" enabled=false
+2026-10-01 14:13:41,753 [INFO] t=2026-10-01T14:13:41+0530 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+2026-10-01 14:13:44,399 [INFO] t=2026-10-01T14:13:44+0530 lvl=info msg="client session established" obj=tunnels.session
+2026-10-01 14:13:44,443 [INFO] t=2026-10-01T14:13:44+0530 lvl=info msg="tunnel session started" obj=tunnels.session
+2026-10-01 14:13:44,674 [INFO] t=2026-10-01T14:13:44+0530 lvl=info msg=start pg=/api/tunnels id=a0ab14a9a1943e5a
+2026-10-01 14:13:44,674 [INFO] t=2026-10-01T14:13:44+0530 lvl=info msg=end pg=/api/tunnels id=a0ab14a9a1943e5a status=200 dur=617.6Âµs
+2026-10-01 14:13:44,676 [INFO] t=2026-10-01T14:13:44+0530 lvl=info msg=start pg=/api/tunnels id=3a2143210aaeac07
+2026-10-01 14:13:44,677 [INFO] t=2026-10-01T14:13:44+0530 lvl=info msg=end pg=/api/tunnels id=3a2143210aaeac07 status=200 dur=537Âµs
+2026-10-01 14:13:44,679 [INFO] t=2026-10-01T14:13:44+0530 lvl=info msg=start pg=/api/tunnels id=d64d7233d0d6837e
+2026-10-01 14:13:44,680 [INFO] t=2026-10-01T14:13:44+0530 lvl=info msg=end pg=/api/tunnels id=d64d7233d0d6837e status=200 dur=0s
+2026-10-01 14:13:44,681 [INFO] t=2026-10-01T14:13:44+0530 lvl=info msg=start pg=/api/tunnels id=7fc40761d9d9f0ef
+2026-10-01 14:13:45,241 [INFO] t=2026-10-01T14:13:45+0530 lvl=info msg="started tunnel" obj=tunnels name=http-8500-3646cc34-c8c0-4b24-a24e-baccd1b3b8c4 addr=http://localhost:8500 url=https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 14:13:45,243 [INFO] t=2026-10-01T14:13:45+0530 lvl=info msg=end pg=/api/tunnels id=7fc40761d9d9f0ef status=201 dur=559.3359ms
+2026-10-01 14:13:49,967 [INFO] t=2026-10-01T14:13:49+0530 lvl=info msg="join connections" obj=join id=b7015c99e697 l=[::1]:8500 r=149.154.161.236:58866
+2026-10-01 14:13:56,084 [INFO] t=2026-10-01T14:13:56+0530 lvl=info msg="join connections" obj=join id=ab6f75fec220 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:49224
+2026-10-01 14:14:09,483 [INFO] t=2026-10-01T14:14:09+0530 lvl=info msg="join connections" obj=join id=4919bd61e5dd l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:46864
+2026-10-01 14:14:09,502 [INFO] t=2026-10-01T14:14:09+0530 lvl=info msg="join connections" obj=join id=daf9edf7da4b l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:46864
+2026-10-01 14:15:24,595 [INFO] Disconnecting tunnel: https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 14:15:24,597 [INFO] t=2026-10-01T14:15:24+0530 lvl=info msg=start pg=/api/tunnels/http-8500-3646cc34-c8c0-4b24-a24e-baccd1b3b8c4 id=947b659f78acf5eb
+2026-10-01 14:15:24,820 [INFO] t=2026-10-01T14:15:24+0530 lvl=info msg=end pg=/api/tunnels/http-8500-3646cc34-c8c0-4b24-a24e-baccd1b3b8c4 id=947b659f78acf5eb status=204 dur=221.7269ms
+2026-10-01 14:15:24,821 [INFO] t=2026-10-01T14:15:24+0530 lvl=info msg="failed to accept connection: Listener closed" obj=tunnels.session clientid=16841c160b17585af4185944e0211eb3
+2026-10-01 14:15:24,822 [INFO] Killing ngrok process: 1852
+2026-10-01 14:15:24,823 [WARNING] t=2026-10-01T14:15:24+0530 lvl=warn msg="Stopping forwarder" name=http-8500-3646cc34-c8c0-4b24-a24e-baccd1b3b8c4 acceptErr="failed to accept connection: Listener closed"
+2026-10-01 14:15:24,825 [INFO] t=2026-10-01T14:15:24+0530 lvl=info msg="Error handling the forwarder accept error" error="no tunnel found with requested name"
+2026-10-01 14:15:27,462 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:15:28,128 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:15:28,130 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:15:30,548 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:15:30,557 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:15:30,567 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:15:30,959 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:15:30,964 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:15:31,133 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:15:31,136 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:15:35,967 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:15:37,015 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:15:37,022 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:15:37,342 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:15:37,344 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:15:39,917 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:15:42,845 [INFO] Updating authtoken for default "config_path" of "ngrok_path": C:\Users\SURESH\AppData\Local\ngrok\ngrok.exe
+2026-10-01 14:15:43,187 [INFO] Opening tunnel named: http-8500-ec589a77-9134-4988-97aa-bdc7a57c824c
+2026-10-01 14:15:43,189 [INFO] Overriding default auth token
+2026-10-01 14:15:43,245 [INFO] t=2026-10-01T14:15:43+0530 lvl=info msg="no configuration paths supplied"
+2026-10-01 14:15:43,246 [INFO] t=2026-10-01T14:15:43+0530 lvl=info msg="using configuration at default config path" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml
+2026-10-01 14:15:43,247 [INFO] t=2026-10-01T14:15:43+0530 lvl=info msg="open config file" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml err=<nil>
+2026-10-01 14:15:43,247 [INFO] t=2026-10-01T14:15:43+0530 lvl=info msg="FIPS 140 mode" enabled=false
+2026-10-01 14:15:43,360 [INFO] t=2026-10-01T14:15:43+0530 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+2026-10-01 14:15:45,292 [INFO] t=2026-10-01T14:15:45+0530 lvl=info msg="client session established" obj=tunnels.session
+2026-10-01 14:15:45,293 [INFO] t=2026-10-01T14:15:45+0530 lvl=info msg="tunnel session started" obj=tunnels.session
+2026-10-01 14:15:45,459 [INFO] t=2026-10-01T14:15:45+0530 lvl=info msg=start pg=/api/tunnels id=2ec4e9da0214ed36
+2026-10-01 14:15:45,460 [INFO] t=2026-10-01T14:15:45+0530 lvl=info msg=end pg=/api/tunnels id=2ec4e9da0214ed36 status=200 dur=1.3853ms
+2026-10-01 14:15:45,463 [INFO] t=2026-10-01T14:15:45+0530 lvl=info msg=start pg=/api/tunnels id=9e8f1abea2829679
+2026-10-01 14:15:45,466 [INFO] t=2026-10-01T14:15:45+0530 lvl=info msg=end pg=/api/tunnels id=9e8f1abea2829679 status=200 dur=313Âµs
+2026-10-01 14:15:45,468 [INFO] t=2026-10-01T14:15:45+0530 lvl=info msg=start pg=/api/tunnels id=b1f74d41fc1792ee
+2026-10-01 14:15:45,470 [INFO] t=2026-10-01T14:15:45+0530 lvl=info msg=end pg=/api/tunnels id=b1f74d41fc1792ee status=200 dur=252.7Âµs
+2026-10-01 14:15:45,472 [INFO] t=2026-10-01T14:15:45+0530 lvl=info msg=start pg=/api/tunnels id=5226ecfc0a7edb17
+2026-10-01 14:15:46,228 [INFO] t=2026-10-01T14:15:46+0530 lvl=info msg="started tunnel" obj=tunnels name=http-8500-ec589a77-9134-4988-97aa-bdc7a57c824c addr=http://localhost:8500 url=https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 14:15:46,231 [INFO] t=2026-10-01T14:15:46+0530 lvl=info msg=end pg=/api/tunnels id=5226ecfc0a7edb17 status=201 dur=755.3353ms
+2026-10-01 14:15:49,453 [INFO] t=2026-10-01T14:15:49+0530 lvl=info msg="join connections" obj=join id=6acc60a00732 l=[::1]:8500 r=149.154.161.199:59206
+2026-10-01 14:15:58,995 [INFO] t=2026-10-01T14:15:58+0530 lvl=info msg="join connections" obj=join id=403e98b488a9 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:44496
+2026-10-01 14:16:09,717 [INFO] t=2026-10-01T14:16:09+0530 lvl=info msg="join connections" obj=join id=5fcd26e23fe0 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:44496
+2026-10-01 14:16:11,093 [INFO] t=2026-10-01T14:16:11+0530 lvl=info msg="join connections" obj=join id=b92a81a13ebb l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:44496
+2026-10-01 14:16:12,723 [INFO] t=2026-10-01T14:16:12+0530 lvl=info msg="join connections" obj=join id=cdc9f07e4084 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:44496
+2026-10-01 14:16:17,314 [INFO] Disconnecting tunnel: https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 14:16:17,319 [INFO] t=2026-10-01T14:16:17+0530 lvl=info msg=start pg=/api/tunnels/http-8500-ec589a77-9134-4988-97aa-bdc7a57c824c id=19608cee4014d89f
+2026-10-01 14:16:17,557 [INFO] t=2026-10-01T14:16:17+0530 lvl=info msg=end pg=/api/tunnels/http-8500-ec589a77-9134-4988-97aa-bdc7a57c824c id=19608cee4014d89f status=204 dur=238.6432ms
+2026-10-01 14:16:17,561 [INFO] t=2026-10-01T14:16:17+0530 lvl=info msg="failed to accept connection: Listener closed" obj=tunnels.session clientid=1e625d2f3f61bb7c928807573126f9c3
+2026-10-01 14:16:17,561 [INFO] Killing ngrok process: 10876
+2026-10-01 14:16:17,563 [WARNING] t=2026-10-01T14:16:17+0530 lvl=warn msg="Stopping forwarder" name=http-8500-ec589a77-9134-4988-97aa-bdc7a57c824c acceptErr="failed to accept connection: Listener closed"
+2026-10-01 14:16:17,565 [INFO] t=2026-10-01T14:16:17+0530 lvl=info msg="Error handling the forwarder accept error" error="no tunnel found with requested name"
+2026-10-01 14:17:53,322 [INFO] ✅ Workflow cycle completed for: 'AI-Driven RAG Chatbot &amp; Test Automation'
+2026-10-01 14:17:58,324 [INFO] ⚡ Processing Live Target: 'AI Reels Automation MVP' | Budget: $350.0
+2026-10-01 14:18:19,161 [INFO] 📤 Preparing official proposal dispatch to: client.live@freelance-market.com for $350.0
+2026-10-01 14:18:23,444 [INFO] ✅ Proposal email successfully delivered to client.live@freelance-market.com!
+2026-10-01 14:18:37,287 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:18:37,965 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:18:37,967 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:18:42,350 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:18:42,354 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:18:42,487 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:18:42,810 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:18:42,817 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:18:42,917 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:18:42,919 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:18:44,652 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-10-01 14:18:47,663 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:18:49,814 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:18:53,286 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:18:53,291 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:18:55,624 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:18:55,701 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:19:04,755 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:19:08,298 [INFO] Updating authtoken for default "config_path" of "ngrok_path": C:\Users\SURESH\AppData\Local\ngrok\ngrok.exe
+2026-10-01 14:19:11,182 [INFO] Opening tunnel named: http-8500-172e0373-4f35-48f7-9e2e-188ba40e40f6
+2026-10-01 14:19:11,185 [INFO] Overriding default auth token
+2026-10-01 14:19:13,193 [INFO] t=2026-10-01T14:19:12+0530 lvl=info msg="no configuration paths supplied"
+2026-10-01 14:19:13,194 [INFO] t=2026-10-01T14:19:13+0530 lvl=info msg="using configuration at default config path" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml
+2026-10-01 14:19:13,318 [INFO] t=2026-10-01T14:19:13+0530 lvl=info msg="open config file" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml err=<nil>
+2026-10-01 14:19:14,552 [INFO] t=2026-10-01T14:19:14+0530 lvl=info msg="FIPS 140 mode" enabled=false
+2026-10-01 14:19:17,607 [INFO] t=2026-10-01T14:19:17+0530 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+2026-10-01 14:19:19,428 [INFO] t=2026-10-01T14:19:19+0530 lvl=info msg="client session established" obj=tunnels.session
+2026-10-01 14:19:19,430 [INFO] t=2026-10-01T14:19:19+0530 lvl=info msg="tunnel session started" obj=tunnels.session
+2026-10-01 14:19:19,537 [INFO] t=2026-10-01T14:19:19+0530 lvl=info msg=start pg=/api/tunnels id=dd6989cb76db1701
+2026-10-01 14:19:19,541 [INFO] t=2026-10-01T14:19:19+0530 lvl=info msg=end pg=/api/tunnels id=dd6989cb76db1701 status=200 dur=1.3389ms
+2026-10-01 14:19:19,544 [INFO] t=2026-10-01T14:19:19+0530 lvl=info msg=start pg=/api/tunnels id=97d492033dca5838
+2026-10-01 14:19:19,547 [INFO] t=2026-10-01T14:19:19+0530 lvl=info msg=end pg=/api/tunnels id=97d492033dca5838 status=200 dur=0s
+2026-10-01 14:19:19,552 [INFO] t=2026-10-01T14:19:19+0530 lvl=info msg=start pg=/api/tunnels id=7883df47df14178f
+2026-10-01 14:19:19,557 [INFO] t=2026-10-01T14:19:19+0530 lvl=info msg=end pg=/api/tunnels id=7883df47df14178f status=200 dur=164.5Âµs
+2026-10-01 14:19:19,564 [INFO] t=2026-10-01T14:19:19+0530 lvl=info msg=start pg=/api/tunnels id=58f8b58a46585cbd
+2026-10-01 14:19:19,939 [INFO] t=2026-10-01T14:19:19+0530 lvl=info msg="started tunnel" obj=tunnels name=http-8500-172e0373-4f35-48f7-9e2e-188ba40e40f6 addr=http://localhost:8500 url=https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 14:19:19,941 [INFO] t=2026-10-01T14:19:19+0530 lvl=info msg=end pg=/api/tunnels id=58f8b58a46585cbd status=201 dur=375.8031ms
+2026-10-01 14:19:23,930 [INFO] t=2026-10-01T14:19:23+0530 lvl=info msg="join connections" obj=join id=45d09b7eec9c l=[::1]:8500 r=149.154.161.230:37444
+2026-10-01 14:19:38,172 [INFO] t=2026-10-01T14:19:38+0530 lvl=info msg="join connections" obj=join id=ebdc052802cd l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:45114
+2026-10-01 14:19:41,231 [INFO] t=2026-10-01T14:19:41+0530 lvl=info msg="join connections" obj=join id=51399d7afffc l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:45114
+2026-10-01 14:19:41,477 [INFO] t=2026-10-01T14:19:41+0530 lvl=info msg="join connections" obj=join id=4e4442cdb160 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:45114
+2026-10-01 14:19:57,490 [INFO] Disconnecting tunnel: https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 14:19:57,501 [INFO] t=2026-10-01T14:19:57+0530 lvl=info msg=start pg=/api/tunnels/http-8500-172e0373-4f35-48f7-9e2e-188ba40e40f6 id=d64995dd18bcd342
+2026-10-01 14:19:57,739 [INFO] t=2026-10-01T14:19:57+0530 lvl=info msg=end pg=/api/tunnels/http-8500-172e0373-4f35-48f7-9e2e-188ba40e40f6 id=d64995dd18bcd342 status=204 dur=238.2401ms
+2026-10-01 14:19:57,740 [INFO] Killing ngrok process: 8652
+2026-10-01 14:22:34,905 [INFO] ✅ Workflow cycle completed for: 'AI Reels Automation MVP'
+2026-10-01 14:22:39,922 [INFO] ⚡ Processing Live Target: 'Grow with CallMate AI' | Budget: $350.0
+2026-10-01 14:27:35,647 [INFO] 📤 Preparing official proposal dispatch to: client.live@freelance-market.com for $350.0
+2026-10-01 14:27:39,778 [INFO] ✅ Proposal email successfully delivered to client.live@freelance-market.com!
+2026-10-01 14:28:01,481 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:28:04,217 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:28:04,233 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:28:07,678 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:28:07,682 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:28:07,694 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:28:08,014 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:28:08,017 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:28:08,623 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:28:08,630 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:28:12,098 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:28:13,758 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:28:13,763 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:28:15,063 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:28:15,069 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:28:18,560 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:28:21,409 [INFO] Updating authtoken for default "config_path" of "ngrok_path": C:\Users\SURESH\AppData\Local\ngrok\ngrok.exe
+2026-10-01 14:28:23,579 [INFO] Opening tunnel named: http-8500-ff398d9f-6b46-4a9f-a71c-6629b2fd078e
+2026-10-01 14:28:23,581 [INFO] Overriding default auth token
+2026-10-01 14:28:24,976 [INFO] t=2026-10-01T14:28:24+0530 lvl=info msg="no configuration paths supplied"
+2026-10-01 14:28:24,977 [INFO] t=2026-10-01T14:28:24+0530 lvl=info msg="using configuration at default config path" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml
+2026-10-01 14:28:25,215 [INFO] t=2026-10-01T14:28:25+0530 lvl=info msg="open config file" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml err=<nil>
+2026-10-01 14:28:26,008 [INFO] t=2026-10-01T14:28:26+0530 lvl=info msg="FIPS 140 mode" enabled=false
+2026-10-01 14:28:28,800 [INFO] t=2026-10-01T14:28:28+0530 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+2026-10-01 14:28:30,810 [INFO] t=2026-10-01T14:28:30+0530 lvl=info msg="client session established" obj=tunnels.session
+2026-10-01 14:28:30,811 [INFO] t=2026-10-01T14:28:30+0530 lvl=info msg="tunnel session started" obj=tunnels.session
+2026-10-01 14:28:31,205 [INFO] t=2026-10-01T14:28:31+0530 lvl=info msg=start pg=/api/tunnels id=d7ea3a771d3f83c4
+2026-10-01 14:28:31,206 [INFO] t=2026-10-01T14:28:31+0530 lvl=info msg=end pg=/api/tunnels id=d7ea3a771d3f83c4 status=200 dur=585.3Âµs
+2026-10-01 14:28:31,208 [INFO] t=2026-10-01T14:28:31+0530 lvl=info msg=start pg=/api/tunnels id=71a33b10076ba192
+2026-10-01 14:28:31,209 [INFO] t=2026-10-01T14:28:31+0530 lvl=info msg=end pg=/api/tunnels id=71a33b10076ba192 status=200 dur=0s
+2026-10-01 14:28:31,211 [INFO] t=2026-10-01T14:28:31+0530 lvl=info msg=start pg=/api/tunnels id=d97aacf28889a059
+2026-10-01 14:28:31,212 [INFO] t=2026-10-01T14:28:31+0530 lvl=info msg=end pg=/api/tunnels id=d97aacf28889a059 status=200 dur=0s
+2026-10-01 14:28:31,215 [INFO] t=2026-10-01T14:28:31+0530 lvl=info msg=start pg=/api/tunnels id=0e31dcc7a75205f1
+2026-10-01 14:28:31,584 [INFO] t=2026-10-01T14:28:31+0530 lvl=info msg="started tunnel" obj=tunnels name=http-8500-ff398d9f-6b46-4a9f-a71c-6629b2fd078e addr=http://localhost:8500 url=https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 14:28:31,587 [INFO] t=2026-10-01T14:28:31+0530 lvl=info msg=end pg=/api/tunnels id=0e31dcc7a75205f1 status=201 dur=368.345ms
+2026-10-01 14:28:34,959 [INFO] t=2026-10-01T14:28:34+0530 lvl=info msg="join connections" obj=join id=5889f657549f l=[::1]:8500 r=149.154.161.252:34948
+2026-10-01 14:28:54,120 [INFO] t=2026-10-01T14:28:54+0530 lvl=info msg="join connections" obj=join id=a0f71ed36886 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:45166
+2026-10-01 14:28:55,246 [INFO] t=2026-10-01T14:28:55+0530 lvl=info msg="join connections" obj=join id=b1030e76bd90 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:45166
+2026-10-01 14:29:06,826 [INFO] Disconnecting tunnel: https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 14:29:06,829 [INFO] t=2026-10-01T14:29:06+0530 lvl=info msg=start pg=/api/tunnels/http-8500-ff398d9f-6b46-4a9f-a71c-6629b2fd078e id=d1cc0f39a5cfda13
+2026-10-01 14:29:07,158 [INFO] t=2026-10-01T14:29:07+0530 lvl=info msg=end pg=/api/tunnels/http-8500-ff398d9f-6b46-4a9f-a71c-6629b2fd078e id=d1cc0f39a5cfda13 status=204 dur=327.8787ms
+2026-10-01 14:29:07,160 [INFO] t=2026-10-01T14:29:07+0530 lvl=info msg="failed to accept connection: Listener closed" obj=tunnels.session clientid=d0dd12d5a5aa7ea9502b38c3a214ccab
+2026-10-01 14:29:07,160 [INFO] Killing ngrok process: 10608
+2026-10-01 14:29:07,162 [WARNING] t=2026-10-01T14:29:07+0530 lvl=warn msg="Stopping forwarder" name=http-8500-ff398d9f-6b46-4a9f-a71c-6629b2fd078e acceptErr="failed to accept connection: Listener closed"
+2026-10-01 14:29:07,164 [INFO] t=2026-10-01T14:29:07+0530 lvl=info msg="Error handling the forwarder accept error" error="no tunnel found with requested name"
+2026-10-01 14:32:42,585 [INFO] ✅ Workflow cycle completed for: 'Grow with CallMate AI'
+2026-10-01 14:32:47,587 [INFO] ⚡ Processing Live Target: 'Automated Technological Resource Discovery System' | Budget: $350.0
+2026-10-01 14:33:27,244 [INFO] 📤 Preparing official proposal dispatch to: client.live@freelance-market.com for $350.0
+2026-10-01 14:33:31,707 [INFO] ✅ Proposal email successfully delivered to client.live@freelance-market.com!
+2026-10-01 14:34:24,901 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:34:26,747 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:34:26,749 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:34:30,072 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:34:30,099 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:34:30,109 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:34:30,798 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:34:30,801 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:34:31,648 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:34:31,652 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:34:34,294 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:34:37,206 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:34:37,211 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:34:37,629 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:34:37,631 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:34:41,395 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:34:44,305 [INFO] Updating authtoken for default "config_path" of "ngrok_path": C:\Users\SURESH\AppData\Local\ngrok\ngrok.exe
+2026-10-01 14:34:44,460 [INFO] Opening tunnel named: http-8500-9910f8b9-2db7-452f-8781-2ea9c36bfd83
+2026-10-01 14:34:44,462 [INFO] Overriding default auth token
+2026-10-01 14:34:44,555 [INFO] t=2026-10-01T14:34:44+0530 lvl=info msg="no configuration paths supplied"
+2026-10-01 14:34:44,564 [INFO] t=2026-10-01T14:34:44+0530 lvl=info msg="using configuration at default config path" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml
+2026-10-01 14:34:44,569 [INFO] t=2026-10-01T14:34:44+0530 lvl=info msg="open config file" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml err=<nil>
+2026-10-01 14:34:44,572 [INFO] t=2026-10-01T14:34:44+0530 lvl=info msg="FIPS 140 mode" enabled=false
+2026-10-01 14:34:44,719 [INFO] t=2026-10-01T14:34:44+0530 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+2026-10-01 14:34:46,728 [INFO] t=2026-10-01T14:34:46+0530 lvl=info msg="client session established" obj=tunnels.session
+2026-10-01 14:34:46,728 [INFO] t=2026-10-01T14:34:46+0530 lvl=info msg="tunnel session started" obj=tunnels.session
+2026-10-01 14:34:46,732 [INFO] t=2026-10-01T14:34:46+0530 lvl=info msg=start pg=/api/tunnels id=f225ba1c60688a2f
+2026-10-01 14:34:46,732 [INFO] t=2026-10-01T14:34:46+0530 lvl=info msg=end pg=/api/tunnels id=f225ba1c60688a2f status=200 dur=574.8Âµs
+2026-10-01 14:34:46,734 [INFO] t=2026-10-01T14:34:46+0530 lvl=info msg=start pg=/api/tunnels id=5ae6435d834c2f26
+2026-10-01 14:34:46,735 [INFO] t=2026-10-01T14:34:46+0530 lvl=info msg=end pg=/api/tunnels id=5ae6435d834c2f26 status=200 dur=513.3Âµs
+2026-10-01 14:34:46,738 [INFO] t=2026-10-01T14:34:46+0530 lvl=info msg=start pg=/api/tunnels id=2c55ba0d1d59a10a
+2026-10-01 14:34:46,739 [INFO] t=2026-10-01T14:34:46+0530 lvl=info msg=end pg=/api/tunnels id=2c55ba0d1d59a10a status=200 dur=0s
+2026-10-01 14:34:46,740 [INFO] t=2026-10-01T14:34:46+0530 lvl=info msg=start pg=/api/tunnels id=b53fab0a6aadca64
+2026-10-01 14:34:47,125 [INFO] t=2026-10-01T14:34:47+0530 lvl=info msg="started tunnel" obj=tunnels name=http-8500-9910f8b9-2db7-452f-8781-2ea9c36bfd83 addr=http://localhost:8500 url=https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 14:34:47,125 [INFO] t=2026-10-01T14:34:47+0530 lvl=info msg=end pg=/api/tunnels id=b53fab0a6aadca64 status=201 dur=383.9069ms
+2026-10-01 14:35:00,822 [INFO] t=2026-10-01T14:35:00+0530 lvl=info msg="join connections" obj=join id=4e991e476ad0 l=[::1]:8500 r=149.154.161.200:34006
+2026-10-01 14:35:16,992 [INFO] Disconnecting tunnel: https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 14:35:16,996 [INFO] t=2026-10-01T14:35:16+0530 lvl=info msg=start pg=/api/tunnels/http-8500-9910f8b9-2db7-452f-8781-2ea9c36bfd83 id=be4fc3e7a1c6c4c9
+2026-10-01 14:35:17,251 [INFO] t=2026-10-01T14:35:17+0530 lvl=info msg=end pg=/api/tunnels/http-8500-9910f8b9-2db7-452f-8781-2ea9c36bfd83 id=be4fc3e7a1c6c4c9 status=204 dur=255.4376ms
+2026-10-01 14:35:17,252 [INFO] Killing ngrok process: 11240
+2026-10-01 14:35:17,252 [INFO] t=2026-10-01T14:35:17+0530 lvl=info msg="failed to accept connection: Listener closed" obj=tunnels.session clientid=dc8daa2bebb714d216191e538c10cea5
+2026-10-01 14:35:17,253 [WARNING] t=2026-10-01T14:35:17+0530 lvl=warn msg="Stopping forwarder" name=http-8500-9910f8b9-2db7-452f-8781-2ea9c36bfd83 acceptErr="failed to accept connection: Listener closed"
+2026-10-01 14:35:17,254 [INFO] t=2026-10-01T14:35:17+0530 lvl=info msg="Error handling the forwarder accept error" error="no tunnel found with requested name"
+2026-10-01 14:36:49,665 [INFO] ✅ Workflow cycle completed for: 'Automated Technological Resource Discovery System'
+2026-10-01 14:36:54,667 [INFO] ⚡ Processing Live Target: 'AI Coder &amp; Web3 Dev for DEX Arbitrage Bot' | Budget: $250.0
+2026-10-01 14:44:29,265 [INFO] 🛑 [24/7 Scheduler] Stopped by operator.
+2026-10-01 14:44:48,030 [INFO] ============================================================
+2026-10-01 14:44:48,031 [INFO] 🚀 [24/7 Scheduler] Started active daemon loop (Interval: 15m)
+2026-10-01 14:44:48,031 [INFO] ============================================================
+2026-10-01 14:45:16,344 [WARNING] Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+2026-10-01 14:45:22,175 [INFO] 📡 [Scan Cycle] Checking live freelance market at 2026-10-01 14:45:22...
+2026-10-01 14:45:32,489 [INFO] 🎯 Found 27 fresh qualified live opportunity(ies)!
+2026-10-01 14:45:32,490 [INFO] ⚡ Processing Live Target: 'Experienced PHP Developer with AI Expertise Needed' | Budget: $350.0
+2026-10-01 14:45:51,846 [INFO] 📤 Preparing official proposal dispatch to: client.live@freelance-market.com for $350.0
+2026-10-01 14:45:56,254 [INFO] ✅ Proposal email successfully delivered to client.live@freelance-market.com!
+2026-10-01 14:46:21,706 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:46:21,707 [WARNING] Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+2026-10-01 14:46:22,476 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:46:22,484 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:46:26,538 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:46:26,552 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:46:26,612 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:46:26,942 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:46:26,946 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:46:27,040 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:46:27,045 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:46:31,874 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:46:32,678 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:46:32,736 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:46:33,067 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:46:33,069 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:46:40,322 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:46:45,047 [INFO] Updating authtoken for default "config_path" of "ngrok_path": C:\Users\SURESH\AppData\Local\ngrok\ngrok.exe
+2026-10-01 14:46:47,515 [INFO] Opening tunnel named: http-8500-e0bdb806-25b6-4a23-8236-d568d618fc51
+2026-10-01 14:46:47,517 [INFO] Overriding default auth token
+2026-10-01 14:46:48,340 [INFO] t=2026-10-01T14:46:48+0530 lvl=info msg="no configuration paths supplied"
+2026-10-01 14:46:48,342 [INFO] t=2026-10-01T14:46:48+0530 lvl=info msg="using configuration at default config path" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml
+2026-10-01 14:46:48,479 [INFO] t=2026-10-01T14:46:48+0530 lvl=info msg="open config file" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml err=<nil>
+2026-10-01 14:46:49,505 [INFO] t=2026-10-01T14:46:49+0530 lvl=info msg="FIPS 140 mode" enabled=false
+2026-10-01 14:46:51,291 [INFO] t=2026-10-01T14:46:51+0530 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+2026-10-01 14:46:55,397 [INFO] t=2026-10-01T14:46:55+0530 lvl=info msg="client session established" obj=tunnels.session
+2026-10-01 14:46:55,398 [INFO] t=2026-10-01T14:46:55+0530 lvl=info msg="tunnel session started" obj=tunnels.session
+2026-10-01 14:46:55,488 [INFO] t=2026-10-01T14:46:55+0530 lvl=info msg=start pg=/api/tunnels id=62864c56e88e6cbf
+2026-10-01 14:46:55,489 [INFO] t=2026-10-01T14:46:55+0530 lvl=info msg=end pg=/api/tunnels id=62864c56e88e6cbf status=200 dur=539Âµs
+2026-10-01 14:46:55,490 [INFO] t=2026-10-01T14:46:55+0530 lvl=info msg=start pg=/api/tunnels id=d05df0b49718f88c
+2026-10-01 14:46:55,491 [INFO] t=2026-10-01T14:46:55+0530 lvl=info msg=end pg=/api/tunnels id=d05df0b49718f88c status=200 dur=0s
+2026-10-01 14:46:55,492 [INFO] t=2026-10-01T14:46:55+0530 lvl=info msg=start pg=/api/tunnels id=e0815c7afa193700
+2026-10-01 14:46:55,494 [INFO] t=2026-10-01T14:46:55+0530 lvl=info msg=end pg=/api/tunnels id=e0815c7afa193700 status=200 dur=0s
+2026-10-01 14:46:55,495 [INFO] t=2026-10-01T14:46:55+0530 lvl=info msg=start pg=/api/tunnels id=2def7f18224e4059
+2026-10-01 14:46:55,906 [INFO] t=2026-10-01T14:46:55+0530 lvl=info msg="started tunnel" obj=tunnels name=http-8500-e0bdb806-25b6-4a23-8236-d568d618fc51 addr=http://localhost:8500 url=https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 14:46:55,907 [INFO] t=2026-10-01T14:46:55+0530 lvl=info msg=end pg=/api/tunnels id=2def7f18224e4059 status=201 dur=410.5197ms
+2026-10-01 14:47:09,372 [INFO] t=2026-10-01T14:47:09+0530 lvl=info msg="join connections" obj=join id=8913939335eb l=[::1]:8500 r=149.154.161.217:36404
+2026-10-01 14:47:16,429 [INFO] t=2026-10-01T14:47:16+0530 lvl=info msg="join connections" obj=join id=b1f58d657cf9 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:46798
+2026-10-01 14:47:20,889 [INFO] t=2026-10-01T14:47:20+0530 lvl=info msg="join connections" obj=join id=d74f5ce6f8fa l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:46798
+2026-10-01 14:48:11,745 [INFO] Disconnecting tunnel: https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 14:48:11,759 [INFO] t=2026-10-01T14:48:11+0530 lvl=info msg=start pg=/api/tunnels/http-8500-e0bdb806-25b6-4a23-8236-d568d618fc51 id=b7909e40b025b100
+2026-10-01 14:48:11,993 [INFO] t=2026-10-01T14:48:11+0530 lvl=info msg=end pg=/api/tunnels/http-8500-e0bdb806-25b6-4a23-8236-d568d618fc51 id=b7909e40b025b100 status=204 dur=235.6294ms
+2026-10-01 14:48:11,995 [INFO] Killing ngrok process: 10228
+2026-10-01 14:48:11,996 [INFO] t=2026-10-01T14:48:11+0530 lvl=info msg="failed to accept connection: Listener closed" obj=tunnels.session clientid=d570f7aed71eea752280bb9b38a55eeb
+2026-10-01 14:48:11,998 [WARNING] t=2026-10-01T14:48:11+0530 lvl=warn msg="Stopping forwarder" name=http-8500-e0bdb806-25b6-4a23-8236-d568d618fc51 acceptErr="failed to accept connection: Listener closed"
+2026-10-01 14:48:12,000 [INFO] t=2026-10-01T14:48:11+0530 lvl=info msg="Error handling the forwarder accept error" error="no tunnel found with requested name"
+2026-10-01 14:48:14,397 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:48:15,026 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:48:15,031 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:48:18,360 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:48:18,368 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:48:18,384 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:48:18,748 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:48:18,753 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:48:18,862 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:48:18,867 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:48:21,823 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:48:25,264 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:48:25,271 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:48:25,585 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:48:25,592 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:48:30,001 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:48:32,872 [INFO] Updating authtoken for default "config_path" of "ngrok_path": C:\Users\SURESH\AppData\Local\ngrok\ngrok.exe
+2026-10-01 14:48:33,130 [INFO] Opening tunnel named: http-8500-9b9f72c4-61f6-469f-a519-324f95067168
+2026-10-01 14:48:33,132 [INFO] Overriding default auth token
+2026-10-01 14:48:33,194 [INFO] t=2026-10-01T14:48:33+0530 lvl=info msg="no configuration paths supplied"
+2026-10-01 14:48:33,196 [INFO] t=2026-10-01T14:48:33+0530 lvl=info msg="using configuration at default config path" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml
+2026-10-01 14:48:33,196 [INFO] t=2026-10-01T14:48:33+0530 lvl=info msg="open config file" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml err=<nil>
+2026-10-01 14:48:33,197 [INFO] t=2026-10-01T14:48:33+0530 lvl=info msg="FIPS 140 mode" enabled=false
+2026-10-01 14:48:33,272 [INFO] t=2026-10-01T14:48:33+0530 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+2026-10-01 14:48:34,134 [INFO] t=2026-10-01T14:48:34+0530 lvl=info msg="client session established" obj=tunnels.session
+2026-10-01 14:48:34,135 [INFO] t=2026-10-01T14:48:34+0530 lvl=info msg="tunnel session started" obj=tunnels.session
+2026-10-01 14:48:34,138 [INFO] t=2026-10-01T14:48:34+0530 lvl=info msg=start pg=/api/tunnels id=4f3ffda5a037d50a
+2026-10-01 14:48:34,138 [INFO] t=2026-10-01T14:48:34+0530 lvl=info msg=end pg=/api/tunnels id=4f3ffda5a037d50a status=200 dur=546.3Âµs
+2026-10-01 14:48:34,140 [INFO] t=2026-10-01T14:48:34+0530 lvl=info msg=start pg=/api/tunnels id=b2fa27c8d5b0d7ce
+2026-10-01 14:48:34,141 [INFO] t=2026-10-01T14:48:34+0530 lvl=info msg=end pg=/api/tunnels id=b2fa27c8d5b0d7ce status=200 dur=0s
+2026-10-01 14:48:34,143 [INFO] t=2026-10-01T14:48:34+0530 lvl=info msg=start pg=/api/tunnels id=9da48336768b2ae8
+2026-10-01 14:48:34,144 [INFO] t=2026-10-01T14:48:34+0530 lvl=info msg=end pg=/api/tunnels id=9da48336768b2ae8 status=200 dur=0s
+2026-10-01 14:48:34,148 [INFO] t=2026-10-01T14:48:34+0530 lvl=info msg=start pg=/api/tunnels id=8e02145c820e1d58
+2026-10-01 14:48:34,533 [INFO] t=2026-10-01T14:48:34+0530 lvl=info msg="started tunnel" obj=tunnels name=http-8500-9b9f72c4-61f6-469f-a519-324f95067168 addr=http://localhost:8500 url=https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 14:48:34,535 [INFO] t=2026-10-01T14:48:34+0530 lvl=info msg=end pg=/api/tunnels id=8e02145c820e1d58 status=201 dur=384.2184ms
+2026-10-01 14:48:37,756 [INFO] t=2026-10-01T14:48:37+0530 lvl=info msg="join connections" obj=join id=38b51154a289 l=[::1]:8500 r=149.154.161.201:44390
+2026-10-01 14:48:45,784 [INFO] t=2026-10-01T14:48:45+0530 lvl=info msg="join connections" obj=join id=0f2e04ffa1ba l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:39832
+2026-10-01 14:48:47,520 [INFO] t=2026-10-01T14:48:47+0530 lvl=info msg="join connections" obj=join id=0c6a10cf06e5 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:39832
+2026-10-01 14:48:55,440 [INFO] t=2026-10-01T14:48:55+0530 lvl=info msg="join connections" obj=join id=2e6585119c86 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:39832
+2026-10-01 14:48:59,061 [INFO] t=2026-10-01T14:48:59+0530 lvl=info msg="join connections" obj=join id=5084039745b8 l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:39832
+2026-10-01 14:49:37,980 [INFO] Disconnecting tunnel: https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 14:49:37,988 [INFO] t=2026-10-01T14:49:37+0530 lvl=info msg=start pg=/api/tunnels/http-8500-9b9f72c4-61f6-469f-a519-324f95067168 id=9f406ca8155e13f4
+2026-10-01 14:49:38,232 [INFO] t=2026-10-01T14:49:38+0530 lvl=info msg=end pg=/api/tunnels/http-8500-9b9f72c4-61f6-469f-a519-324f95067168 id=9f406ca8155e13f4 status=204 dur=244.1729ms
+2026-10-01 14:49:38,236 [INFO] Killing ngrok process: 3288
+2026-10-01 14:49:38,237 [INFO] t=2026-10-01T14:49:38+0530 lvl=info msg="failed to accept connection: Listener closed" obj=tunnels.session clientid=94bcb2230f5d9627ea7a3ac1e441ca08
+2026-10-01 14:49:38,240 [WARNING] t=2026-10-01T14:49:38+0530 lvl=warn msg="Stopping forwarder" name=http-8500-9b9f72c4-61f6-469f-a519-324f95067168 acceptErr="failed to accept connection: Listener closed"
+2026-10-01 14:49:38,241 [INFO] t=2026-10-01T14:49:38+0530 lvl=info msg="Error handling the forwarder accept error" error="no tunnel found with requested name"
+2026-10-01 14:49:40,768 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:49:41,410 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:49:41,415 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:49:42,408 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-10-01 14:49:45,423 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:49:49,734 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:49:49,749 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:49:49,772 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:49:50,457 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:49:50,462 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:49:50,526 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:49:50,532 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:49:55,175 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:49:56,858 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:49:56,896 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:49:57,243 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent "HTTP/1.1 429 Too Many Requests"
+2026-10-01 14:49:57,248 [INFO] AFC is enabled with max remote calls: 10.
+2026-10-01 14:50:00,328 [INFO] HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-10-01 14:50:03,142 [INFO] Updating authtoken for default "config_path" of "ngrok_path": C:\Users\SURESH\AppData\Local\ngrok\ngrok.exe
+2026-10-01 14:50:03,307 [INFO] Opening tunnel named: http-8500-3821c1e7-9170-497c-803e-64a37801fd98
+2026-10-01 14:50:03,309 [INFO] Overriding default auth token
+2026-10-01 14:50:03,367 [INFO] t=2026-10-01T14:50:03+0530 lvl=info msg="no configuration paths supplied"
+2026-10-01 14:50:03,368 [INFO] t=2026-10-01T14:50:03+0530 lvl=info msg="using configuration at default config path" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml
+2026-10-01 14:50:03,368 [INFO] t=2026-10-01T14:50:03+0530 lvl=info msg="open config file" path=C:\Users\SURESH\AppData\Local\ngrok\ngrok.yml err=<nil>
+2026-10-01 14:50:03,369 [INFO] t=2026-10-01T14:50:03+0530 lvl=info msg="FIPS 140 mode" enabled=false
+2026-10-01 14:50:03,428 [INFO] t=2026-10-01T14:50:03+0530 lvl=info msg="starting web service" obj=web addr=127.0.0.1:4040 allow_hosts=[]
+2026-10-01 14:50:04,364 [INFO] t=2026-10-01T14:50:04+0530 lvl=info msg="client session established" obj=tunnels.session
+2026-10-01 14:50:04,364 [INFO] t=2026-10-01T14:50:04+0530 lvl=info msg="tunnel session started" obj=tunnels.session
+2026-10-01 14:50:04,367 [INFO] t=2026-10-01T14:50:04+0530 lvl=info msg=start pg=/api/tunnels id=6c946e0211488511
+2026-10-01 14:50:04,368 [INFO] t=2026-10-01T14:50:04+0530 lvl=info msg=end pg=/api/tunnels id=6c946e0211488511 status=200 dur=541.5Âµs
+2026-10-01 14:50:04,369 [INFO] t=2026-10-01T14:50:04+0530 lvl=info msg=start pg=/api/tunnels id=cd2fa2ee4ce99edf
+2026-10-01 14:50:04,371 [INFO] t=2026-10-01T14:50:04+0530 lvl=info msg=end pg=/api/tunnels id=cd2fa2ee4ce99edf status=200 dur=540.1Âµs
+2026-10-01 14:50:04,373 [INFO] t=2026-10-01T14:50:04+0530 lvl=info msg=start pg=/api/tunnels id=842288f8a70c0090
+2026-10-01 14:50:04,376 [INFO] t=2026-10-01T14:50:04+0530 lvl=info msg=end pg=/api/tunnels id=842288f8a70c0090 status=200 dur=76.9Âµs
+2026-10-01 14:50:04,380 [INFO] t=2026-10-01T14:50:04+0530 lvl=info msg=start pg=/api/tunnels id=c8b2b966f2e16d75
+2026-10-01 14:50:04,891 [INFO] t=2026-10-01T14:50:04+0530 lvl=info msg="started tunnel" obj=tunnels name=http-8500-3821c1e7-9170-497c-803e-64a37801fd98 addr=http://localhost:8500 url=https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 14:50:04,893 [INFO] t=2026-10-01T14:50:04+0530 lvl=info msg=end pg=/api/tunnels id=c8b2b966f2e16d75 status=201 dur=510.6782ms
+2026-10-01 14:50:08,591 [INFO] t=2026-10-01T14:50:08+0530 lvl=info msg="join connections" obj=join id=80175f7467ab l=[::1]:8500 r=149.154.161.201:36814
+2026-10-01 14:50:17,301 [INFO] t=2026-10-01T14:50:17+0530 lvl=info msg="join connections" obj=join id=07ffbd51c72a l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:48744
+2026-10-01 14:50:18,269 [INFO] t=2026-10-01T14:50:18+0530 lvl=info msg="join connections" obj=join id=826a772e909e l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:48744
+2026-10-01 14:50:19,954 [INFO] t=2026-10-01T14:50:19+0530 lvl=info msg="join connections" obj=join id=52ae08d32b1b l=[::1]:8500 r=[2409:4091:c005:1017:408:143e:b67d:cd19]:48744
+2026-10-01 14:50:25,234 [INFO] Disconnecting tunnel: https://finally-suggest-spill.ngrok-free.dev
+2026-10-01 14:50:25,241 [INFO] t=2026-10-01T14:50:25+0530 lvl=info msg=start pg=/api/tunnels/http-8500-3821c1e7-9170-497c-803e-64a37801fd98 id=2e5d6ce7a348b09a
+2026-10-01 14:50:25,486 [INFO] t=2026-10-01T14:50:25+0530 lvl=info msg=end pg=/api/tunnels/http-8500-3821c1e7-9170-497c-803e-64a37801fd98 id=2e5d6ce7a348b09a status=204 dur=245.9165ms
+2026-10-01 14:50:25,487 [INFO] t=2026-10-01T14:50:25+0530 lvl=info msg="failed to accept connection: Listener closed" obj=tunnels.session clientid=0e9b675aee753f308780d27b66543eb4
+2026-10-01 14:50:25,488 [INFO] Killing ngrok process: 7544
+2026-10-01 14:50:25,490 [WARNING] t=2026-10-01T14:50:25+0530 lvl=warn msg="Stopping forwarder" name=http-8500-3821c1e7-9170-497c-803e-64a37801fd98 acceptErr="failed to accept connection: Listener closed"
+2026-10-01 14:50:25,492 [INFO] t=2026-10-01T14:50:25+0530 lvl=info msg="Error handling the forwarder accept error" error="no tunnel found with requested name"
+2026-10-01 14:51:30,274 [INFO] ✅ Workflow cycle completed for: 'Experienced PHP Developer with AI Expertise Needed'
+2026-10-01 14:51:35,276 [INFO] ⚡ Processing Live Target: 'PhoneHub &ndash; AI-Powered E-commerce Platform' | Budget: $350.0
+2026-10-01 14:52:06,323 [INFO] 📤 Preparing official proposal dispatch to: client.live@freelance-market.com for $350.0
+2026-10-01 14:52:10,588 [INFO] ✅ Proposal email successfully delivered to client.live@freelance-market.com!
+2026-10-01 15:08:46,957 [INFO] 🛑 [24/7 Scheduler] Stopped by operator.

@@ -1,0 +1,10 @@
+google-genai
+crewai
+crewai-tools
+langchain-google-genai
+python-dotenv
+requests
+plyer
+fastapi
+uvicorn[standard]
+pytest
