@@ -189,20 +189,27 @@ def request_client_hired_confirmation(job_title: str, budget: float) -> bool:
     return action in ["hire_yes", "yes", "hired", "y", "ok", "approve"]
 
 
+import html
+
 # =====================================================================
 # --- GATE 2A: INTERNAL CODE & DEMO REVIEW ---
 # =====================================================================
 def request_internal_code_review(job_title: str, file_list: list, demo_url: str) -> tuple[bool, str]:
     print("\n📲 [GATE 2A] Code & Demo Review sent to Telegram! Check your phone...")
+    clean_title = html.unescape(job_title)
     files_formatted = "\n".join([f"• `{f}`" for f in file_list])
+    
     text = (
         f"🔍 *Internal Operator Review (Gate 2A)*\n\n"
-        f"💼 *Project:* `{job_title}`\n"
+        f"💼 *Project:* `{clean_title}`\n"
         f"🌐 *Live Demo:* [Open Dashboard Preview]({demo_url})\n\n"
         f"📁 *Generated Deliverables:*\n{files_formatted}\n\n"
         f"Click *Approve* or reply with changes/notes:"
     )
     keyboard = [
+        [
+            {"text": "🌐 View Live Demo", "url": demo_url}
+        ],
         [
             {"text": "✅ Approve Code & Demo", "callback_data": "code_approved"},
             {"text": "✏️ Request Changes", "callback_data": "code_changes"}
@@ -216,7 +223,7 @@ def request_internal_code_review(job_title: str, file_list: list, demo_url: str)
         return True, ""
 
     if action in ["code_changes", "change", "edit"]:
-        send_telegram_alert("✍️️ Please type the exact changes or styling tweaks you want:")
+        send_telegram_alert("✍ Please type the exact changes or styling tweaks you want:")
         _, feedback = _get_incoming_decision()
         return False, feedback
 
@@ -226,21 +233,39 @@ def request_internal_code_review(job_title: str, file_list: list, demo_url: str)
 # =====================================================================
 # --- GATE 2B: CLIENT PREVIEW REVIEW ---
 # =====================================================================
-def request_client_preview_approval(job_title: str, repo_url: str, current_budget: float) -> tuple[bool, str]:
+def request_client_preview_approval(
+    job_title: str, 
+    repo_url: str, 
+    current_budget: float, 
+    demo_url: str = None  # 👈 పారామీటర్ చేర్చబడింది
+) -> tuple[bool, str]:
     print("\n📲 [GATE 2B] Client preview review confirmation sent to Telegram! Awaiting your input...")
+    clean_title = html.unescape(job_title)
+    demo_line = f"🌐 *Interactive Live UI:* [Open Live Demo]({demo_url})\n" if demo_url else ""
+
     text = (
         f"👥 *Client Preview Stage (Gate 2B)*\n\n"
-        f"💼 *Project:* `{job_title}`\n"
+        f"💼 *Project:* `{clean_title}`\n"
+        f"{demo_line}"
         f"📦 *Repository:* [GitHub Repo]({repo_url})\n"
         f"💰 *Current Budget:* ${current_budget:.2f} USD\n\n"
         f"Did the client accept the deliverables or request scope revisions?"
     )
-    keyboard = [
-        [
-            {"text": "✅ Client Approved", "callback_data": "client_approved"},
-            {"text": "⚠️ Scope Modification", "callback_data": "client_changes"}
-        ]
-    ]
+
+    keyboard = []
+    btn_row = []
+    if demo_url:
+        btn_row.append({"text": "🌐 View Live Demo", "url": demo_url})
+    if repo_url:
+        btn_row.append({"text": "📦 GitHub Repo", "url": repo_url})
+    if btn_row:
+        keyboard.append(btn_row)
+
+    keyboard.append([
+        {"text": "✅ Client Approved", "callback_data": "client_approved"},
+        {"text": "⚠️ Scope Modification", "callback_data": "client_changes"}
+    ])
+
     _send_interactive_message(text, keyboard)
     action, raw_val = _get_incoming_decision()
     print(f"📥 [Gate 2B] Operator Action: '{action}'")
@@ -248,13 +273,12 @@ def request_client_preview_approval(job_title: str, repo_url: str, current_budge
     if action in ["client_approved", "approved", "ok", "yes", "y"]:
         return True, ""
 
-    if action in ["client_changes", "changes", "mod"]:
+    if action in ["client_changes", "changes", "mod", "client_scope_mod"]:
         send_telegram_alert("📝 What modification did the client request? (Type below):")
         _, feedback = _get_incoming_decision()
         return False, feedback
 
     return False, raw_val
-
 
 # =====================================================================
 # --- SCOPE DECISION GATE (3-WAY CHOICE) ---
@@ -355,18 +379,37 @@ def request_payment_received_confirmation(invoice_id: str, amount: float) -> boo
     print(f"📥 [Payment Gate] Operator Action: '{action}'")
     return action in ["pay_confirmed", "yes", "paid", "received", "ok"]
 
-def send_milestone_review(project_title: str, repo_path: str, files_summary: str) -> dict:
+def send_milestone_review(
+    project_title: str, 
+    repo_path: str, 
+    files_summary: str, 
+    demo_url: str = None, 
+    vscode_url: str = None
+) -> dict:
+    demo_line = f"🌐 *Live Demo:* [Open Dashboard Preview]({demo_url})\n" if demo_url else ""
+    vscode_line = f"💻 *VS Code:* [Open / Clone Workspace]({vscode_url})\n" if vscode_url else ""
+
     msg = (
         "🛠 *Agent Completed Daily Milestone*\n\n"
         f"*Project:* {project_title}\n"
         f"*Workspace:* `{repo_path}`\n"
+        f"{demo_line}"
+        f"{vscode_line}"
         f"*Summary:*\n{files_summary}\n\n"
         "Review code in VS Code. Choose action:"
     )
-    keyboard = [
-        [
-            {"text": "✅ Approve & Deliver", "callback_data": "milestone_approve"},
-            {"text": "✏️ Request Changes", "callback_data": "milestone_changes"}
-        ]
-    ]
+
+    keyboard = []
+
+    if demo_url:
+        keyboard.append([{"text": "🌐 View Live Demo Dashboard", "url": demo_url}])
+
+    if vscode_url:
+        keyboard.append([{"text": "💻 Open in VS Code", "url": vscode_url}])
+
+    keyboard.append([
+        {"text": "✅ Approve & Deliver", "callback_data": "milestone_approve"},
+        {"text": "✏️ Request Changes", "callback_data": "milestone_changes"}
+    ])
+
     return _send_interactive_message(msg, keyboard)

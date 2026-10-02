@@ -161,16 +161,21 @@ INSTRUCTIONS:
    - If the user specifies any background color changes (e.g. "remove background colour", "white", "light theme", "dark theme"), update the background CSS/Tailwind classes accordingly.
    - NEVER keep hardcoded dark navy blue (#000080 or #000066) if the user requested a different background or theme.
 2. Use Tailwind CSS via CDN (`<script src="https://cdn.tailwindcss.com"></script>`) instead of hardcoded hex background styles.
-3. In the <head> section, always include cache-control meta tags:
+3. In the <head> section, ALWAYS include viewport and cache-control meta tags:
+   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
    <meta http-equiv="Pragma" content="no-cache" />
-4. Retain all necessary API endpoints from the contract (e.g., POST `/api/reviews`, analytics metrics).
-5. ROBUST DEMO HEALTH & LOG FALLBACK:
+4. FULLY RESPONSIVE UI/UX (MOBILE & LAPTOP SEAMLESS DISPLAY):
+   - Mobile (< 768px): Use single-column layouts (`flex flex-col w-full`), large touch-friendly action buttons (`min-h-[44px]`), and ensure NO horizontal scroll (`overflow-x-hidden`).
+   - Desktop/Laptop (>= 768px): Multi-column grid layouts (`md:grid md:grid-cols-12 md:gap-6`), collapsible or fixed sidebars, and wide log/metric consoles.
+   - Fluid typography and responsive padding (`p-4 md:p-8`) to prevent cut-offs on small screens.
+5. Retain all necessary API endpoints from the contract (e.g., POST `/api/reviews`, analytics metrics).
+6. ROBUST DEMO HEALTH & LOG FALLBACK:
    - When fetching health or backend status (e.g. `/api/health` or `/api/v1/system/health`), wrap in try/catch or .catch().
    - If unreachable or delayed, IMMEDIATELY set UI status to '🟢 Operational (Standby Demo)' and do not remain stuck on 'Checking...'.
    - Always populate the Agent Decision Log with 3 to 4 realistic live activity items by default so the demo is never blank.
    - If audio/waveform visualizer exists, animate it with CSS/Canvas dummy data so it looks active.
-6. Return ONLY valid JSON format:
+7. Return ONLY valid JSON format:
 {{
     "frontend/index.html": "<!DOCTYPE html>..."
 }}

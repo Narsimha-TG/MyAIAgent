@@ -28,7 +28,31 @@ from notifications.telegram_bot import (
 from tools.git_tools import push_to_github
 from tools.gmail_listener import check_client_acceptance_email
 from core.payment_engine import create_paypal_invoice, verify_payment_status
+import html
 
+
+def get_client_safe_demo_url(slug: str, cache_buster: int) -> str:
+    """Client mobile/laptop lo direct ga open ayye safe public HTTPS link matrame isthundi."""
+    import re
+    # HTML entities (&eacute; వంటివి) తొలగించి URL-safe గా మార్చడం
+    clean_slug = html.unescape(slug)
+    clean_slug = re.sub(r'[^a-zA-Z0-9]+', '_', clean_slug.lower()).strip('_')
+
+    is_render = os.getenv("RENDER") or os.getenv("RENDER_EXTERNAL_URL")
+    if is_render:
+        render_base = os.getenv("RENDER_EXTERNAL_URL", "https://freelance-agent-service.onrender.com")
+        return f"{render_base}/demos/{clean_slug}/frontend/index.html?v={cache_buster}"
+
+    try:
+        from pyngrok import ngrok
+        tunnels = ngrok.get_tunnels()
+        if tunnels:
+            pub = tunnels[0].public_url.replace("http://", "https://")
+            return f"{pub}/index.html?v={cache_buster}"
+    except Exception:
+        pass
+
+    return f"https://freelance-agent-service.onrender.com/demos/{clean_slug}/frontend/index.html?v={cache_buster}"
 
 def setup_workspace():
     """వర్క్‌స్పేస్ డైరెక్టరీలను సిద్ధం చేస్తుంది."""
@@ -55,28 +79,49 @@ def run_operator_demo_review(job_title: str) -> tuple[bool, str]:
     demo_server = None
     tunnel = None
 
-    # Render Cloud లో రన్ అవుతుంటే నేరుగా Render Static URL ఉపయోగించడం
+   # 1. సరైన frontend పాత్ నిర్ధారించడం
+    # (మీ ప్రాజెక్ట్ ఎక్కడ ఉంటే ఆ పాత్ తీసుకోవాలి)
+    if not os.path.exists(frontend_path):
+        # ఒకవేళ client_projects లో ఉంటే:
+        alt_path = os.path.join("client_projects", slug, "frontend")
+        if os.path.exists(alt_path):
+            frontend_path = alt_path
+
+    # 2. Render Cloud లో రన్ అవుతుంటే Render URL
     is_render = os.getenv("RENDER") or os.getenv("RENDER_EXTERNAL_URL")
     if is_render:
         render_base = os.getenv("RENDER_EXTERNAL_URL", "https://freelance-agent-service.onrender.com")
         demo_url = f"{render_base}/demos/{slug}/frontend/index.html?v={cache_buster}"
         print(f"🌐 [Render Cloud Live URL]: {demo_url}")
     else:
-        # లోకల్ మెషీన్‌లో రన్ అవుతుంటే ngrok & local server
+        # 3. లోకల్‌లో పాత 8500 సర్వర్ ఉంటే దాన్ని పూర్తిగా క్లోజ్ చేయడం
+        try:
+            import psutil
+            for proc in psutil.process_iter(['pid', 'name', 'cmdline']):
+                cmd = proc.info.get('cmdline') or []
+                if "http.server" in cmd and "8500" in cmd:
+                    proc.kill()
+        except Exception:
+            pass
+
+        # ngrok ని క్లీన్ చేయడం
         try:
             from pyngrok import ngrok
             ngrok.kill()
         except Exception:
             pass
 
+       # ప్రస్తుత లేటెస్ట్ frontend_path తో కొత్తగా సర్వర్ స్టార్ట్ చేయడం
         demo_server = subprocess.Popen(
-            [sys.executable, "-m", "http.server", "8500", "--directory", frontend_path],
+            [sys.executable, "-m", "http.server", "8500", "--directory", os.path.abspath(frontend_path)],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL
         )
-        time.sleep(2.5)
+        time.sleep(1.5)
 
         demo_url = f"http://127.0.0.1:8500/index.html?v={cache_buster}"
+        tunnel = None
+
         try:
             from pyngrok import ngrok
             tok = os.getenv("NGROK_AUTHTOKEN")
@@ -87,8 +132,9 @@ def run_operator_demo_review(job_title: str) -> tuple[bool, str]:
             demo_url = f"{tunnel.public_url}/index.html?v={cache_buster}"
             print(f"🌐 [Live Public URL]: {demo_url}")
         except Exception as e:
-            print(f"⚠️️ ngrok tunnel connection error: {e}")
+            print(f"⚠ ngrok tunnel note: {e}")
 
+    # 1. డెలివరబుల్ ఫైల్స్ లిస్ట్ ఖచ్చితంగా డిఫైన్ చేయడం
     file_list = [
         "workspace/backend/main.py",
         "workspace/backend/test_api.py",
@@ -96,25 +142,30 @@ def run_operator_demo_review(job_title: str) -> tuple[bool, str]:
         "workspace/frontend/index.html"
     ]
 
-    # టెలిగ్రామ్‌కు రివ్యూ పంపడం
+    # 2. టెలిగ్రామ్‌కు రివ్యూ పంపడం
     approved, feedback = request_internal_code_review(
         job_title=job_title,
         file_list=file_list,
         demo_url=demo_url
     )
 
-    # లోకల్ సర్వర్ & టన్నెల్ ఉంటే క్లీనప్
+    # 3. లోకల్ సర్వర్ & టన్నెల్ క్లీనప్
     if demo_server:
         try:
             demo_server.terminate()
             demo_server.wait(timeout=2)
-            if tunnel:
-                from pyngrok import ngrok
-                ngrok.disconnect(tunnel.public_url)
-                ngrok.kill()
-            time.sleep(1)
         except Exception:
             pass
+
+    if tunnel:
+        try:
+            from pyngrok import ngrok
+            ngrok.disconnect(tunnel.public_url)
+            ngrok.kill()
+        except Exception:
+            pass
+
+    time.sleep(1)
 
     return approved, feedback
 
@@ -125,8 +176,15 @@ def run_freelance_lifecycle(
     client_email: str = "client.demo@example.com"
 ):
     """పూర్తి 10-దశల అటానమస్ ఫ్రీలాన్స్ లైఫ్‌సైకిల్ ఆర్కెస్ట్రేటర్."""
+    import html
+    import re
+
+    # 1. HTML entities తొలగించి టైటిల్ మరియు స్లగ్ క్లీన్ చేయడం
+    clean_job_title = html.unescape(job_title)
+    slug = re.sub(r'[^a-zA-Z0-9]+', '_', clean_job_title.lower()).strip('_')
+
     setup_workspace()
-    update_state("RUNNING", "Orchestrator", f"Processing: {job_title}")
+    update_state("RUNNING", "Orchestrator", f"Processing: {clean_job_title}")
 
     # ========================================================
     # --- PHASE 1 & 2: GATE 1 (BID PROPOSAL & SUBMISSION) ---
@@ -183,6 +241,7 @@ def run_freelance_lifecycle(
     # 👉 2. నిరీక్షణ పూర్తయ్యాక వచ్చే ఫైనల్ కన్ఫర్మేషన్ అలర్ట్
     print("🚀 [Step 2 Complete] Bid placed on freelance marketplace.")
     send_telegram_alert(f"✅ *Bid Placed on Marketplace!*\nWaiting for client award for: {job_title}")
+   
     # --- LIVE BID SUBMISSION ---
     from core.client_communicator import submit_proposal_to_platform
 
@@ -230,11 +289,34 @@ def run_freelance_lifecycle(
     print(f"📁 Local workspace synced: {local_path}")
 
     # 2. Telegram Milestone Review Gate
+
     try:
+        
         from notifications.telegram_bot import send_milestone_review
+
+        # 1. లైవ్ డెమో URL (Render క్లౌడ్ లేదా లోకల్ పోర్ట్ 10000)
+        cache_buster = int(time.time())
+        render_base = os.getenv("RENDER_EXTERNAL_URL", "https://freelance-agent-service.onrender.com")
+        if os.getenv("RENDER") or os.getenv("RENDER_EXTERNAL_URL"):
+            demo_url = f"{render_base}/demos/{slug}/frontend/index.html?v={cache_buster}"
+        else:
+            demo_url = f"http://127.0.0.1:10000/demos/{slug}/frontend/index.html?v={cache_buster}"
+
+        # 2. VS Code లో డైరెక్ట్‌గా ఓపెన్ అయ్యే డీప్-లింక్
+        clean_path = local_path.replace("\\", "/")
+        vscode_url = f"vscode://file/{clean_path}"
+
         summary_text = f"Generated {len(files)} files into local workspace."
-        send_milestone_review(job_title, local_path, summary_text)
-        print("📲 Milestone review card dispatched to Telegram!")
+        
+        # 3. రెండు లింక్స్‌తో మైల్‌స్టోన్ రివ్యూ కార్డు పంపడం
+        send_milestone_review(
+            job_title, 
+            local_path, 
+            summary_text, 
+            demo_url=demo_url, 
+            vscode_url=vscode_url
+        )
+        print("📲 Milestone review card with Demo & VS Code dispatched to Telegram!")
     except Exception as e:
         print(f"Telegram review hook note: {e}")
 
@@ -267,12 +349,17 @@ def run_freelance_lifecycle(
         repo_url = push_to_github(job_title, WORKSPACE_DIR)
         print(f"🔗 [Repository Live]: {repo_url}")
 
-        # 2. క్లయింట్ ప్రివ్యూ రిక్వెస్ట్
+        # 2. క్లయింట్ కోసం సేఫ్ రెస్పాన్సివ్ డెమో URL తయారుచేయడం
+        cache_buster = int(time.time())
+        client_demo_url = get_client_safe_demo_url(slug, cache_buster)
+
+        # 3. క్లయింట్ ప్రివ్యూ రిక్వెస్ట్ (Live Demo + GitHub Repo)
         print("\n👥 [Step 8 / Gate 2B] Verifying client preview & scope change request...")
         client_preview_ok, client_feedback = request_client_preview_approval(
             job_title=job_title,
             repo_url=repo_url,
-            current_budget=final_budget
+            current_budget=final_budget,
+            demo_url=client_demo_url  # 👈 మొబైల్/ల్యాప్‌టాప్ లైవ్ డెమో లింక్
         )
 
         # క్లయింట్ సంతృప్తి చెందితే లూప్ బ్రేక్ అయ్యి Gate 3 కి వెళ్తుంది
@@ -305,7 +392,7 @@ def run_freelance_lifecycle(
             print("🚫 Scope modification rejected by operator. Proceeding to delivery.")
             break
 
-        # క్లయింట్ మార్పులను AI కోడ్‌లో అప్లై చేయడం
+        # క్లయింట్ మార్పులను AI కోడ్‌‌లో అప్లై చేయడం
         print("🛠️ Applying scope revisions to deliverables...")
         client_mod_prompt = f"{job_summary}\n\nCLIENT EXTENSION SCOPE MODIFICATIONS:\n{client_feedback}"
         build_solution_multi_agent(job_title, client_mod_prompt)
@@ -314,8 +401,17 @@ def run_freelance_lifecycle(
         print("\n🔍 Presenting revised build for Operator Internal Demo Review...")
         send_telegram_alert("🔔 *Modifications ready!* Please review the updated live demo:")
         
+        # రివైజ్డ్ బిల్డ్ కోసం ఫ్రెష్ డెమో URL & VS Code పాత్
+        revised_cache_buster = int(time.time())
+        revised_demo_url = get_client_safe_demo_url(slug, revised_cache_buster)
+        local_path = os.path.abspath(WORKSPACE_DIR)
+
         while True:
-            op_ok, op_notes = run_operator_demo_review(job_title)
+            op_ok, op_notes = run_operator_demo_review(
+                job_title=job_title,
+                demo_url=revised_demo_url,
+                repo_path=local_path
+            )
             if op_ok:
                 print("✅ Operator approved revised deliverables!")
                 break

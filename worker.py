@@ -6,6 +6,7 @@ import logging
 import threading
 from datetime import datetime, timezone, timedelta
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 import uvicorn
 
@@ -24,18 +25,25 @@ logger = logging.getLogger("AutonomousWorker")
 IST = timezone(timedelta(hours=5, minutes=30))
 app = FastAPI(title="Freelance AI Agent Service")
 
-from fastapi.staticfiles import StaticFiles
-import os
+# కాంకరెంట్ జాబ్స్ క్లాష్ కాకుండా జాబ్ లాక్
+JOB_LOCK = threading.Lock()
 
 # --- Static Demo Hosting Setup ---
-workspace_base = os.path.join(os.path.dirname(os.path.abspath(__file__)), "client_projects")
-os.makedirs(workspace_base, exist_ok=True)
-app.mount("/demos", StaticFiles(directory=workspace_base, html=True), name="demos")
+# ప్రాజెక్ట్స్ క్లయింట్ లేదా వర్క్‌స్పేస్ లో ఉన్నా ప్రొవైడ్ చేయడం
+base_dir = os.path.dirname(os.path.abspath(__file__))
+client_projects_dir = os.path.join(base_dir, "client_projects")
+workspace_dir = os.path.join(base_dir, "workspace")
+
+target_demo_dir = client_projects_dir if os.path.exists(client_projects_dir) else workspace_dir
+os.makedirs(target_demo_dir, exist_ok=True)
+
+# 🌐 డెమో ఫైల్స్ 404 రాకుండా రౌట్ మౌంటింగ్
+app.mount("/demos", StaticFiles(directory=target_demo_dir, html=True), name="demos")
 
 
-# ==========================================
-# 1. LIVE JOB SCRAPING LOGIC
-# ==========================================
+# =====================================================================
+# # 1. LIVE JOB SCRAPING LOGIC
+# =====================================================================
 SEEN_JOB_IDS = set()
 
 def fetch_qualified_jobs():
@@ -68,7 +76,7 @@ def fetch_qualified_jobs():
                     budget = float(match.group(1).replace(",", ""))
 
                 # క్వాలిఫికేషన్ ఫిల్టర్
-                is_target_keyword = any(k in title.lower() for k in ["python", "fastapi", "api", "automation", "postgres", "mcp"])
+                is_target_keyword = any(k in title.lower() for k in ["python", "fastapi", "api", "automation", "agent"])
                 if budget >= 100.0 or is_target_keyword:
                     SEEN_JOB_IDS.add(job_id)
                     qualified.append({
@@ -85,7 +93,7 @@ def fetch_qualified_jobs():
 
 
 def poll_and_process_jobs():
-    """లైవ్ ఫీడ్ పరిశీలించి మొదటి హై-ప్రాధాన్యత జాబ్‌ను గేట్ 1కి పంపే లూప్."""
+    """లైవ్ ఫీడ్ పరిశీలించి మొదటి హై-ప్రాధాన్యత జాబ్‌ను గేట్ 1 కి పంపే లూప్."""
     logger.info("🔍 Scanning Upwork/Freelancer live feeds for new leads...")
     leads = fetch_qualified_jobs()
 
@@ -96,6 +104,12 @@ def poll_and_process_jobs():
     # మొదటి మ్యాచ్ అయిన జాబ్‌ను ప్రాసెస్ చేయడం
     job = leads[0]
     logger.info(f"🎯 High match lead detected: {job['title']} (${job['budget']})")
+    
+    # ఇంకో జాబ్ ఇప్పటికే రన్ అవుతుంటే వెయిట్ చేయకుండా స్కిప్ చేయడం
+    if not JOB_LOCK.acquire(blocking=False):
+        logger.warning("⏳ Another lifecycle is already executing. Skipping lead for next round.")
+        return
+
     try:
         run_freelance_lifecycle(
             job_title=job["title"],
@@ -105,11 +119,13 @@ def poll_and_process_jobs():
         )
     except Exception as e:
         logger.error(f"Pipeline execution error: {e}")
+    finally:
+        JOB_LOCK.release()
 
 
-# ==========================================
-# 2. 24/7 DYNAMIC INTERVAL SCHEDULER
-# ==========================================
+# =====================================================================
+# # 2. 24/7 DYNAMIC INTERVAL SCHEDULER
+# =====================================================================
 def run_autonomous_loop():
     logger.info("🚀 24/7 Background Scouting Loop Started.")
     while True:
@@ -135,9 +151,17 @@ def run_autonomous_loop():
         time.sleep(sleep_duration)
 
 
-# ==========================================
-# 3. FASTAPI CLOUD ENDPOINTS
-# ==========================================
+# =====================================================================
+# # 3. FASTAPI STARTUP & CLOUD ENDPOINTS
+# =====================================================================
+@app.on_event("startup")
+def startup_event():
+    """Render/Uvicorn స్టార్ట్ కాగానే 24/7 స్కౌటింగ్ ఆటోమేటిక్‌గా మొదలవుతుంది."""
+    logger.info("🚀 Starting Autonomous Background Scouting Thread...")
+    scout_thread = threading.Thread(target=run_autonomous_loop, daemon=True)
+    scout_thread.start()
+
+
 @app.get("/")
 def health_check():
     """Render 24/7 Keep-Alive ఎండ్‌పాయింట్."""
@@ -158,37 +182,45 @@ class SimulateJobPayload(BaseModel):
 
 @app.post("/simulate-job")
 def trigger_cloud_simulation(payload: SimulateJobPayload = SimulateJobPayload()):
-    """టెస్ట్ బిడ్ & గేట్ 1 వెరిఫికేషన్ ఎండ్‌పాయింట్."""
+    """క్విక్ బిడ్ & గేట్ 1 వెరిఫికేషన్ ఎండ్‌పాయింట్."""
     def run_in_background():
-        run_freelance_lifecycle(
-            job_title=payload.title,
-            job_summary="Automated full-stack system built and verified via Render Cloud Worker.",
-            agreed_budget=payload.budget,
-            client_email=payload.client_email
-        )
+        if not JOB_LOCK.acquire(blocking=False):
+            logger.warning("⚠️ Simulation skipped: Another job is currently running.")
+            return
+        try:
+            run_freelance_lifecycle(
+                job_title=payload.title,
+                job_summary="Automated full-stack system built and verified via Render Cloud Worker.",
+                agreed_budget=payload.budget,
+                client_email=payload.client_email
+            )
+        except Exception as e:
+            logger.error(f"Simulation pipeline error: {e}")
+        finally:
+            JOB_LOCK.release()
 
     threading.Thread(target=run_in_background, daemon=True).start()
-    return {"status": "QUEUED", "message": f"Simulation initiated for '{payload.title}'. Check Telegram!"}
+    return {"status": "QUEUED", "message": f"Simulation initiated for '{payload.title}'. Check Telegram."}
 
 
 @app.post("/simulate-onboarding")
 def trigger_onboarding_test():
-    """టెస్ట్ ఆన్‌బోర్డింగ్ & క్రెడెన్షియల్ హ్యాండ్‌‌షేక్ ఎండ్‌పాయింట్."""
+    """క్లయింట్ ఆన్‌బోర్డింగ్ & క్రెడెన్షియల్ హ్యాండ్‌షేక్ ఎండ్‌పాయింట్."""
     from notifications.telegram_bot import _send_interactive_message, _get_incoming_decision, send_telegram_alert
 
     def onboarding_flow():
         onboard_text = (
             "🎉 *Project Awarded!* (Python/PostgreSQL MCP MVP - $2,000)\n\n"
-            "💬 *Drafted Client Message:*\n"
+            "📩 *Drafted Client Message:*\n"
             "\"Thanks for awarding the project! To start the launch subset ingestion and MCP server setup, "
             "please share access to:\n"
             "1. GitHub Development Repository\n"
-            "2. PostgreSQL Staging Credentials / Sandbox instance\"\n\n"
+            "2. PostgreSQL Staging Credentials / Sandbox Instance\"\n\n"
             "Do you approve sending this credential request to the client?"
         )
         keyboard = [
             [
-                {"text": "✅ Send Credential Request", "callback_data": "send_onboard"},
+                {"text": "📤 Send Credential Request", "callback_data": "send_onboard"},
                 {"text": "❌ Cancel", "callback_data": "cancel_onboard"}
             ]
         ]
@@ -203,34 +235,25 @@ def trigger_onboarding_test():
         time.sleep(5)
 
         send_telegram_alert(
-            "📩 *Client Provided Credentials!*\n\n"
+            "📥 *Client Provided Credentials!*\n\n"
             "• Repo: `https://github.com/client-org/mvp-directory`\n"
             "• DB: `postgres://staging_user:***@db.staging.internal:5432/main`\n\n"
-            "🤖 *DevOps Agent:* Testing connection handshake..."
+            "⚙️ *DevOps Agent:* Testing connection handshake..."
         )
         time.sleep(3)
 
         send_telegram_alert(
-            "🔐 *Environment Configured & Verified!*\n"
-            "✅ GitHub Repo Access: Validated (Branch: `feature/mcp-mvp` created)\n"
-            "✅ PostgreSQL DB Connection: OK (Ready for ETL)\n\n"
+            "✅ *Environment Configured & Verified!*\n\n"
+            "• GitHub Repo Access: Validated (Branch: `feature/mcp-mvp` created)\n"
+            "• PostgreSQL DB Connection: OK (Ready for ETL)\n\n"
             "🚀 *Project Manager Agent:* Slicing tasks and activating Dev Agents."
         )
 
     threading.Thread(target=onboarding_flow, daemon=True).start()
-    return {"status": "SUCCESS", "message": "Onboarding simulation triggered. Check Telegram!"}
+    return {"status": "INITIATED", "message": "Onboarding simulation initiated. Check Telegram."}
 
 
-# ==========================================
-# 4. SERVER LAUNCHER
-# ==========================================
 if __name__ == "__main__":
     port = int(os.getenv("PORT", "10000"))
     logger.info(f"Starting Web Service on port {port}...")
-
-    # బ్యాక్‌గ్రౌండ్ స్కౌటింగ్ థ్రెడ్ స్టార్ట్
-    scout_thread = threading.Thread(target=run_autonomous_loop, daemon=True)
-    scout_thread.start()
-
-    # Uvicorn వెబ్ సర్వర్ రన్
     uvicorn.run(app, host="0.0.0.0", port=port)
