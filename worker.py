@@ -38,7 +38,46 @@ target_demo_dir = client_projects_dir if os.path.exists(client_projects_dir) els
 os.makedirs(target_demo_dir, exist_ok=True)
 
 # 🌐 డెమో ఫైల్స్ 404 రాకుండా రౌట్ మౌంటింగ్
-app.mount("/demos", StaticFiles(directory=target_demo_dir, html=True), name="demos")
+from fastapi.responses import HTMLResponse, FileResponse
+
+@app.get("/demos/{project_slug}")
+@app.get("/demos/{project_slug}/")
+@app.get("/demos/{project_slug}/{filename:path}")
+def serve_project_demo(project_slug: str, filename: str = "index.html"):
+    if not filename:
+        filename = "index.html"
+
+    possible_roots = [
+        os.path.join(base_dir, "client_projects", project_slug),
+        os.path.join(base_dir, "workspace", project_slug),
+        os.path.join(base_dir, project_slug)
+    ]
+
+    for root in possible_roots:
+        file_path = os.path.join(root, filename)
+        if os.path.exists(file_path) and os.path.isfile(file_path):
+            return FileResponse(file_path)
+            
+        index_path = os.path.join(root, "index.html")
+        if os.path.exists(index_path):
+            return FileResponse(index_path)
+
+    return HTMLResponse(
+        content=f"""
+        <!DOCTYPE html>
+        <html>
+        <head><title>{project_slug} - Live Preview</title></head>
+        <body style="font-family:sans-serif; text-align:center; padding:50px; background:#0f172a; color:#f8fafc;">
+            <h2>⚡ Project Demo Initializing</h2>
+            <p>Project: <b>{project_slug}</b></p>
+            <p>AI Dev Agents are compiling dependencies and generating frontend assets.</p>
+            <p>Please refresh this page in a few moments.</p>
+            <script>setTimeout(function(){{ location.reload(); }}, 4000);</script>
+        </body>
+        </html>
+        """,
+        status_code=200
+    )
 
 
 # =====================================================================
@@ -210,13 +249,13 @@ def trigger_onboarding_test():
 
     def onboarding_flow():
         onboard_text = (
-            "🎉 *Project Awarded!* (Python/PostgreSQL MCP MVP - $2,000)\n\n"
-            "📩 *Drafted Client Message:*\n"
-            "\"Thanks for awarding the project! To start the launch subset ingestion and MCP server setup, "
-            "please share access to:\n"
-            "1. GitHub Development Repository\n"
+            "🎉 *Contract Officially Awarded & Escrow Active!* (Python/PostgreSQL MCP MVP - $2,000)\n\n"
+            "📩 *Drafted Post-Hire Message:*\n"
+            "\"Thanks for initiating the contract! Now that we are officially hired and underway, "
+            "please share access to kickstart the dev pipeline:\n"
+            "1. GitHub Development Repository (read/write access)\n"
             "2. PostgreSQL Staging Credentials / Sandbox Instance\"\n\n"
-            "Do you approve sending this credential request to the client?"
+            "Do you approve sending this post-hire credential request to the client?"
         )
         keyboard = [
             [
