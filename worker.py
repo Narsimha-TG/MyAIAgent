@@ -57,6 +57,58 @@ def run_scout_loop():
 
         sleep_duration = get_dynamic_sleep_interval()
         time.sleep(sleep_duration)
+        
+@app.post("/simulate-onboarding")
+def trigger_onboarding_test():
+    """టెస్ట్ రన్: బిడ్ విన్ అయిన తర్వాత క్లయింట్ క్రెడెన్షియల్స్ రిక్వెస్ట్ & వెరిఫికేషన్ ఫ్లో."""
+    from notifications.telegram_bot import _send_interactive_message, _get_incoming_decision, send_telegram_alert
+
+    def onboarding_flow():
+        # 1. Client Onboarding Message Approval (Gate 1.5)
+        onboard_text = (
+            "🎉 *Project Awarded!* (Python/PostgreSQL MCP MVP - $2,000)\n\n"
+            "💬 *Drafted Client Message:*\n"
+            "\"Thanks for awarding the project! To start the launch subset ingestion and MCP server setup, "
+            "please share access to:\n"
+            "1. GitHub Development Repository\n"
+            "2. PostgreSQL Staging Credentials / Sandbox instance\"\n\n"
+            "Do you approve sending this credential request to the client?"
+        )
+        keyboard = [
+            [
+                {"text": "✅ Send Credential Request", "callback_data": "send_onboard"},
+                {"text": "❌ Cancel", "callback_data": "cancel_onboard"}
+            ]
+        ]
+        _send_interactive_message(onboard_text, keyboard)
+        decision, _ = _get_incoming_decision()
+
+        if decision not in ["send_onboard", "yes", "approve"]:
+            send_telegram_alert("⚠️ Onboarding message cancelled by operator.")
+            return
+
+        send_telegram_alert("⏳ *Human Delay:* Mimicking typing... Message dispatched to client!")
+        time.sleep(5)
+
+        # 2. Simulated Client Response with Credentials
+        send_telegram_alert(
+            "📩 *Client Provided Credentials!*\n\n"
+            "• Repo: `https://github.com/client-org/mvp-directory`\n"
+            "• DB: `postgres://staging_user:***@db.staging.internal:5432/main`\n\n"
+            "🤖 *DevOps Agent:* Testing connection handshake..."
+        )
+        time.sleep(3)
+
+        # 3. Connection Handshake Success
+        send_telegram_alert(
+            "🔐 *Environment Configured & Verified!*\n"
+            "✅ GitHub Repo Access: Validated (Branch: `feature/mcp-mvp` created)\n"
+            "✅ PostgreSQL DB Connection: OK (Ready for ETL)\n\n"
+            "🚀 *Project Manager Agent:* Slicing tasks and activating Dev Agents."
+        )
+
+    threading.Thread(target=onboarding_flow, daemon=True).start()
+    return {"status": "SUCCESS", "message": "Onboarding simulation triggered. Check Telegram!"}
 
 if __name__ == "__main__":
     # 1. బ్యాక్‌గ్రౌండ్ స్కౌట్ లూప్‌ను థ్రెడ్‌లో స్టార్ట్ చేయడం
