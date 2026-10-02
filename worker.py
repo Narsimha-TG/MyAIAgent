@@ -5,66 +5,170 @@ import random
 import logging
 import threading
 from datetime import datetime, timezone, timedelta
-from dotenv import load_dotenv
 from fastapi import FastAPI
+from pydantic import BaseModel
 import uvicorn
 
-load_dotenv()
+# రూట్ పాత్ లోడింగ్
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
+from core.pipeline import run_freelance_lifecycle
+
+# లాగింగ్ సెటప్
 logging.basicConfig(
     level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] %(message)s",
-    handlers=[logging.StreamHandler(sys.stdout)]
+    format="%(asctime)s [%(levelname)s] %(message)s"
 )
-logger = logging.getLogger("CloudWorker")
+logger = logging.getLogger("AutonomousWorker")
 
-MAX_CONCURRENT_PROJECTS = 3
-# IST (+5:30) Timezone calculation without extra libraries
 IST = timezone(timedelta(hours=5, minutes=30))
+app = FastAPI(title="Freelance AI Agent Service")
 
-app = FastAPI(title="Freelance Agent Cloud Worker")
 
-@app.get("/")
-def health_check():
-    now_ist = datetime.now(IST).strftime("%Y-%m-%d %I:%M:%S %p IST")
-    return {"status": "ACTIVE", "time": now_ist, "worker": "24/7 Autonomous Scout Running"}
+# ==========================================
+# 1. LIVE JOB SCRAPING LOGIC
+# ==========================================
+SEEN_JOB_IDS = set()
 
-def get_dynamic_sleep_interval() -> int:
-    now_ist = datetime.now(IST)
-    hour = now_ist.hour
+def fetch_qualified_jobs():
+    """Upwork మరియు Freelancer RSS ఫీడ్స్ నుండి లైవ్ జాబ్స్ స్కాన్ చేస్తుంది."""
+    qualified = []
+    try:
+        import feedparser
+        import re
 
-    if hour >= 19 or hour < 4:
-        # Prime Hours: 10 mins (+ jitter)
-        base_seconds = 10 * 60
-        jitter = random.randint(-30, 45)
-        interval = base_seconds + jitter
-        logger.info(f"🌙 [Prime Hours - {now_ist.strftime('%I:%M %p IST')}] Interval: {interval // 60}m {interval % 60}s")
-        return interval
-    else:
-        # Daytime: 25 to 30 mins
-        interval = random.randint(25 * 60, 30 * 60)
-        logger.info(f"☀️ [Daytime - {now_ist.strftime('%I:%M %p IST')}] Interval: {interval // 60}m {interval % 60}s")
-        return interval
+        rss_feeds = [
+            "https://www.upwork.com/ab/feed/jobs/rss?q=python+fastapi&sort=recency",
+            "https://www.freelancer.com/rss.xml"
+        ]
 
-def run_scout_loop():
+        for feed_url in rss_feeds:
+            feed = feedparser.parse(feed_url)
+            for entry in feed.entries:
+                job_id = entry.get("id", entry.get("link", ""))
+                if not job_id or job_id in SEEN_JOB_IDS:
+                    continue
+
+                title = entry.get("title", "")
+                summary = entry.get("summary", "")
+                link = entry.get("link", "")
+
+                # బడ్జెట్ ఎక్స్‌ట్రాక్షన్ ($ గుర్తు ఆధారంగా)
+                budget = 0.0
+                match = re.search(r"\$(\d+(?:,\d+)*(?:\.\d+)?)", summary)
+                if match:
+                    budget = float(match.group(1).replace(",", ""))
+
+                # క్వాలిఫికేషన్ ఫిల్టర్
+                is_target_keyword = any(k in title.lower() for k in ["python", "fastapi", "api", "automation", "postgres", "mcp"])
+                if budget >= 100.0 or is_target_keyword:
+                    SEEN_JOB_IDS.add(job_id)
+                    qualified.append({
+                        "id": job_id,
+                        "title": title,
+                        "description": summary,
+                        "budget": budget if budget > 0 else 250.0,
+                        "link": link
+                    })
+    except Exception as e:
+        logger.error(f"Scraper error: {e}")
+
+    return qualified
+
+
+def poll_and_process_jobs():
+    """లైవ్ ఫీడ్ పరిశీలించి మొదటి హై-ప్రాధాన్యత జాబ్‌ను గేట్ 1కి పంపే లూప్."""
+    logger.info("🔍 Scanning Upwork/Freelancer live feeds for new leads...")
+    leads = fetch_qualified_jobs()
+
+    if not leads:
+        logger.info("No new matching high-ticket leads found in this check.")
+        return
+
+    # మొదటి మ్యాచ్ అయిన జాబ్‌ను ప్రాసెస్ చేయడం
+    job = leads[0]
+    logger.info(f"🎯 High match lead detected: {job['title']} (${job['budget']})")
+    try:
+        run_freelance_lifecycle(
+            job_title=job["title"],
+            job_summary=job["description"],
+            agreed_budget=job["budget"],
+            client_email="marketplace_client@auto.com"
+        )
+    except Exception as e:
+        logger.error(f"Pipeline execution error: {e}")
+
+
+# ==========================================
+# 2. 24/7 DYNAMIC INTERVAL SCHEDULER
+# ==========================================
+def run_autonomous_loop():
     logger.info("🚀 24/7 Background Scouting Loop Started.")
     while True:
         try:
-            logger.info("Checking for new freelance leads...")
-            # Job marketplace logic runs here
+            poll_and_process_jobs()
         except Exception as e:
-            logger.error(f"Error in scout loop: {e}", exc_info=True)
+            logger.error(f"Error in scouting loop: {e}")
 
-        sleep_duration = get_dynamic_sleep_interval()
+        # IST ఆధారంగా డే/నైట్ టైమింగ్స్
+        now_ist = datetime.now(IST)
+        hour = now_ist.hour
+
+        # రాత్రి 1 AM నుండి 6 AM వరకు నెమ్మదిగా (45-60 నిమిషాలు), పగలు వేగంగా (20-30 నిమిషాలు)
+        if 1 <= hour < 6:
+            sleep_duration = random.randint(2700, 3600)
+            tag = "Night Mode"
+        else:
+            sleep_duration = random.randint(1200, 1800)
+            tag = "Daytime Mode"
+
+        mins, secs = divmod(sleep_duration, 60)
+        logger.info(f"⏳ [{tag} - {now_ist.strftime('%I:%M %p IST')}] Next scan in: {mins}m {secs}s")
         time.sleep(sleep_duration)
-        
+
+
+# ==========================================
+# 3. FASTAPI CLOUD ENDPOINTS
+# ==========================================
+@app.get("/")
+def health_check():
+    """Render 24/7 Keep-Alive ఎండ్‌పాయింట్."""
+    now_ist = datetime.now(IST).strftime("%Y-%m-%d %I:%M:%S %p IST")
+    return {
+        "status": "ACTIVE",
+        "time": now_ist,
+        "worker": "24/7 Autonomous Scout Running",
+        "seen_jobs_count": len(SEEN_JOB_IDS)
+    }
+
+
+class SimulateJobPayload(BaseModel):
+    title: str = "Cloud Verification CMS & API Engine"
+    budget: float = 350.0
+    client_email: str = "cloud_client@render-test.com"
+
+
+@app.post("/simulate-job")
+def trigger_cloud_simulation(payload: SimulateJobPayload = SimulateJobPayload()):
+    """టెస్ట్ బిడ్ & గేట్ 1 వెరిఫికేషన్ ఎండ్‌పాయింట్."""
+    def run_in_background():
+        run_freelance_lifecycle(
+            job_title=payload.title,
+            job_summary="Automated full-stack system built and verified via Render Cloud Worker.",
+            agreed_budget=payload.budget,
+            client_email=payload.client_email
+        )
+
+    threading.Thread(target=run_in_background, daemon=True).start()
+    return {"status": "QUEUED", "message": f"Simulation initiated for '{payload.title}'. Check Telegram!"}
+
+
 @app.post("/simulate-onboarding")
 def trigger_onboarding_test():
-    """టెస్ట్ రన్: బిడ్ విన్ అయిన తర్వాత క్లయింట్ క్రెడెన్షియల్స్ రిక్వెస్ట్ & వెరిఫికేషన్ ఫ్లో."""
+    """టెస్ట్ ఆన్‌బోర్డింగ్ & క్రెడెన్షియల్ హ్యాండ్‌‌షేక్ ఎండ్‌పాయింట్."""
     from notifications.telegram_bot import _send_interactive_message, _get_incoming_decision, send_telegram_alert
 
     def onboarding_flow():
-        # 1. Client Onboarding Message Approval (Gate 1.5)
         onboard_text = (
             "🎉 *Project Awarded!* (Python/PostgreSQL MCP MVP - $2,000)\n\n"
             "💬 *Drafted Client Message:*\n"
@@ -90,7 +194,6 @@ def trigger_onboarding_test():
         send_telegram_alert("⏳ *Human Delay:* Mimicking typing... Message dispatched to client!")
         time.sleep(5)
 
-        # 2. Simulated Client Response with Credentials
         send_telegram_alert(
             "📩 *Client Provided Credentials!*\n\n"
             "• Repo: `https://github.com/client-org/mvp-directory`\n"
@@ -99,7 +202,6 @@ def trigger_onboarding_test():
         )
         time.sleep(3)
 
-        # 3. Connection Handshake Success
         send_telegram_alert(
             "🔐 *Environment Configured & Verified!*\n"
             "✅ GitHub Repo Access: Validated (Branch: `feature/mcp-mvp` created)\n"
@@ -110,12 +212,17 @@ def trigger_onboarding_test():
     threading.Thread(target=onboarding_flow, daemon=True).start()
     return {"status": "SUCCESS", "message": "Onboarding simulation triggered. Check Telegram!"}
 
-if __name__ == "__main__":
-    # 1. బ్యాక్‌గ్రౌండ్ స్కౌట్ లూప్‌ను థ్రెడ్‌లో స్టార్ట్ చేయడం
-    scout_thread = threading.Thread(target=run_scout_loop, daemon=True)
-    scout_thread.start()
 
-    # 2. Render ఫ్రీ టైర్ గుర్తించడానికి పోర్ట్ రన్ చేయడం
+# ==========================================
+# 4. SERVER LAUNCHER
+# ==========================================
+if __name__ == "__main__":
     port = int(os.getenv("PORT", "10000"))
     logger.info(f"Starting Web Service on port {port}...")
+
+    # బ్యాక్‌గ్రౌండ్ స్కౌటింగ్ థ్రెడ్ స్టార్ట్
+    scout_thread = threading.Thread(target=run_autonomous_loop, daemon=True)
+    scout_thread.start()
+
+    # Uvicorn వెబ్ సర్వర్ రన్
     uvicorn.run(app, host="0.0.0.0", port=port)

@@ -162,18 +162,25 @@ def run_freelance_lifecycle(
         update_state("IDLE", "Orchestrator", f"Bid rejected for: {job_title}")
         return
 
-    # మీరు అప్రూవ్ చేస్తేనే మార్కెట్‌ప్లేస్‌కి బిడ్ వెళ్తుంది
-    # Ikkada nundi change avthundi: 2 to 5 minutes human delay
+    # మీరు అప్రూవ్ చేస్తేనే మార్కెట్‌‌ప్లేస్‌కి బిడ్ వెళ్తుంది
+    from notifications.telegram_bot import send_telegram_alert
+    
     print("🚀 [Step 2 Complete] Bid approved! Preparing marketplace submission...")
     
     import random
     human_delay = random.randint(120, 300)  # 2 nundi 5 nimishalu
-    print(f"⏳ [Human Simulation] Mimicking natural typing & review: waiting {human_delay // 60}m {human_delay % 60}s...")
+    delay_str = f"{human_delay // 60}m {human_delay % 60}s"
+    print(f"⏳ [Human Simulation] Mimicking natural typing & review: waiting {delay_str}...")
+
+    # 👉 1. బటన్ నొక్కిన వెంటనే టెలిగ్రామ్‌కు వచ్చే లైవ్ అలర్ట్
+    send_telegram_alert(f"🚀 *Bid Approved!*\n⏳ Mimicking human typing & review ({delay_str}) before marketplace submission...")
+
     time.sleep(human_delay)
 
-    print("🚀 [Step 2 Complete] Bid placed on freelance marketplace.")
-    send_telegram_alert(f"✅ *Bid Placed!* Waiting for client award for: {job_title}")
 
+    # 👉 2. నిరీక్షణ పూర్తయ్యాక వచ్చే ఫైనల్ కన్ఫర్మేషన్ అలర్ట్
+    print("🚀 [Step 2 Complete] Bid placed on freelance marketplace.")
+    send_telegram_alert(f"✅ *Bid Placed on Marketplace!*\nWaiting for client award for: {job_title}")
     # --- LIVE BID SUBMISSION ---
     from core.client_communicator import submit_proposal_to_platform
 

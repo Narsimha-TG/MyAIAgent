@@ -8,3 +8,4 @@ pydantic
 pytest
 httpx
 pytz
+feedparser>=6.0.10
