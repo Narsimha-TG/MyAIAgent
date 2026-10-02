@@ -39,12 +39,9 @@ def setup_workspace():
 
 
 def run_operator_demo_review(job_title: str) -> tuple[bool, str]:
-    """డెమో సర్వర్ & ngrok టన్నెల్ స్టార్ట్ చేసి ఆపరేటర్ టెలిగ్రామ్ అప్రూవల్ తీసుకుంటుంది."""
-    import os
-    import sys
-    import time
-    import subprocess
 
+    """డెమో సర్వర్ & ngrok టన్నెల్ స్టార్ట్ చేసి ఆపరేటర్ టెలిగ్రామ్ అప్రూవల్ తీసుకుంటుంది."""
+    
     print("\n🖥️ [Gate 2A] Launching Live Demo Tunnel for Operator Review...")
     
     # workspace/frontend లేదా client_projects రెండింటిలో ఉన్న frontend ని చెక్ చేయడం
@@ -54,39 +51,43 @@ def run_operator_demo_review(job_title: str) -> tuple[bool, str]:
     
     frontend_path = client_proj_frontend if os.path.exists(client_proj_frontend) else default_frontend
 
-    # 1. పాత ngrok టన్నెల్స్ ఏవైనా ఉంటే ముందుగానే క్లీన్ చేయడం
-    try:
-        from pyngrok import ngrok
-        ngrok.kill()
-    except Exception:
-        pass
-
-    # 2. లోకల్ ఫ్రంటెండ్ సర్వర్ స్టార్ట్ చేయడం
-    demo_server = subprocess.Popen(
-        [sys.executable, "-m", "http.server", "8500", "--directory", frontend_path],
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL
-    )
-    
-    # పోర్ట్ 8500 పూర్తిగా ఆక్టివ్ అవ్వడానికి 2.5 సెకన్లు సమయం ఇవ్వడం
-    time.sleep(2.5)
-
-    # 3. బ్రౌజర్ క్యాష్ బైపాస్ కోసం టైమ్‌స్టాంప్
     cache_buster = int(time.time())
-    demo_url = f"http://127.0.0.1:8500/index.html?v={cache_buster}"
+    demo_server = None
     tunnel = None
 
-    try:
-        from pyngrok import ngrok
-        tok = os.getenv("NGROK_AUTHTOKEN")
-        if tok:
-            ngrok.set_auth_token(tok)
-        tunnels = ngrok.get_tunnels()
-        tunnel = tunnels[0] if tunnels else ngrok.connect(8500, "http")
-        demo_url = f"{tunnel.public_url}/index.html?v={cache_buster}"
-        print(f"🌐 [Live Public URL]: {demo_url}")
-    except Exception as e:
-        print(f"⚠️ ngrok tunnel connection error: {e}")
+    # Render Cloud లో రన్ అవుతుంటే నేరుగా Render Static URL ఉపయోగించడం
+    is_render = os.getenv("RENDER") or os.getenv("RENDER_EXTERNAL_URL")
+    if is_render:
+        render_base = os.getenv("RENDER_EXTERNAL_URL", "https://freelance-agent-service.onrender.com")
+        demo_url = f"{render_base}/demos/{slug}/frontend/index.html?v={cache_buster}"
+        print(f"🌐 [Render Cloud Live URL]: {demo_url}")
+    else:
+        # లోకల్ మెషీన్‌లో రన్ అవుతుంటే ngrok & local server
+        try:
+            from pyngrok import ngrok
+            ngrok.kill()
+        except Exception:
+            pass
+
+        demo_server = subprocess.Popen(
+            [sys.executable, "-m", "http.server", "8500", "--directory", frontend_path],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL
+        )
+        time.sleep(2.5)
+
+        demo_url = f"http://127.0.0.1:8500/index.html?v={cache_buster}"
+        try:
+            from pyngrok import ngrok
+            tok = os.getenv("NGROK_AUTHTOKEN")
+            if tok:
+                ngrok.set_auth_token(tok)
+            tunnels = ngrok.get_tunnels()
+            tunnel = tunnels[0] if tunnels else ngrok.connect(8500, "http")
+            demo_url = f"{tunnel.public_url}/index.html?v={cache_buster}"
+            print(f"🌐 [Live Public URL]: {demo_url}")
+        except Exception as e:
+            print(f"⚠️️ ngrok tunnel connection error: {e}")
 
     file_list = [
         "workspace/backend/main.py",
@@ -95,24 +96,25 @@ def run_operator_demo_review(job_title: str) -> tuple[bool, str]:
         "workspace/frontend/index.html"
     ]
 
-    # 4. టెలిగ్రామ్‌కు రివ్యూ పంపడం
+    # టెలిగ్రామ్‌కు రివ్యూ పంపడం
     approved, feedback = request_internal_code_review(
         job_title=job_title,
         file_list=file_list,
         demo_url=demo_url
     )
 
-    # 5. సర్వర్ & టన్నెల్ క్లీనప్ (పోర్ట్ 8500 పూర్తిగా ఫ్రీ అవ్వడానికి)
-    try:
-        demo_server.terminate()
-        demo_server.wait(timeout=2)
-        if tunnel:
-            from pyngrok import ngrok
-            ngrok.disconnect(tunnel.public_url)
-            ngrok.kill()
-        time.sleep(1)
-    except Exception:
-        pass
+    # లోకల్ సర్వర్ & టన్నెల్ ఉంటే క్లీనప్
+    if demo_server:
+        try:
+            demo_server.terminate()
+            demo_server.wait(timeout=2)
+            if tunnel:
+                from pyngrok import ngrok
+                ngrok.disconnect(tunnel.public_url)
+                ngrok.kill()
+            time.sleep(1)
+        except Exception:
+            pass
 
     return approved, feedback
 

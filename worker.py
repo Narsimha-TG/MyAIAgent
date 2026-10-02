@@ -24,6 +24,14 @@ logger = logging.getLogger("AutonomousWorker")
 IST = timezone(timedelta(hours=5, minutes=30))
 app = FastAPI(title="Freelance AI Agent Service")
 
+from fastapi.staticfiles import StaticFiles
+import os
+
+# --- Static Demo Hosting Setup ---
+workspace_base = os.path.join(os.path.dirname(os.path.abspath(__file__)), "client_projects")
+os.makedirs(workspace_base, exist_ok=True)
+app.mount("/demos", StaticFiles(directory=workspace_base, html=True), name="demos")
+
 
 # ==========================================
 # 1. LIVE JOB SCRAPING LOGIC
