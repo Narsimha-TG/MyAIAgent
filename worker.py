@@ -144,6 +144,13 @@ def fetch_qualified_jobs():
 
 def poll_and_process_jobs():
     """లైవ్ ఫీడ్ పరిశీలించి మొదటి హై-ప్రాధాన్యత జాబ్‌ను గేట్ 1 కి పంపే లూప్."""
+    global daily_bid_count, DAILY_BID_LIMIT
+
+    # 1. రోజు కోటా అయిపోతే లీడ్స్ వెతకడం ఆపేస్తుంది
+    if daily_bid_count >= DAILY_BID_LIMIT:
+        logger.info(f"🛑 [Daily Quota] Limit reached ({daily_bid_count}/{DAILY_BID_LIMIT}). Skipping feed scan.")
+        return
+
     logger.info("🔍 Scanning Upwork/Freelancer live feeds for new leads...")
     leads = fetch_qualified_jobs()
 
@@ -161,14 +168,21 @@ def poll_and_process_jobs():
         return
 
     try:
-        run_freelance_lifecycle(
+        # లైఫ్‌సైకిల్ రన్ అవుతుంది
+        result = run_freelance_lifecycle(
             job_title=job["title"],
             job_summary=job["description"],
             agreed_budget=job["budget"],
             client_email="marketplace_client@auto.com",
-            project_timeline=job.get("timeline", "3 to 5 Days"),   # 👈 ఇక్కడ పాస్ అవుతుంది
-            client_country=job.get("client_country", "Global")     # 👈 ఇక్కడ పాస్ అవుతుంది
+            project_timeline=job.get("timeline", "3 to 5 Days"),
+            client_country=job.get("client_country", "Global")
         )
+
+        # 2. బిడ్ విజయవంతంగా ఆమోదం పొందితే డైలీ కౌంట్ 1 పెరుగుతుంది
+        if result:
+            daily_bid_count += 1
+            logger.info(f"✅ Daily Bids Progress: {daily_bid_count}/{DAILY_BID_LIMIT}")
+
     except Exception as e:
         logger.error(f"Pipeline execution error: {e}")
     finally:
@@ -178,11 +192,41 @@ def poll_and_process_jobs():
 # =====================================================================
 # # 2. 24/7 DYNAMIC INTERVAL SCHEDULER
 # =====================================================================
+# 🚦 క్యూ మరియు డైలీ లిమిట్ వేరియబుల్స్ (ఫంక్షన్ పైన ఉండాలి)
+DAILY_BID_LIMIT = 5
+daily_bid_count = 0
+last_reset_day = None
+is_job_active = False
+
+
 def run_autonomous_loop():
+    global is_job_active, daily_bid_count, last_reset_day
     logger.info("🚀 24/7 Background Scouting Loop Started.")
+    
     while True:
         try:
+            # 1. అర్ధరాత్రి దాటితే కౌంటర్ రీసెట్
+            now_ist = datetime.now(IST)
+            if last_reset_day != now_ist.date():
+                daily_bid_count = 0
+                last_reset_day = now_ist.date()
+                logger.info("🌅 [Daily Quota] New day started. Daily count reset to 0.")
+
+            # 2. రోజుకు 5 బిడ్లు అయిపోతే ఆ రోజుకు నిలిపివేయడం
+            if daily_bid_count >= DAILY_BID_LIMIT:
+                logger.info(f"🛑 [Quota Reached] Daily limit reached ({daily_bid_count}/{DAILY_BID_LIMIT}). Resting for 30m...")
+                time.sleep(1800)
+                continue
+
+            # 3. ఇప్పటికే ఒక బిడ్ టెలిగ్రామ్‌‌లో లేదా డెవలప్‌మెంట్‌లో ఉంటే ఇంకోటి వెతకదు (క్యూ లాక్)
+            if is_job_active:
+                logger.info("⏳ [Queue Locked] Project currently in progress. Holding new scans...")
+                time.sleep(30)
+                continue
+
+            # 4. కొత్త జాబ్స్ కోసం స్కాన్
             poll_and_process_jobs()
+
         except Exception as e:
             logger.error(f"Error in scouting loop: {e}")
 
@@ -190,12 +234,12 @@ def run_autonomous_loop():
         now_ist = datetime.now(IST)
         hour = now_ist.hour
 
-        # రాత్రి 1 AM నుండి 6 AM వరకు నెమ్మదిగా (45-60 నిమిషాలు), పగలు వేగంగా (20-30 నిమిషాలు)
+        # రాత్రి 1 AM నుండి 6 AM వరకు నెమ్మదిగా, పగలు 5-10 నిమిషాల విరామం (రిలాక్స్డ్ మోడ్)
         if 1 <= hour < 6:
             sleep_duration = random.randint(2700, 3600)
             tag = "Night Mode"
         else:
-            sleep_duration = random.randint(12, 18)
+            sleep_duration = random.randint(300, 600)   # 👈 12-18 సెకన్లు కాకుండా 5 నుండి 10 నిమిషాలు
             tag = "Daytime Mode"
 
         mins, secs = divmod(sleep_duration, 60)
