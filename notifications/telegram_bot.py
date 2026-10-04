@@ -3,6 +3,9 @@ import os
 import time
 import requests
 from config.settings import TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+import logging
+
+logger = logging.getLogger(__name__)
 
 BASE_URL = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}"
 LAST_UPDATE_ID = 0
@@ -20,18 +23,34 @@ def _flush_old_updates():
 
 
 def send_telegram_alert(message: str) -> bool:
-    """సాధారణ అలర్ట్ లేదా స్టేటస్ నోటిఫికేషన్ పంపుతుంది."""
+    """సాధారణ అలర్ట్ లేదా స్టేటస్ నోటిఫికేషన్ పంపుతుంది (Markdown ఫెయిల్ అయితే Plain Text కి మారుతుంది)."""
+    if not TELEGRAM_CHAT_ID or not BASE_URL:
+        logger.warning("⚠️ Telegram credentials not configured. Skipping alert.")
+        return False
+
     url = f"{BASE_URL}/sendMessage"
     payload = {
         "chat_id": TELEGRAM_CHAT_ID,
         "text": message,
         "parse_mode": "Markdown"
     }
+
     try:
-        res = requests.post(url, json=payload, timeout=20)
-        return res.status_code == 200
+        res = requests.post(url, json=payload, timeout=15)
+        if res.status_code == 200:
+            return True
+
+        # ఒకవేళ మెసేజ్‌లోని క్యారెక్టర్ల వల్ల Markdown ఫెయిల్ అయితే, Plain text గా పంపుతుంది
+        if res.status_code == 400:
+            payload.pop("parse_mode", None)
+            fallback_res = requests.post(url, json=payload, timeout=10)
+            return fallback_res.status_code == 200
+
+        logger.warning(f"⚠️ Telegram alert HTTP {res.status_code}: {res.text}")
+        return False
+
     except Exception as e:
-        print(f"⚠️ Telegram alert error: {e}")
+        logger.error(f"⚠️ Telegram alert connection error: {e}")
         return False
 
 

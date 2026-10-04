@@ -1,9 +1,11 @@
 import os
 import json
 import time
+from click import prompt
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
+from uvicorn import config
 
 load_dotenv(override=True)
 
@@ -78,6 +80,9 @@ def generate_dynamic_solution(job_title: str, job_summary: str) -> dict:
         print(f"⚡ [AI Coder] Generating with: {model_name}...")
         for attempt in range(1, 4):
             try:
+                # 1. 429 బర్స్ట్ రేట్ లిమిట్ రాకుండా స్టాగరింగ్ విరామం
+                time.sleep(1.5)
+
                 response = client.models.generate_content(
                     model=model_name,
                     contents=prompt,
@@ -86,15 +91,18 @@ def generate_dynamic_solution(job_title: str, job_summary: str) -> dict:
                 files_dict = _clean_json_response(response.text)
                 print(f"✨ [AI Coder] Successfully generated solution using {model_name}!")
                 return files_dict
+
             except Exception as e:
                 err_str = str(e)
-                if "503" in err_str or "UNAVAILABLE" in err_str or "429" in err_str:
-                    wait_time = attempt * 4
-                    print(f"⏳ Busy ({err_str[:30]}). Retrying in {wait_time}s...")
+                if "503" in err_str or "UNAVAILABLE" in err_str or "429" in err_str or "RESOURCE_EXHAUSTED" in err_str:
+                    wait_time = attempt * 5  # 5s, 10s, 15s వేచి చూసి రీట్రై చేస్తుంది
+                    print(f"⏳ Rate limit/Busy ({err_str[:35]}). Retrying {model_name} in {wait_time}s (Attempt {attempt}/3)...")
                     time.sleep(wait_time)
                 elif "404" in err_str or "400" in err_str:
+                    print(f"⚠️ Model {model_name} unsupported or bad request: {err_str[:40]}. Switching...")
                     break
                 else:
+                    print(f"⚠️ Generation exception: {err_str[:50]}. Moving to fallback...")
                     break
 
     return None
@@ -113,34 +121,38 @@ def refactor_solution_with_feedback(job_title: str, feedback: str) -> dict:
 
     Return ONLY a valid JSON object mapping modified file paths to their complete updated code:
     {{
-        "frontend/index.html": "updated html/css code",
-        "backend/main.py": "updated fastapi code"
+     "frontend/index.html": "updated html/css code",
+     "backend/main.py": "updated fastapi code"
     }}
-    Do not add markdown fences outside the JSON.
-    """
+     Do not add markdown fences outside the JSON.
+        """
     models_to_try = [
-        "gemini-flash-lite-latest",
-        "gemini-flash-latest"
+     "gemini-flash-lite-latest",
+     "gemini-flash-latest"
     ]
     config = types.GenerateContentConfig(response_mime_type="application/json", temperature=0.2)
 
     for model_name in models_to_try:
-        try:
-            response = client.models.generate_content(
-                model=model_name,
-                contents=prompt,
-                config=config
-            )
-            updated_files = _clean_json_response(response.text)
-            print(f"✨ [AI Coder] Refactoring successful via {model_name}!")
-            return updated_files
-        except Exception:
-            continue
-
-    print("🛠️ [Local Refactor] Applying feedback locally...")
-    return {
-        "frontend/index.html": f"<!-- Refactored for: {feedback} -->\n<!DOCTYPE html><html><body class='p-8 bg-slate-900 text-white'><h1 class='text-2xl font-bold'>{job_title}</h1><p class='mt-4 text-green-400'>Updated: {feedback}</p></body></html>"
-    }
+        for attempt in range(1, 4):
+            try:
+                # 1. రిక్వెస్ట్ పంపే ముందు చిన్న పాజ్
+                time.sleep(1.2)
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=config
+                )
+                updated_files = _clean_json_response(response.text)
+                print(f"✨ [AI Coder] Refactoring successful via {model_name}!")
+                return updated_files
+            except Exception as e:
+                err_str = str(e)
+                if "503" in err_str or "UNAVAILABLE" in err_str or "429" in err_str or "RESOURCE_EXHAUSTED" in err_str:
+                    wait_time = attempt * 4
+                    print(f"⏳ Refactor busy ({err_str[:30]}). Retrying {model_name} in {wait_time}s...")
+                    time.sleep(wait_time)
+                else:
+                     break
 
 def estimate_scope_change(job_title: str, extra_request: str) -> dict:
     prompt = f"""
@@ -170,18 +182,18 @@ Do NOT wrap in markdown backticks. Return pure raw JSON.
     config = types.GenerateContentConfig(response_mime_type="application/json", temperature=0.2)
 
     for m in models_to_try:
-        try:
-            resp = client.models.generate_content(model=m, contents=prompt, config=config)
-            return _clean_json_response(resp.text)
-        except Exception:
-            continue
-
-    return {
-        "hours": 5,
-        "days": 1,
-        "additional_cost": 150.0,
-        "scope_summary": f"Extra feature: {extra_request[:50]}"
-    }
+        for attempt in range(1, 4):
+            try:
+                time.sleep(1.0)
+                resp = client.models.generate_content(model=m, contents=prompt, config=config)
+                return _clean_json_response(resp.text)
+            except Exception as e:
+                err_str = str(e)
+                if "503" in err_str or "UNAVAILABLE" in err_str or "429" in err_str or "RESOURCE_EXHAUSTED" in err_str:
+                    wait_time = attempt * 3
+                    time.sleep(wait_time)
+                else:
+                    break
 
 def auto_fix_code_with_test_errors(job_title: str, test_output: str, current_files: dict) -> dict:
     """
@@ -217,18 +229,26 @@ def auto_fix_code_with_test_errors(job_title: str, test_output: str, current_fil
     ]
     
     for model_name in models_to_try:
-        try:
-            print(f"🩺 [Self-Healing] Sending test errors to {model_name}...")
-            response = client.models.generate_content(
-                model=model_name,
-                contents=prompt,
-                config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.1)
-            )
-            data = _clean_json_response(response.text)
-            print(f"✨ [Self-Healing] AI successfully repaired the code via {model_name}!")
-            return data
-        except Exception as e:
-            print(f"⚠️ Repair attempt failed with {model_name}: {e}")
-            time.sleep(1)
+        for attempt in range(1, 4):
+            try:
+                time.sleep(1.2)
+                print(f"🩺 [Self-Healing] Sending test errors to {model_name} (Attempt {attempt}/3)...")
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0.1)
+                )
+                data = _clean_json_response(response.text)
+                print(f"✨ [Self-Healing] AI successfully repaired the code via {model_name}!")
+                return data
+            except Exception as e:
+                err_str = str(e)
+                if "503" in err_str or "UNAVAILABLE" in err_str or "429" in err_str or "RESOURCE_EXHAUSTED" in err_str:
+                    wait_time = attempt * 4
+                    print(f"⏳ Self-healing rate limit/busy ({err_str[:30]}). Retrying in {wait_time}s...")
+                    time.sleep(wait_time)
+                else:
+                    print(f"⚠️ Repair attempt failed with {model_name}: {err_str[:40]}")
+                    break
             
     return {}

@@ -6,6 +6,10 @@ import requests
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from datetime import datetime
 from dotenv import load_dotenv
+import traceback
+import logging
+
+logger = logging.getLogger(__name__)
 
 load_dotenv(override=True)
 
@@ -59,6 +63,17 @@ def create_proposal_for_job(name: dict, metrics: dict) -> str:
     return f"Autonomous delivery for {title} with custom FastAPI endpoints, tests, and interactive demo."
 
 
+def send_telegram_error_alert(error_title: str, exc: Exception, context_info: str = ""):
+    """బ్యాక్‌గ్రౌండ్ త్రెడ్ క్రాష్ అయినప్పుడు టెలిగ్రామ్‌కు ఎర్రర్ అలర్ట్ పంపుతుంది."""
+    tb_snippet = "".join(traceback.format_exception(type(exc), exc, exc.__traceback__))[-250:]
+    alert_msg = (
+        f"🚨 *{error_title}*\n\n"
+        f"*Context:* {context_info}\n"
+        f"*Error:* `{str(exc)[:120]}`\n\n"
+        f"*Trace:*\n`{tb_snippet}`"
+    )
+    send_telegram_alert(alert_msg)
+
 
 def start_telegram_approval_listener():
     last_id = 0
@@ -93,31 +108,40 @@ def start_telegram_approval_listener():
                                 target_job = item["job_data"]
                                 budget = item["budget"]
 
-                                print(f"\n\uf8d0 [QUEUE DISPATCH] Approved: {target_job.get('title')}")
-                                send_telegram_alert(f"\u0880 *Bid Approved!*\nInitiating lifecycle for: {target_job.get('title')}")
+                                print(f"\n⚡ [QUEUE DISPATCH] Approved: {target_job.get('title')}")
+                                send_telegram_alert(f"🚀 *Bid Approved!*\nInitiating lifecycle for: {target_job.get('title')}")
 
                                 def execute_job(j, b):
-                                    run_freelance_lifecycle(
-                                        job_title=j.get("title", "Project"),
-                                        job_summary=j.get("summary", j.get("title", "")),
-                                        agreed_budget=b,
-                                        client_email="client.demo@example.com"
-                                    )
+                                    try:
+                                        run_freelance_lifecycle(
+                                            job_title=j.get("title", "Project"),
+                                            job_summary=j.get("summary", j.get("title", "")),
+                                            agreed_budget=b,
+                                            client_email="client.demo@example.com"
+                                        )
+                                    except Exception as lifecycle_err:
+                                        logger.error(f"❌ Background lifecycle failed: {lifecycle_err}")
+                                        send_telegram_error_alert(
+                                            error_title="Lifecycle Thread Crash",
+                                            exc=lifecycle_err,
+                                            context_info=f"Project: {j.get('title')}"
+                                        )
 
                                 threading.Thread(target=execute_job, args=(target_job, budget), daemon=True).start()
 
                         elif data.startswith("bid_reject_"):
                             job_id = data.replace("bid_reject_", "")
                             if job_id in JOB_QUEUE:
-                                JOB_QUEUE[job_id]["status"] = "REGECTED"
-                                print(f"\n\u2694 JOB {job_id} rejected by operator.")
-        except Exception:
+                                JOB_QUEUE[job_id]["status"] = "REJECTED"
+                                print(f"\n⛔ JOB {job_id} rejected by operator.")
+                                
+        except Exception as e:
+            logger.error(f"Telegram listener polling error: {e}")
             time.sleep(5)
 
 
 threading.Thread(target=start_telegram_approval_listener, daemon=True).start()
-print("\u08c1 Asynchronous Telegram Approval Listener Started!")
-
+print("🛰️️ Asynchronous Telegram Approval Listener Started!")
 
 if __name__ == "__main__":
     print("\uf822 AI Freelance Scout Engine Running 24/7...")

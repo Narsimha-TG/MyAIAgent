@@ -51,8 +51,11 @@ async def _generate_with_retry(prompt: str, mime_type: str = "application/json")
     last_err = None
     
     for model_name in PRIMARY_MODELS:
-        for attempt in range(2):
+        for attempt in range(1, 4):  # 3 ప్రయత్నాలు చేస్తుంది
             try:
+                # 1. రిక్వెస్ట్ పంపే ముందు చిన్న పాజ్
+                await asyncio.sleep(1.2)
+
                 resp = await asyncio.to_thread(
                     client.models.generate_content,
                     model=model_name,
@@ -61,15 +64,17 @@ async def _generate_with_retry(prompt: str, mime_type: str = "application/json")
                 )
                 if resp and resp.text:
                     return resp.text
+
             except Exception as e:
                 err_str = str(e)
                 last_err = e
                 if "503" in err_str or "UNAVAILABLE" in err_str:
                     print(f"⏳ [{model_name}] Server busy (503). Retrying in 3s...")
                     await asyncio.sleep(3)
-                elif "429" in err_str:
-                    print(f"⚠️ [{model_name}] Rate limit (429). Switching model...")
-                    break
+                elif "429" in err_str or "RESOURCE_EXHAUSTED" in err_str:
+                    wait_time = attempt * 4  # 4s, 8s ఆగడం
+                    print(f"⚠️ [{model_name}] Rate limit (429). Backing off for {wait_time}s (Attempt {attempt}/3)...")
+                    await asyncio.sleep(wait_time)
                 else:
                     break
 

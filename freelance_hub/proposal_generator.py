@@ -1,6 +1,7 @@
 import os
 import re
 import json
+from time import time
 from google import genai
 from google.genai import types
 from dotenv import load_dotenv
@@ -67,32 +68,38 @@ Do NOT use markdown code fences. Return pure raw JSON.
     )
 
     for model_name in MODELS_TO_TRY:
-        try:
-            response = client.models.generate_content(
-                model=model_name,
-                contents=prompt,
-                config=config
-            )
-            text = response.text.strip()
-            if text.startswith("```"):
-                text = text.split("```")[1]
-                if text.startswith("json"):
-                    text = text[4:]
-                text = text.strip()
-            result = json.loads(text)
-            print(f"✨ [Proposal Engine] Generated customized pitch using {model_name}!")
-            return result
-        except Exception as e:
-            err_str = str(e)
-            if "429" in err_str or "RESOURCE_EXHAUSTED" in err_str:
-                print(f"⚠️️ {model_name} quota hit (429). Switching to next model...")
-                continue
-            elif "404" in err_str or "503" in err_str:
-                print(f"⚠️ {model_name} unavailable. Switching to next model...")
-                continue
-            else:
-                print(f"⚠️ Notice for {model_name}: {err_str[:80]}...")
-                continue
+        for attempt in range(1, 4):
+            try:
+                # 1. రిక్వెస్ట్ పంపే ముందు చిన్న పాజ్ (429 బర్స్ట్ రాకుండా)
+                time.sleep(1.2)
+
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=config
+                )
+                text = response.text.strip()
+                if text.startswith("```"):
+                    text = text.split("```")[1]
+                    if text.startswith("json"):
+                        text = text[4:]
+                    text = text.strip()
+                result = json.loads(text)
+                print(f"✨ [Proposal Engine] Generated customized pitch using {model_name}!")
+                return result
+
+            except Exception as e:
+                err_str = str(e)
+                if "429" in err_str or "RESOURCE_EXHAUSTED" in err_str or "503" in err_str:
+                    wait_time = attempt * 4
+                    print(f"⏳ {model_name} quota/busy (429/503). Retrying in {wait_time}s (Attempt {attempt}/3)...")
+                    time.sleep(wait_time)
+                elif "404" in err_str:
+                    print(f"⚠️ {model_name} unavailable (404). Switching model...")
+                    break
+                else:
+                    print(f"⚠️ Notice for {model_name}: {err_str[:80]}...")
+                    break
 
     # Offline Smart Fallback: మోడల్స్ అందుబాటులో లేనప్పుడు వాడే టెంప్లేట్
     print("ℹ️ Using intelligent template proposal...")

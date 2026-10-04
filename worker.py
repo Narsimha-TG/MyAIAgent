@@ -10,6 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 import uvicorn
 from contextlib import asynccontextmanager
+from db import is_job_seen, mark_job_seen, get_daily_bid_count, increment_daily_bid_count
 
 # రూట్ పాత్ లోడింగ్
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -144,11 +145,10 @@ def fetch_qualified_jobs():
 
 def poll_and_process_jobs():
     """లైవ్ ఫీడ్ పరిశీలించి మొదటి హై-ప్రాధాన్యత జాబ్‌ను గేట్ 1 కి పంపే లూప్."""
-    global daily_bid_count, DAILY_BID_LIMIT
-
-    # 1. రోజు కోటా అయిపోతే లీడ్స్ వెతకడం ఆపేస్తుంది
-    if daily_bid_count >= DAILY_BID_LIMIT:
-        logger.info(f"🛑 [Daily Quota] Limit reached ({daily_bid_count}/{DAILY_BID_LIMIT}). Skipping feed scan.")
+    # 1. డేటాబేస్ నుండి లైవ్ బిడ్ కౌంట్ తీసుకుంటుంది
+    current_bids = get_daily_bid_count()
+    if current_bids >= DAILY_BID_LIMIT:
+        logger.info(f"🛑 [Daily Quota] Limit reached ({current_bids}/{DAILY_BID_LIMIT}). Skipping feed scan.")
         return
 
     logger.info("🔍 Scanning Upwork/Freelancer live feeds for new leads...")
@@ -158,16 +158,26 @@ def poll_and_process_jobs():
         logger.info("No new matching high-ticket leads found in this check.")
         return
 
-    # మొదటి మ్యాచ్ అయిన జాబ్‌ను ప్రాసెస్ చేయడం
-    job = leads[0]
+    # 2. ఇప్పటికే చూసిన జాబ్స్‌ను డేటాబేస్ ద్వారా ఫిల్టర్ చేస్తుంది
+    fresh_leads = [j for j in leads if not is_job_seen(j.get("id", j["title"]))]
+    if not fresh_leads:
+        logger.info("ℹ️ All available leads were already processed. Waiting for new posts.")
+        return
+
+    # మొదటి సరికొత్త లీడ్‌ను తీసుకోవడం
+    job = fresh_leads[0]
+    job_id = job.get("id", job["title"])
     logger.info(f"🎯 High match lead detected: {job['title']} (${job['budget']}) | Timeline: {job['timeline']} | Region: {job['client_country']}")
-    
-    # ఇంకో జాబ్ ఇప్పటికే రన్ అవుతుంటే వెయిట్ చేయకుండా స్కిప్ చేయడం
+
+    # ఇంకో జాబ్ రన్ అవుతుంటే స్కిప్ చేయడం
     if not JOB_LOCK.acquire(blocking=False):
         logger.warning("⏳ Another lifecycle is already executing. Skipping lead for next round.")
         return
 
     try:
+        # జాబ్‌ను ప్రాసెస్ లిస్ట్‌లో నమోదు చేయడం (మళ్లీ రిపీట్ కాకుండా)
+        mark_job_seen(job_id)
+
         # లైఫ్‌సైకిల్ రన్ అవుతుంది
         result = run_freelance_lifecycle(
             job_title=job["title"],
@@ -178,10 +188,10 @@ def poll_and_process_jobs():
             client_country=job.get("client_country", "Global")
         )
 
-        # 2. బిడ్ విజయవంతంగా ఆమోదం పొందితే డైలీ కౌంట్ 1 పెరుగుతుంది
+        # 3. బిడ్ పూర్తయితే డేటాబేస్‌లో కౌంట్ 1 పెరుగుతుంది
         if result:
-            daily_bid_count += 1
-            logger.info(f"✅ Daily Bids Progress: {daily_bid_count}/{DAILY_BID_LIMIT}")
+            total_today = increment_daily_bid_count()
+            logger.info(f"✅ Daily Bids Progress: {total_today}/{DAILY_BID_LIMIT}")
 
     except Exception as e:
         logger.error(f"Pipeline execution error: {e}")
@@ -272,8 +282,9 @@ app.mount("/demos", StaticFiles(directory=PROJECTS_DIR, html=True), name="demos"
 
 
 @app.get("/")
+@app.get("/api/v1/system/health")
 def health_check():
-    """Render 24/7 Keep-Alive ఎండ్‌పాయింట్."""
+    """Render 24/7 Keep-Alive & Cron Health Check ఎండ్‌పాయింట్."""
     now_ist = datetime.now(IST).strftime("%Y-%m-%d %I:%M:%S %p IST")
     return {
         "status": "ACTIVE",

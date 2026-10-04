@@ -63,21 +63,26 @@ Generate the output in two sections:
         print(f"⚡ [Proposal Assistant] Generating pitch with: {model_name}...")
         for attempt in range(1, 4):
             try:
+                # 1. రిక్వెస్ట్ పంపే ముందు చిన్న విరామం
+                time.sleep(1.2)
+
                 response = client.models.generate_content(
                     model=model_name,
                     contents=prompt,
                     config=types.GenerateContentConfig(temperature=0.3)
                 )
-                return response.text
+                if response and response.text:
+                    return response.text
+
             except Exception as e:
                 last_error = e
                 err_str = str(e)
-                if "503" in err_str or "UNAVAILABLE" in err_str or "429" in err_str:
+                if "503" in err_str or "UNAVAILABLE" in err_str or "429" in err_str or "RESOURCE_EXHAUSTED" in err_str:
                     wait_time = attempt * 4
                     print(f"   ⏳ High demand on {model_name}, retrying in {wait_time}s (Attempt {attempt}/3)...")
                     time.sleep(wait_time)
                 else:
-                    print(f"   ⚠️ Model switch due to notice: {err_str[:70]}...")
+                    print(f"   ⚠️️ Model switch due to notice: {err_str[:70]}...")
                     break
 
     if last_error:
