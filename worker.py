@@ -9,6 +9,7 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 import uvicorn
+from contextlib import asynccontextmanager
 
 # రూట్ పాత్ లోడింగ్
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -114,6 +115,14 @@ def fetch_qualified_jobs():
                 if match:
                     budget = float(match.group(1).replace(",", ""))
 
+                # 👈 1. Country ఎక్స్‌ట్రాక్షన్
+                country_match = re.search(r'Country</b>:\s*([^<\n]+)', summary, re.IGNORECASE)
+                country = country_match.group(1).strip() if country_match else "Global"
+
+                # 👈 2. Duration / Timeline ఎక్స్‌ట్రాక్షన్
+                duration_match = re.search(r'Duration</b>:\s*([^<\n]+)', summary, re.IGNORECASE)
+                timeline = duration_match.group(1).strip() if duration_match else "3 to 5 Days"
+
                 # క్వాలిఫికేషన్ ఫిల్టర్
                 is_target_keyword = any(k in title.lower() for k in ["python", "fastapi", "api", "automation", "agent"])
                 if budget >= 100.0 or is_target_keyword:
@@ -123,6 +132,8 @@ def fetch_qualified_jobs():
                         "title": title,
                         "description": summary,
                         "budget": budget if budget > 0 else 250.0,
+                        "timeline": timeline,          # 👈 కొత్త ఫీల్డ్
+                        "client_country": country,     # 👈 కొత్త ఫీల్డ్
                         "link": link
                     })
     except Exception as e:
@@ -142,7 +153,7 @@ def poll_and_process_jobs():
 
     # మొదటి మ్యాచ్ అయిన జాబ్‌ను ప్రాసెస్ చేయడం
     job = leads[0]
-    logger.info(f"🎯 High match lead detected: {job['title']} (${job['budget']})")
+    logger.info(f"🎯 High match lead detected: {job['title']} (${job['budget']}) | Timeline: {job['timeline']} | Region: {job['client_country']}")
     
     # ఇంకో జాబ్ ఇప్పటికే రన్ అవుతుంటే వెయిట్ చేయకుండా స్కిప్ చేయడం
     if not JOB_LOCK.acquire(blocking=False):
@@ -154,7 +165,9 @@ def poll_and_process_jobs():
             job_title=job["title"],
             job_summary=job["description"],
             agreed_budget=job["budget"],
-            client_email="marketplace_client@auto.com"
+            client_email="marketplace_client@auto.com",
+            project_timeline=job.get("timeline", "3 to 5 Days"),   # 👈 ఇక్కడ పాస్ అవుతుంది
+            client_country=job.get("client_country", "Global")     # 👈 ఇక్కడ పాస్ అవుతుంది
         )
     except Exception as e:
         logger.error(f"Pipeline execution error: {e}")
@@ -182,23 +195,30 @@ def run_autonomous_loop():
             sleep_duration = random.randint(2700, 3600)
             tag = "Night Mode"
         else:
-            sleep_duration = random.randint(1200, 1800)
+            sleep_duration = random.randint(12, 18)
             tag = "Daytime Mode"
 
         mins, secs = divmod(sleep_duration, 60)
         logger.info(f"⏳ [{tag} - {now_ist.strftime('%I:%M %p IST')}] Next scan in: {mins}m {secs}s")
         time.sleep(sleep_duration)
 
+# =====================================================================
+# # 3. FASTAPI LIFESPAN & CLOUD ENDPOINTS
+# =====================================================================
 
-# =====================================================================
-# # 3. FASTAPI STARTUP & CLOUD ENDPOINTS
-# =====================================================================
-@app.on_event("startup")
-def startup_event():
+@asynccontextmanager
+async def lifespan(app: FastAPI):
     """Render/Uvicorn స్టార్ట్ కాగానే 24/7 స్కౌటింగ్ ఆటోమేటిక్‌గా మొదలవుతుంది."""
     logger.info("🚀 Starting Autonomous Background Scouting Thread...")
     scout_thread = threading.Thread(target=run_autonomous_loop, daemon=True)
     scout_thread.start()
+    
+    yield  # యాప్ రన్ అవుతున్న సమయం
+    
+    logger.info("🛑 Background tasks shutting down...")
+
+# app ఇనిషియలైజేషన్ లో lifespan ను చేర్చండి
+app = FastAPI(lifespan=lifespan)
 
 
 @app.get("/")
@@ -217,6 +237,8 @@ class SimulateJobPayload(BaseModel):
     title: str = "Cloud Verification CMS & API Engine"
     budget: float = 350.0
     client_email: str = "cloud_client@render-test.com"
+    timeline: str = "3 to 5 Days"          # 👈 కొత్త ఫీల్డ్
+    client_country: str = "United States"  # 👈 కొత్త ఫీల్డ్
 
 
 @app.post("/simulate-job")
@@ -231,7 +253,9 @@ def trigger_cloud_simulation(payload: SimulateJobPayload = SimulateJobPayload())
                 job_title=payload.title,
                 job_summary="Automated full-stack system built and verified via Render Cloud Worker.",
                 agreed_budget=payload.budget,
-                client_email=payload.client_email
+                client_email=payload.client_email,
+                project_timeline=payload.timeline,        # 👈 పైప్‌లైన్‌కి అందుతుంది
+                client_country=payload.client_country     # 👈 పైప్‌లైన్‌కి అందుతుంది
             )
         except Exception as e:
             logger.error(f"Simulation pipeline error: {e}")
@@ -244,7 +268,7 @@ def trigger_cloud_simulation(payload: SimulateJobPayload = SimulateJobPayload())
 
 @app.post("/simulate-onboarding")
 def trigger_onboarding_test():
-    """క్లయింట్ ఆన్‌బోర్డింగ్ & క్రెడెన్షియల్ హ్యాండ్‌షేక్ ఎండ్‌పాయింట్."""
+    """క్లయింట్ ఆన్‌బోర్డింగ్ & క్రెడెన్షియల్ హ్యాండ్‌‌షేక్ ఎండ్‌పాయింట్."""
     from notifications.telegram_bot import _send_interactive_message, _get_incoming_decision, send_telegram_alert
 
     def onboarding_flow():

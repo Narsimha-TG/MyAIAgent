@@ -109,23 +109,38 @@ def _get_incoming_decision() -> tuple[str, str]:
 # --- ASYNC JOB QUEUE STORAGE ---
 JOB_QUEUE = {}
 
+import html
+
 def queue_bid_for_approval(job_data: dict, budget: float, summary: str) -> str:
     job_id = str(uuid.uuid4())[:8]
+    
+    # 1. job_data నుండి timeline & country సేకరించడం
+    timeline = job_data.get("timeline") or job_data.get("duration", "3 to 5 Days")
+    country = job_data.get("client_country") or job_data.get("country", "Global")
+    
     JOB_QUEUE[job_id] = {
         "job_data": job_data,
         "budget": budget,
         "summary": summary,
+        "timeline": timeline,
+        "country": country,
         "status": "PENDING"
     }
     
-    job_title = job_data.get("title", "Unknown Job")
-    text = f"""🎯 *New Opportunity Identified:*
+    job_title = html.unescape(job_data.get("title", "Unknown Job"))
+    clean_summary = html.unescape(summary)
 
-💼 *Title:* {job_title}
-💰 *Budget:* ${budget:.2f} USD
-📝 *Proposal:* {summary}
+    # 2. కార్డ్‌లో Timeline & Country చేర్చడం
+    text = (
+        f"🎯 *New Opportunity Identified:*\n\n"
+        f"💼 *Title:* `{job_title}`\n"
+        f"💰 *Budget:* ${budget:.2f} USD\n"
+        f"⏱ *Timeline / Deadline:* `{timeline}`\n"
+        f"🌍 *Client Location:* `{country}`\n\n"
+        f"📝 *Proposal:*\n{clean_summary}\n\n"
+        f"Approve submitting this bid?"
+    )
 
-Approve submitting this bid?"""
     keyboard = [
         [
             {"text": "✅ Approve Bid", "callback_data": f"bid_approve_{job_id}"},
@@ -136,26 +151,48 @@ Approve submitting this bid?"""
     print(f"📌 [QUEUED] Job '{job_title}' added to pending queue (ID: {job_id}). Continuing search...")
     return job_id
 
-def request_bid_approval(job_title: str, budget: float, summary: str) -> bool:
-    print("\n📲 [GATE 1] Bid sent to Telegram! Check your phone...")
-    text = f"""🎯 *New Opportunity Identified:*
 
-💼 *Title:* {job_title}
-💰 *Budget:* ${budget:.2f} USD
-📝 *Proposal:* {summary}
+def request_bid_approval(
+    job_title: str,
+    budget: float,
+    summary: str,
+    timeline: str = "3 to 5 Days",
+    client_country: str = "Global",
+    **_kwargs
+) -> bool:
+    """Gate 1: Operator Telegram approval for placing initial bid."""
+    print("\n📲 [GATE 1] Awaiting operator approval to place bid on marketplace...")
+    clean_title = html.unescape(job_title)
+    clean_summary = html.unescape(summary)
 
-Approve submitting this bid?"""
+    # 3. Gate 1 కార్డ్‌లో Timeline మరియు Country రెండూ చూపించడం
+    text = (
+        f"🎯 *New Freelance Lead Detected (Gate 1)*\n\n"
+        f"💼 *Project:* `{clean_title}`\n"
+        f"💰 *Budget:* ${budget:.2f} USD\n"
+        f"⏱ *Timeline / Deadline:* `{timeline}`\n"
+        f"🌍 *Client Location:* `{client_country}`\n\n"
+        f"📝 *Proposal Summary:*\n{clean_summary}\n\n"
+        f"Do you want to submit this bid to the marketplace?"
+    )
+
     keyboard = [
         [
-            {"text": "✅ Approve Bid", "callback_data": "bid_approve"},
-            {"text": "❌ Reject Bid", "callback_data": "bid_reject"}
+            {"text": "🚀 Approve Bid", "callback_data": "bid_approve"},
+            {"text": "❌ Skip Lead", "callback_data": "bid_reject"}
         ]
     ]
-    _send_interactive_message(text, keyboard)
-    action, _ = _get_incoming_decision()
-    print(f"📥 [Gate 1] Operator Action: '{action}'")
-    return action in ["bid_approve", "yes", "approve", "y", "ok"]
 
+    _send_interactive_message(text, keyboard)
+
+    while True:
+        action, _ = _get_incoming_decision()
+        print(f"📥 [Gate 1 Action]: '{action}'")
+
+        if any(k in action for k in ["bid_approve", "approve", "yes", "y"]):
+            return True
+        if any(k in action for k in ["bid_reject", "reject", "skip", "no", "n"]):
+            return False
 
 # =====================================================================
 # --- GATE 1.5: CLIENT HIRED & ACCEPTANCE ---
@@ -194,27 +231,46 @@ import html
 # =====================================================================
 # --- GATE 2A: INTERNAL CODE & DEMO REVIEW ---
 # =====================================================================
-def request_internal_code_review(job_title: str, file_list: list, demo_url: str) -> tuple[bool, str]:
+def request_internal_code_review(
+    job_title: str, 
+    file_list: list, 
+    demo_url: str, 
+    workspace_path: str = None, 
+    vscode_url: str = None,
+    timeline: str = "3 to 5 Days",
+    **_kwargs
+) -> tuple[bool, str]:
     print("\n📲 [GATE 2A] Code & Demo Review sent to Telegram! Check your phone...")
     clean_title = html.unescape(job_title)
     files_formatted = "\n".join([f"• `{f}`" for f in file_list])
     
+    path_info = f"📁 *Workspace:* `{workspace_path}`\n" if workspace_path else ""
+    code_info = f"💻 *VS Code:* [Open Locally]({vscode_url})\n" if vscode_url else ""
+    
     text = (
         f"🔍 *Internal Operator Review (Gate 2A)*\n\n"
         f"💼 *Project:* `{clean_title}`\n"
-        f"🌐 *Live Demo:* [Open Dashboard Preview]({demo_url})\n\n"
+        f"⏱ *Committed Deadline:* `{timeline}`\n"
+        f"🌐 *Live Demo:* [Open Dashboard Preview]({demo_url})\n"
+        f"{path_info}"
+        f"{code_info}\n"
         f"📁 *Generated Deliverables:*\n{files_formatted}\n\n"
         f"Click *Approve* or reply with changes/notes:"
     )
+
+    # 1. డెమో మరియు VS Code బటన్లను మొదటి వరుసలో అమర్చడం
+    action_buttons = [{"text": "🌐 View Live Demo", "url": demo_url}]
+    if vscode_url:
+        action_buttons.append({"text": "💻 Open in VS Code", "url": vscode_url})
+
     keyboard = [
-        [
-            {"text": "🌐 View Live Demo", "url": demo_url}
-        ],
+        action_buttons,
         [
             {"text": "✅ Approve Code & Demo", "callback_data": "code_approved"},
             {"text": "✏️ Request Changes", "callback_data": "code_changes"}
         ]
     ]
+
     _send_interactive_message(text, keyboard)
     action, raw_val = _get_incoming_decision()
     print(f"📥 [Gate 2A] Operator Action: '{action}'")
@@ -230,33 +286,34 @@ def request_internal_code_review(job_title: str, file_list: list, demo_url: str)
     return False, raw_val
 
 
-# =====================================================================
-# --- GATE 2B: CLIENT PREVIEW REVIEW ---
-# =====================================================================
+# --- GATE 2B: CLIENT PREVIEW & REVISION GATE ---
 def request_client_preview_approval(
-    job_title: str, 
-    repo_url: str, 
-    current_budget: float, 
-    demo_url: str = None  # 👈 పారామీటర్ చేర్చబడింది
+    job_title: str,
+    repo_url: str,
+    current_budget: float,
+    demo_url: str,
+    timeline: str = "3 to 5 Days",  # 👈 ఈ పారామీటర్ తప్పనిసరిగా ఉండాలి
+    **_kwargs                       # 👈 భవిష్యత్తులో ఏ ఇతర పారామీటర్ వచ్చినా క్రాష్ అవ్వకుండా
 ) -> tuple[bool, str]:
-    print("\n📲 [GATE 2B] Client preview review confirmation sent to Telegram! Awaiting your input...")
+    """Gate 2B: Client live demo preview and scope modification review card."""
+    print("\n📲 [GATE 2B] Sending Client Preview Card to Telegram...")
     clean_title = html.unescape(job_title)
-    demo_line = f"🌐 *Interactive Live UI:* [Open Live Demo]({demo_url})\n" if demo_url else ""
 
     text = (
-        f"👥 *Client Preview Stage (Gate 2B)*\n\n"
+        f"👥 *Client Project Preview (Gate 2B)*\n\n"
         f"💼 *Project:* `{clean_title}`\n"
-        f"{demo_line}"
-        f"📦 *Repository:* [GitHub Repo]({repo_url})\n"
-        f"💰 *Current Budget:* ${current_budget:.2f} USD\n\n"
-        f"Did the client accept the deliverables or request scope revisions?"
+        f"💰 *Approved Budget:* ${current_budget:.2f} USD\n"
+        f"⏱ *Committed Deadline:* `{timeline}`\n\n"
+        f"🌐 *Interactive Live Demo:* [Open Client Preview]({demo_url})\n"
+        f"📦 *Source Deliverables:* [GitHub Repository]({repo_url})\n\n"
+        f"Please verify if the deliverables meet your expectations:"
     )
 
     keyboard = []
     btn_row = []
-    if demo_url:
+    if demo_url and str(demo_url).startswith("http") and "localhost" not in str(demo_url):
         btn_row.append({"text": "🌐 View Live Demo", "url": demo_url})
-    if repo_url:
+    if repo_url and str(repo_url).startswith("http"):
         btn_row.append({"text": "📦 GitHub Repo", "url": repo_url})
     if btn_row:
         keyboard.append(btn_row)
@@ -267,33 +324,42 @@ def request_client_preview_approval(
     ])
 
     _send_interactive_message(text, keyboard)
-    action, raw_val = _get_incoming_decision()
-    print(f"📥 [Gate 2B] Operator Action: '{action}'")
+    
+    while True:
+        action, _ = _get_incoming_decision()
+        print(f"📥 [Gate 2B Action]: '{action}'")
 
-    if action in ["client_approved", "approved", "ok", "yes", "y"]:
-        return True, ""
+        if any(k in action for k in ["client_approved", "approved", "ok", "yes", "y"]):
+            return True, ""
 
-    if action in ["client_changes", "changes", "mod", "client_scope_mod"]:
-        send_telegram_alert("📝 What modification did the client request? (Type below):")
-        _, feedback = _get_incoming_decision()
-        return False, feedback
+        if any(k in action for k in ["client_changes", "changes", "mod", "client_scope_mod"]):
+            _flush_old_updates()
+            # 1. క్లయింట్ అడిగిన రిక్వైర్‌మెంట్స్ టైప్ చేయమని ఆపరేటర్‌‌కు ప్రాంప్ట్ పంపడం
+            send_telegram_alert("✍ *Please type the exact scope changes/requirements requested by the client:*")
+            
+            # 2. ఆపరేటర్ టైప్ చేసిన అసలైన రిక్వైర్‌మెంట్స్ టెక్స్ట్‌ను తీసుకోవడం
+            _, client_req = _get_incoming_decision()
+            
+            # ఒకవేళ ఏమీ టైప్ చేయకుండా వదిలేస్తేనే సేఫ్ ఫాల్‌బ్యాక్
+            final_req = client_req.strip() if client_req and client_req.strip() else "Client requested UI & feature scope enhancements"
+            print(f"📝 [Client Requirements Captured]: '{final_req}'")
+            
+            return False, final_req
 
-    return False, raw_val
 
-# =====================================================================
-# --- SCOPE DECISION GATE (3-WAY CHOICE) ---
-# =====================================================================
+# --- SCOPE DECISION GATE (NEXT STEP BUTTONS) ---
 def request_extra_work_approval(job_title: str, client_feedback: str, estimate: dict) -> str:
-    print("\n📲 [SCOPE CHANGE] Extra work decision sent to Telegram! Awaiting your choice...")
+    print("\n📲 [SCOPE CHANGE] Dispatching scope handling buttons to Telegram...")
+    clean_title = html.unescape(job_title)
     additional_cost = estimate.get("additional_cost", 80.0)
     hours = estimate.get("hours", 4)
 
     text = (
         f"⚠️ *Client Requested Scope Modifications:*\n\n"
-        f"💼 *Project:* `{job_title}`\n"
-        f"📝 *Feedback:* \"{client_feedback}\"\n\n"
-        f"⏱️ *Estimate:* {hours}h | +${additional_cost:.2f} USD\n\n"
-        f"Choose how to handle this request:"
+        f"💼 *Project:* `{clean_title}`\n"
+        f"📝 *Feedback Summary:* {client_feedback}\n\n"
+        f"⏱ *Estimate:* {hours}h | +${additional_cost:.2f} USD\n\n"
+        f"Choose how to handle this extra request:"
     )
     keyboard = [
         [
@@ -304,16 +370,20 @@ def request_extra_work_approval(job_title: str, client_feedback: str, estimate: 
             {"text": "❌ Reject Scope", "callback_data": "scope_reject"}
         ]
     ]
+    
+    # Buttons ventane pop-up avvadaniki direct interactive dispatch
     _send_interactive_message(text, keyboard)
-    action, _ = _get_incoming_decision()
-    print(f"📥 [Scope Decision] Operator Action: '{action}'")
+    
+    while True:
+        action, _ = _get_incoming_decision()
+        print(f"📥 [Scope Decision Action]: '{action}'")
 
-    if action in ["scope_charge", "charge", "paid", "extra"]:
-        return "charge"
-    elif action in ["scope_free", "free", "revision", "0"]:
-        return "free"
-    else:
-        return "reject"
+        if any(k in action for k in ["scope_charge", "charge", "paid", "extra"]):
+            return "charge"
+        elif any(k in action for k in ["scope_free", "free", "revision", "0"]):
+            return "free"
+        elif any(k in action for k in ["scope_reject", "reject", "no"]):
+            return "reject"
 
 
 def request_client_quote_confirmation(job_title: str, client_feedback: str, estimate: dict) -> bool:

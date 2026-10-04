@@ -22,6 +22,20 @@ def parse_budget(description: str) -> float:
         return float(val)
     return 0.0
 
+def parse_country(summary_text: str) -> str:
+    """RSS summary నుండి Client Country ని ఎక్స్‌ట్రాక్ట్ చేస్తుంది."""
+    match = re.search(r'Country</b>:\s*([^<\n]+)', summary_text, re.IGNORECASE)
+    if match:
+        return match.group(1).strip()
+    return "Global"
+
+def parse_timeline(summary_text: str) -> str:
+    """RSS summary నుండి Duration / Timeline ని ఎక్స్‌ట్రాక్ట్ చేస్తుంది."""
+    match = re.search(r'Duration</b>:\s*([^<\n]+)', summary_text, re.IGNORECASE)
+    if match:
+        return match.group(1).strip()
+    return "3 to 5 Days"
+
 def fetch_qualified_jobs() -> List[Dict]:
     """లైవ్ ఫీడ్ నుండి క్వాలిఫై అయిన ప్రాజెక్ట్‌లను మాత్రమే ఫిల్టర్ చేస్తుంది."""
     qualified = []
@@ -39,8 +53,11 @@ def fetch_qualified_jobs() -> List[Dict]:
                 link = entry.get("link", "")
                 budget = parse_budget(summary)
 
-                # સ્మార్ట్ ఫిల్టర్: $100 కంటే తక్కువ లేదా బడ్జెట్ లేనివి పక్కన పెట్టడం
-                # అసలైన ప్రాజెక్ట్‌లలో పేమెంట్ వెరిఫైడ్ ట్యాగ్స్ ఉంటాయి
+                # కొత్త ఫీల్డ్‌లను పార్స్ చేయడం
+                country = parse_country(summary)
+                timeline = parse_timeline(summary)
+
+                # స్మార్ట్ ఫిల్టర్: $100 కంటే తక్కువ లేదా బడ్జెట్ లేనివి పక్కన పెట్టడం
                 if budget >= 100.0 or any(k in title.lower() for k in ["api", "bot", "fastapi", "automation"]):
                     SEEN_JOB_IDS.add(job_id)
                     qualified.append({
@@ -48,6 +65,8 @@ def fetch_qualified_jobs() -> List[Dict]:
                         "title": title,
                         "description": summary,
                         "budget": budget if budget > 0 else 250.0,
+                        "timeline": timeline,          # 👈 ప్రాజెక్ట్ డ్యూరేషన్ / డెడ్‌లైన్
+                        "client_country": country,     # 👈 క్లయింట్ లొకేషన్
                         "link": link
                     })
         except Exception as e:
