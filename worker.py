@@ -220,6 +220,12 @@ async def lifespan(app: FastAPI):
 # app ఇనిషియలైజేషన్ లో lifespan ను చేర్చండి
 app = FastAPI(lifespan=lifespan)
 
+# --- 🚀 లైవ్ డెమో ఫోల్డర్ మౌంటింగ్ (404 రాకుండా ఉండటానికి) ---
+PROJECTS_DIR = os.path.abspath("client_projects")
+os.makedirs(PROJECTS_DIR, exist_ok=True)
+
+app.mount("/demos", StaticFiles(directory=PROJECTS_DIR, html=True), name="demos")
+
 
 @app.get("/")
 def health_check():
