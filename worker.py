@@ -120,13 +120,13 @@ def fetch_qualified_jobs():
                 country_match = re.search(r'Country</b>:\s*([^<\n]+)', summary, re.IGNORECASE)
                 country = country_match.group(1).strip() if country_match else "Global"
 
-                # 2. Duration / Timeline ఎక్స్‌‌ట్రాక్షన్
+                # 2. Duration / Timeline ఎక్స్‌ట్రాక్షన్
                 duration_match = re.search(r'Duration</b>:\s*([^<\n]+)', summary, re.IGNORECASE)
                 timeline = duration_match.group(1).strip() if duration_match else "3 to 5 Days"
 
-                # క్వాలిఫికేషన్ ఫిల్టర్
-                is_target_keyword = any(k in title.lower() for k in ["python", "fastapi", "api", "automation", "agent"])
-                if budget >= 100.0 or is_target_keyword:
+                # క్వాలిఫికేషన్ ఫిల్టర్ (కేవలం సంబంధిత టెక్ ప్రాజెక్ట్‌లను మాత్రమే అనుమతిస్తుంది)
+                is_target_keyword = any(k in title.lower() for k in ["python", "fastapi", "api", "automation", "agent", "scraper", "backend"])
+                if is_target_keyword:
                     SEEN_JOB_IDS.add(job_id)
                     qualified.append({
                         "id": job_id,
@@ -136,7 +136,7 @@ def fetch_qualified_jobs():
                         "timeline": timeline,
                         "client_country": country,
                         "link": link,
-                        "url": link  # 👈 పైప్‌లైన్ మరియు టెలిగ్రామ్ కోసం ఖచ్చితమైన లింక్
+                        "url": link
                     })
     except Exception as e:
         logger.error(f"Scraper error: {e}")
@@ -146,7 +146,6 @@ def fetch_qualified_jobs():
 
 def poll_and_process_jobs():
     """లైవ్ ఫీడ్ పరిశీలించి మొదటి హై-ప్రాధాన్యత జాబ్‌ను గేట్ 1 కి పంపే లూప్."""
-    # 1. డేటాబేస్ నుండి లైవ్ బిడ్ కౌంట్ తీసుకుంటుంది
     current_bids = get_daily_bid_count()
     if current_bids >= DAILY_BID_LIMIT:
         logger.info(f"🛑 [Daily Quota] Limit reached ({current_bids}/{DAILY_BID_LIMIT}). Skipping feed scan.")
@@ -159,29 +158,24 @@ def poll_and_process_jobs():
         logger.info("No new matching high-ticket leads found in this check.")
         return
 
-    # 2. ఇప్పటికే చూసిన జాబ్స్‌ను డేటాబేస్ ద్వారా ఫిల్టర్ చేస్తుంది
     fresh_leads = [j for j in leads if not is_job_seen(j.get("id", j["title"]))]
     if not fresh_leads:
         logger.info("ℹ️ All available leads were already processed. Waiting for new posts.")
         return
 
-    # మొదటి సరికొత్త లీడ్‌ను తీసుకోవడం
     job = fresh_leads[0]
     job_id = job.get("id", job["title"])
     job_url = job.get("url", job.get("link", "https://www.upwork.com"))
     
     logger.info(f"🎯 High match lead detected: {job['title']} (${job['budget']}) | Timeline: {job['timeline']} | Region: {job['client_country']}")
 
-    # ఇంకో జాబ్ రన్ అవుతుంటే స్కిప్ చేయడం
     if not JOB_LOCK.acquire(blocking=False):
         logger.warning("⏳ Another lifecycle is already executing. Skipping lead for next round.")
         return
 
     try:
-        # జాబ్‌ను ప్రాసెస్ లిస్ట్‌లో నమోదు చేయడం (మళ్లీ రిపీట్ కాకుండా)
         mark_job_seen(job_id)
 
-        # లైఫ్‌సైకిల్ రన్ అవుతుంది (అసలైన job_url పాస్ అవుతుంది)
         result = run_freelance_lifecycle(
             job_title=job["title"],
             job_summary=job["description"],
@@ -189,10 +183,9 @@ def poll_and_process_jobs():
             client_email="marketplace_client@auto.com",
             project_timeline=job.get("timeline", "3 to 5 Days"),
             client_country=job.get("client_country", "Global"),
-            job_url=job_url  # 👈 అసలైన Upwork / Freelancer జాబ్ లింక్
+            job_url=job_url
         )
 
-        # 3. బిడ్ పూర్తయితే డేటాబేస్‌లో కౌంట్ 1 పెరుగుతుంది
         if result:
             total_today = increment_daily_bid_count()
             logger.info(f"✅ Daily Bids Progress: {total_today}/{DAILY_BID_LIMIT}")
@@ -206,7 +199,6 @@ def poll_and_process_jobs():
 # =====================================================================
 # # 2. 24/7 DYNAMIC INTERVAL SCHEDULER
 # =====================================================================
-# 🚦 క్యూ మరియు డైలీ లిమిట్ వేరియబుల్స్ (ఫంక్షన్ పైన ఉండాలి)
 DAILY_BID_LIMIT = 5
 daily_bid_count = 0
 last_reset_day = None
@@ -219,46 +211,41 @@ def run_autonomous_loop():
     
     while True:
         try:
-            # 1. అర్ధరాత్రి దాటితే కౌంటర్ రీసెట్
             now_ist = datetime.now(IST)
             if last_reset_day != now_ist.date():
                 daily_bid_count = 0
                 last_reset_day = now_ist.date()
                 logger.info("🌅 [Daily Quota] New day started. Daily count reset to 0.")
 
-            # 2. రోజుకు 5 బిడ్లు అయిపోతే ఆ రోజుకు నిలిపివేయడం
             if daily_bid_count >= DAILY_BID_LIMIT:
                 logger.info(f"🛑 [Quota Reached] Daily limit reached ({daily_bid_count}/{DAILY_BID_LIMIT}). Resting for 30m...")
                 time.sleep(1800)
                 continue
 
-            # 3. ఇప్పటికే ఒక బిడ్ టెలిగ్రామ్‌‌లో లేదా డెవలప్‌మెంట్‌లో ఉంటే ఇంకోటి వెతకదు (క్యూ లాక్)
             if is_job_active:
                 logger.info("⏳ [Queue Locked] Project currently in progress. Holding new scans...")
                 time.sleep(30)
                 continue
 
-            # 4. కొత్త జాబ్స్ కోసం స్కాన్
             poll_and_process_jobs()
 
         except Exception as e:
             logger.error(f"Error in scouting loop: {e}")
 
-        # IST ఆధారంగా డే/నైట్ టైమింగ్స్
         now_ist = datetime.now(IST)
         hour = now_ist.hour
 
-        # రాత్రి 1 AM నుండి 6 AM వరకు నెమ్మదిగా, పగలు 5-10 నిమిషాల విరామం (రిలాక్స్డ్ మోడ్)
         if 1 <= hour < 6:
             sleep_duration = random.randint(2700, 3600)
             tag = "Night Mode"
         else:
-            sleep_duration = random.randint(300, 600)   # 👈 12-18 సెకన్లు కాకుండా 5 నుండి 10 నిమిషాలు
+            sleep_duration = random.randint(300, 600)
             tag = "Daytime Mode"
 
         mins, secs = divmod(sleep_duration, 60)
         logger.info(f"⏳ [{tag} - {now_ist.strftime('%I:%M %p IST')}] Next scan in: {mins}m {secs}s")
         time.sleep(sleep_duration)
+
 
 # =====================================================================
 # # 3. FASTAPI LIFESPAN & CLOUD ENDPOINTS
@@ -266,27 +253,23 @@ def run_autonomous_loop():
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Render/Uvicorn స్టార్ట్ కాగానే 24/7 స్కౌటింగ్ ఆటోమేటిక్‌గా మొదలవుతుంది."""
     logger.info("🚀 Starting Autonomous Background Scouting Thread...")
     scout_thread = threading.Thread(target=run_autonomous_loop, daemon=True)
     scout_thread.start()
     
-    yield  # యాప్ రన్ అవుతున్న సమయం
+    yield
     
     logger.info("🛑 Background tasks shutting down...")
 
-# app ఇనిషియలైజేషన్ లో lifespan ను చేర్చండి
 app = FastAPI(lifespan=lifespan)
 
-# --- 🚀 లైవ్ డెమో ఫోల్డర్ మౌంటింగ్ (404 రాకుండా ఉండటానికి) ---
 PROJECTS_DIR = os.path.abspath("client_projects")
 os.makedirs(PROJECTS_DIR, exist_ok=True)
 
 app.mount("/demos", StaticFiles(directory=PROJECTS_DIR, html=True), name="demos")
 
-
-@app.get("/")
-@app.get("/api/v1/system/health")
+@app.api_route("/", methods=["GET", "HEAD"])
+@app.api_route("/api/v1/system/health", methods=["GET", "HEAD"])
 def health_check():
     """Render 24/7 Keep-Alive & Cron Health Check ఎండ్‌పాయింట్."""
     now_ist = datetime.now(IST).strftime("%Y-%m-%d %I:%M:%S %p IST")
@@ -302,8 +285,9 @@ class SimulateJobPayload(BaseModel):
     title: str = "Cloud Verification CMS & API Engine"
     budget: float = 350.0
     client_email: str = "cloud_client@render-test.com"
-    timeline: str = "3 to 5 Days"          # 👈 కొత్త ఫీల్డ్
-    client_country: str = "United States"  # 👈 కొత్త ఫీల్డ్
+    timeline: str = "3 to 5 Days"
+    client_country: str = "United States"
+    job_url: str = "https://www.upwork.com"
 
 
 @app.post("/simulate-job")
@@ -319,8 +303,9 @@ def trigger_cloud_simulation(payload: SimulateJobPayload = SimulateJobPayload())
                 job_summary="Automated full-stack system built and verified via Render Cloud Worker.",
                 agreed_budget=payload.budget,
                 client_email=payload.client_email,
-                project_timeline=payload.timeline,        # 👈 పైప్‌లైన్‌కి అందుతుంది
-                client_country=payload.client_country     # 👈 పైప్‌లైన్‌కి అందుతుంది
+                project_timeline=payload.timeline,
+                client_country=payload.client_country,
+                job_url=payload.job_url  # 👈 పైప్‌లైన్‌కి అందుతుంది
             )
         except Exception as e:
             logger.error(f"Simulation pipeline error: {e}")
@@ -333,7 +318,7 @@ def trigger_cloud_simulation(payload: SimulateJobPayload = SimulateJobPayload())
 
 @app.post("/simulate-onboarding")
 def trigger_onboarding_test():
-    """క్లయింట్ ఆన్‌బోర్డింగ్ & క్రెడెన్షియల్ హ్యాండ్‌‌షేక్ ఎండ్‌పాయింట్."""
+    """క్లయింట్ ఆన్‌బోర్డింగ్ & క్రెడెన్షియల్ హ్యాండ్‌‌‌షేక్ ఎండ్‌పాయింట్."""
     from notifications.telegram_bot import _send_interactive_message, _get_incoming_decision, send_telegram_alert
 
     def onboarding_flow():

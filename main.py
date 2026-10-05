@@ -74,7 +74,6 @@ def send_telegram_error_alert(error_title: str, exc: Exception, context_info: st
     )
     send_telegram_alert(alert_msg)
 
-
 def start_telegram_approval_listener():
     last_id = 0
     while True:
@@ -91,17 +90,19 @@ def start_telegram_approval_listener():
                         data = cb.get("data", "")
                         cb_id = cb.get("id")
 
+                        # బటన్ క్లిక్ లోడింగ్ ఆగడానికి
                         try:
                             requests.post(
                                 f"{BASE_URL}/answerCallbackQuery",
-                                json={"callback_query_id": cb_id},
+                                json={"callback_query_id": cb_id, "text": "Action Recorded!"},
                                 timeout=5
                             )
                         except Exception:
                             pass
 
-                        if data.startswith("bid_approve_"):
-                            job_id = data.replace("bid_approve_", "")
+                        # 1. అప్రూవ్ చేసినప్పుడు
+                        if data.startswith("bid_approve"):
+                            job_id = data.replace("bid_approve_", "") if "_" in data else "default"
                             if job_id in JOB_QUEUE and JOB_QUEUE[job_id]["status"] == "PENDING":
                                 item = JOB_QUEUE[job_id]
                                 item["status"] = "APPROVED"
@@ -117,7 +118,8 @@ def start_telegram_approval_listener():
                                             job_title=j.get("title", "Project"),
                                             job_summary=j.get("summary", j.get("title", "")),
                                             agreed_budget=b,
-                                            client_email="client.demo@example.com"
+                                            client_email="client.demo@example.com",
+                                            job_url=j.get("url", j.get("link", "https://www.upwork.com"))
                                         )
                                     except Exception as lifecycle_err:
                                         logger.error(f"❌ Background lifecycle failed: {lifecycle_err}")
@@ -129,16 +131,21 @@ def start_telegram_approval_listener():
 
                                 threading.Thread(target=execute_job, args=(target_job, budget), daemon=True).start()
 
-                        elif data.startswith("bid_reject_"):
-                            job_id = data.replace("bid_reject_", "")
+                        # 2. రిజెక్ట్ / స్కిప్ చేసినప్పుడు (ఇక్కడ అలర్ట్ జోడించబడింది)
+                        elif data.startswith("bid_reject"):
+                            job_id = data.replace("bid_reject_", "") if "_" in data else "default"
+                            title = "Project"
                             if job_id in JOB_QUEUE:
                                 JOB_QUEUE[job_id]["status"] = "REJECTED"
-                                print(f"\n⛔ JOB {job_id} rejected by operator.")
-                                
+                                title = JOB_QUEUE[job_id].get("job_data", {}).get("title", "Project")
+                            
+                            print(f"\n⛔ JOB {job_id} rejected by operator.")
+                            # 👈 టెలిగ్రామ్‌కు రెస్పాన్స్ పంపడం
+                            send_telegram_alert(f"⛔ *Bid Skipped / Rejected*\nIgnored lead: {title}")
+
         except Exception as e:
             logger.error(f"Telegram listener polling error: {e}")
             time.sleep(5)
-
 
 threading.Thread(target=start_telegram_approval_listener, daemon=True).start()
 print("🛰️️ Asynchronous Telegram Approval Listener Started!")
