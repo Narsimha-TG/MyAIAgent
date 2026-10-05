@@ -116,11 +116,11 @@ def fetch_qualified_jobs():
                 if match:
                     budget = float(match.group(1).replace(",", ""))
 
-                # 👈 1. Country ఎక్స్‌ట్రాక్షన్
+                # 1. Country ఎక్స్‌ట్రాక్షన్
                 country_match = re.search(r'Country</b>:\s*([^<\n]+)', summary, re.IGNORECASE)
                 country = country_match.group(1).strip() if country_match else "Global"
 
-                # 👈 2. Duration / Timeline ఎక్స్‌ట్రాక్షన్
+                # 2. Duration / Timeline ఎక్స్‌‌ట్రాక్షన్
                 duration_match = re.search(r'Duration</b>:\s*([^<\n]+)', summary, re.IGNORECASE)
                 timeline = duration_match.group(1).strip() if duration_match else "3 to 5 Days"
 
@@ -133,9 +133,10 @@ def fetch_qualified_jobs():
                         "title": title,
                         "description": summary,
                         "budget": budget if budget > 0 else 250.0,
-                        "timeline": timeline,          # 👈 కొత్త ఫీల్డ్
-                        "client_country": country,     # 👈 కొత్త ఫీల్డ్
-                        "link": link
+                        "timeline": timeline,
+                        "client_country": country,
+                        "link": link,
+                        "url": link  # 👈 పైప్‌లైన్ మరియు టెలిగ్రామ్ కోసం ఖచ్చితమైన లింక్
                     })
     except Exception as e:
         logger.error(f"Scraper error: {e}")
@@ -167,6 +168,8 @@ def poll_and_process_jobs():
     # మొదటి సరికొత్త లీడ్‌ను తీసుకోవడం
     job = fresh_leads[0]
     job_id = job.get("id", job["title"])
+    job_url = job.get("url", job.get("link", "https://www.upwork.com"))
+    
     logger.info(f"🎯 High match lead detected: {job['title']} (${job['budget']}) | Timeline: {job['timeline']} | Region: {job['client_country']}")
 
     # ఇంకో జాబ్ రన్ అవుతుంటే స్కిప్ చేయడం
@@ -178,14 +181,15 @@ def poll_and_process_jobs():
         # జాబ్‌ను ప్రాసెస్ లిస్ట్‌లో నమోదు చేయడం (మళ్లీ రిపీట్ కాకుండా)
         mark_job_seen(job_id)
 
-        # లైఫ్‌సైకిల్ రన్ అవుతుంది
+        # లైఫ్‌సైకిల్ రన్ అవుతుంది (అసలైన job_url పాస్ అవుతుంది)
         result = run_freelance_lifecycle(
             job_title=job["title"],
             job_summary=job["description"],
             agreed_budget=job["budget"],
             client_email="marketplace_client@auto.com",
             project_timeline=job.get("timeline", "3 to 5 Days"),
-            client_country=job.get("client_country", "Global")
+            client_country=job.get("client_country", "Global"),
+            job_url=job_url  # 👈 అసలైన Upwork / Freelancer జాబ్ లింక్
         )
 
         # 3. బిడ్ పూర్తయితే డేటాబేస్‌లో కౌంట్ 1 పెరుగుతుంది

@@ -192,9 +192,10 @@ def run_freelance_lifecycle(
     job_summary: str,
     agreed_budget: float,
     client_email: str = "client.demo@example.com",
-    project_timeline: str = "3 to 5 Days",   # 👈 Kothaga add chesina timeline
-    client_country: str = "Global",          # 👈 Kothaga add chesina country
-    **_kwargs                                # 👈 Unexpected keyword arguments raakunda safe guard
+    project_timeline: str = "3 to 5 Days",
+    client_country: str = "Global",
+    job_url: str = "https://www.upwork.com",  # 👈 1. అసలైన URL పారామీటర్
+    **_kwargs
 ):
     """Poorthi 10-dasala autonomous freelance lifecycle orchestrator."""
 
@@ -210,22 +211,28 @@ def run_freelance_lifecycle(
     # ========================================================
     print(f"\n📝 [Step 1] Preparing proposal summary for: '{job_title}'...")
     proposal_summary = (
-        f"Autonomous Python solution with modular FastAPI backend, "
-        f"automated test coverage, and interactive live demo dashboard."
+        f"Hi! I can deliver a production-ready solution for '{clean_job_title}' with a clean FastAPI backend, "
+        f"comprehensive test coverage, and a responsive frontend dashboard within {project_timeline}."
     )
 
-    # 1. టెలిగ్రామ్‌‌కు బిడ్ వివరాలు పంపి మీ అప్రూవల్ అడగడం
+    # 1. టెలిగ్రామ్‌కు బిడ్ వివరాలు + డైరెక్ట్ లింక్ + వన్-ట్యాప్ కాపీ ప్రపోజల్ పంపడం
     print("\n📲 [GATE 1] Awaiting operator approval to place bid on marketplace...")
     bid_text = (
         f"🎯 *New Freelance Lead Found!*\n\n"
         f"📌 *Project:* {job_title}\n"
         f"💰 *Budget:* ${agreed_budget:.2f} USD\n"
-        f"⏱ *Timeline / Deadline:* {project_timeline}\n"       # 👈 ఈ లైన్ యాడ్ చేయండి
-        f"🌍 *Client Location:* {client_country}\n\n"          # 👈 ఈ లైన్ యాడ్ చేయండి
-        f"📝 *Proposal:* {proposal_summary}\n\n"
+        f"⏱ *Timeline / Deadline:* {project_timeline}\n"
+        f"🌍 *Client Location:* {client_country}\n\n"
+        f"📝 *Proposal (Tap to copy):*\n"
+        f"`{proposal_summary}`\n\n"
         f"Do you approve submitting this proposal?"
     )
+    
+    # 👈 2. డైరెక్ట్ Upwork జాబ్ లింక్ బటన్ ఇక్కడ యాడ్ అయ్యింది
     bid_keyboard = [
+        [
+            {"text": "🌐 Open Job in Marketplace", "url": job_url}
+        ],
         [
             {"text": "🚀 Approve & Submit Bid", "callback_data": "bid_approve"},
             {"text": "❌ Skip / Reject", "callback_data": "bid_reject"}
@@ -243,7 +250,7 @@ def run_freelance_lifecycle(
         update_state("IDLE", "Orchestrator", f"Bid rejected for: {job_title}")
         return
 
-    # మీరు అప్రూవ్ చేస్తేనే మార్కెట్‌‌ప్లేస్‌కి బిడ్ వెళ్తుంది
+    # మీరు అప్రూవ్ చేస్తేనే మార్కెట్‌ప్లేస్‌కి బిడ్ వెళ్తుంది
     from notifications.telegram_bot import send_telegram_alert
     
     print("🚀 [Step 2 Complete] Bid approved! Preparing marketplace submission...")
@@ -258,7 +265,6 @@ def run_freelance_lifecycle(
 
     time.sleep(human_delay)
 
-
     # 👉 2. నిరీక్షణ పూర్తయ్యాక వచ్చే ఫైనల్ కన్ఫర్మేషన్ అలర్ట్
     print("🚀 [Step 2 Complete] Bid placed on freelance marketplace.")
     send_telegram_alert(f"✅ *Bid Placed on Marketplace!*\nWaiting for client award for: {job_title}")
@@ -270,8 +276,10 @@ def run_freelance_lifecycle(
         f"Hello, I can deliver '{job_title}' using a modular FastAPI backend, "
         f"synchronized pytest suites, and an interactive frontend dashboard within your deadline."
     )
+    
+    # 👈 3. డమ్మీ URL బదులుగా అసలైన job_url పాస్ అవుతుంది
     submit_proposal_to_platform(
-        job_url="https://freelance-market.com/job",
+        job_url=job_url,
         proposal_text=proposal_text,
         bid_amount=agreed_budget
     )
