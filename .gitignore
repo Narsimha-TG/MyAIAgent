@@ -4,3 +4,9 @@ __pycache__/
 .venv/
 workspace/
 client_projects/
+*.db
+logs/
+data/
+core/agent_state.json
+dashboard/agent_state.json
+.DS_Store

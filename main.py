@@ -55,7 +55,7 @@ def calculate_project_metrics(job: dict) -> dict:
 
     hours = max(8, round(bid / 30.0))
     days = max(1, round(hours / 8.0))
-    return {"hearstime": hours, "hours": hours, "days": days, "bid": bid}
+    return {"hours": hours, "days": days, "bid": bid}
 
 
 def create_proposal_for_job(name: dict, metrics: dict) -> str:
