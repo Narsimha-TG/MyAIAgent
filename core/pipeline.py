@@ -255,15 +255,7 @@ def run_freelance_lifecycle(
     
     print("🚀 [Step 2 Complete] Bid approved! Preparing marketplace submission...")
     
-    import random
-    human_delay = random.randint(120, 300)  # 2 nundi 5 nimishalu
-    delay_str = f"{human_delay // 60}m {human_delay % 60}s"
-    print(f"⏳ [Human Simulation] Mimicking natural typing & review: waiting {delay_str}...")
-
-    # 👉 1. బటన్ నొక్కిన వెంటనే టెలిగ్రామ్‌కు వచ్చే లైవ్ అలర్ట్
-    send_telegram_alert(f"🚀 *Bid Approved!*\n⏳ Mimicking human typing & review ({delay_str}) before marketplace submission...")
-
-    time.sleep(human_delay)
+    send_telegram_alert(f"🚀 *Bid Approved!*\nSubmitting proposal for: {job_title}")
 
     # 👉 2. నిరీక్షణ పూర్తయ్యాక వచ్చే ఫైనల్ కన్ఫర్మేషన్ అలర్ట్
     print("🚀 [Step 2 Complete] Bid placed on freelance marketplace.")
@@ -378,9 +370,6 @@ def run_freelance_lifecycle(
         build_solution_multi_agent(job_title, initial_prompt)
     
         # 👇 బిల్డ్ అయిన వెంటనే డెమో ఫోల్డర్‌కి సింక్ చేయండి
-        sync_workspace_to_client_dir(slug)
-        
-        # 👇 ఇక్కడ కూడా సింక్ యాడ్ చేయండి
         sync_workspace_to_client_dir(slug)
         
         print("✨ Code updated! Resending for Operator Demo Review...")
